@@ -1,22 +1,26 @@
 import ChapterLayout from "../components/ChapterLayout.astro";
-import Placeholder from "../components/Placeholder.astro";
+import ChainExplorer from "../components/ChainExplorer.svelte";
 import Equation from "../components/Equation.astro";
 import Cite from "../components/Cite.astro";
 import { withBase } from "../data";
 
 <ChapterLayout>
-  <Placeholder
-    kind="argument"
-    phase={1}
-    text="The argument as four premises and a conclusion, with sources, is written in Phase 1."
-  />
-  <p class="caption">Prigogine’s entropy balance, the starting point of the argument</p>
-  <Equation
-    display
-    tex="dS = d_iS + d_eS, \qquad d_iS \ge 0"
-    label="d S equals d sub i S plus d sub e S, where d sub i S is greater than or equal to zero"
-  />
-  <p class="caption">dᵢS: entropy produced inside the system, never negative. dₑS: entropy exchanged with the surroundings, which can be negative.</p>
-  <div class="caption">Source: <Cite id="nielsen2020" /></div>
-  <p><a class="button primary" href={withBase("ch1/")}>Begin: Chapter 1 →</a></p>
+  <div class="lead">The second law says the entropy of the universe never decreases. It does not say order cannot form. On a planet bathed in low-entropy sunlight and shedding high-entropy heat to space, ordered structures form as ways of degrading that gradient, and ecosystems are the most elaborate of them.</div>
+
+  <p>This site follows the causal chain from that gradient to ecosystems. Each link is a model you can run, with its evidence rated.</p>
+
+  <section class="argument" aria-labelledby="argument-heading">
+    <h2 id="argument-heading">The argument</h2>
+    <ol>
+      <li><b>Second law.</b> <Equation tex="dS = d_iS + d_eS" label="d S equals d sub i S plus d sub e S" />, with <Equation tex="d_iS \ge 0" label="d sub i S is greater than or equal to zero" />: entropy produced inside a system is never negative, while entropy exchanged with its surroundings can be. Local order can grow only while entropy export outpaces internal production (<Cite id="nielsen2020" />).</li>
+      <li><b>Boundary condition.</b> Earth absorbs sunlight emitted at ~5,800 K (<Cite id="prsa2016" />) and radiates heat to space at ~255 K, exporting ~1 W m⁻² K⁻¹ of entropy (<Cite id="kleidon2023" />), while exchanging almost no matter with space.</li>
+      <li><b>Self-organisation.</b> Gradients past a threshold form dissipative structures that relax them faster (<a href={withBase("ch2/")}>Ch 2</a>); their power is bounded (<a href={withBase("ch6/")}>Ch 6</a>).</li>
+      <li><b>Selection and closure.</b> Heritable structures that capture more power outcompete others (<a href={withBase("ch3/")}>Ch 3</a>); with matter fixed, sustained flow forces cycling (<a href={withBase("ch4/")}>Ch 4</a>).</li>
+    </ol>
+    <p class="so">⇒ <b>So</b> networks of self-copying, matter-cycling dissipative structures (ecosystems) are the expected steady state of such a planet.</p>
+  </section>
+
+  <p class="caption">Assumed, not derived: that heredity arises at all (link 3). That is why the site says <i>expected</i>, not <i>inevitable</i>.</p>
+
+  <ChainExplorer slot="model" client:visible />
 </ChapterLayout>

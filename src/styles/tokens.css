@@ -127,3 +127,39 @@ a {
   background: var(--ink);
   color: #fff;
 }
+
+.lead {
+  font-size: var(--text-md);
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+.lead p {
+  margin: 0;
+}
+
+.argument {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 9px 12px;
+  margin: 8px 0;
+}
+.argument h2 {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.argument ol {
+  padding-left: 18px;
+}
+.argument li {
+  margin-bottom: 5px;
+}
+.argument .so {
+  border-top: 1px solid var(--rule);
+  padding-top: 6px;
+  margin: 4px 0 0;
+}
