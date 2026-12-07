@@ -16,7 +16,9 @@ export default defineConfig({
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: `npx astro preview --port ${port}`,
+    // --ignore-lock keeps Astro 7's preview in the foreground, where Playwright can manage it,
+    // instead of handing over to a background server it may start under automation.
+    command: `npx astro preview --port ${port} --ignore-lock`,
     url: `http://localhost:${port}${base}`,
     reuseExistingServer: !process.env.CI,
   },
