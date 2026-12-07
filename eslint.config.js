@@ -1,11 +1,12 @@
 import js from "@eslint/js";
+import { defineConfig } from "eslint/config";
 import tseslint from "typescript-eslint";
 import astro from "eslint-plugin-astro";
 import svelte from "eslint-plugin-svelte";
 import globals from "globals";
 import svelteConfig from "./svelte.config.js";
 
-export default tseslint.config(
+export default defineConfig(
   {
     ignores: [
       "dist/",

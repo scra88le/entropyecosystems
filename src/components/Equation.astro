@@ -1,0 +1,44 @@
+---
+import katex from "katex";
+import "katex/dist/katex.min.css";
+
+interface Props {
+  /** The equation in TeX. */
+  tex: string;
+  /** Display mode: its own block, in the key-equation style. Inline otherwise. */
+  display?: boolean;
+  /** Plain-text reading of the equation, for screen readers and tooltips. */
+  label?: string;
+}
+
+const { tex, display = false, label } = Astro.props;
+
+// Rendered at build time: no KaTeX JavaScript reaches the browser.
+// throwOnError fails the build on bad TeX rather than shipping a red error.
+const html = katex.renderToString(tex, {
+  displayMode: display,
+  throwOnError: true,
+  output: "htmlAndMathml",
+  strict: "error",
+});
+const Tag = display ? "div" : "span";
+---
+
+<Tag class:list={["eq", { display }]} title={label} set:html={html} />
+
+<style>
+  .eq.display {
+    background: var(--eq-bg);
+    padding: 5px 8px;
+    border-radius: var(--radius-sm);
+    margin: 6px 0;
+    overflow-x: auto;
+  }
+  .eq.display :global(.katex-display) {
+    margin: 0;
+    text-align: left;
+  }
+  .eq.display :global(.katex-display > .katex) {
+    text-align: left;
+  }
+</style>

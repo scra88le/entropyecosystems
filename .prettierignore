@@ -8,3 +8,5 @@ playwright-report/
 package-lock.json
 CLAUDE.md
 .claude/
+# Prettier only understands MDX 1 and mangles MDX 3 pages
+*.mdx

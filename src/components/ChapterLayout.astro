@@ -1,0 +1,127 @@
+---
+// The shared page layout: top bar, then the argument (left) and a live model (right).
+// Chapter pages are 40/60; the introduction is 38/62 with a larger title, as in /mockups.
+//
+// Usage in MDX:
+//   <ChapterLayout chapter={4}>
+//     ...argument text...
+//     <Fragment slot="model"><CyclingBox client:visible /></Fragment>
+//   </ChapterLayout>
+// Leave the default or model slot empty to show a placeholder.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import EvidenceBadge from "./EvidenceBadge.svelte";
+import Placeholder from "./Placeholder.astro";
+import { badgesFor, getChapter, intro } from "../data";
+
+interface Props {
+  /** Chapter number, 1–8. Omit for the introduction. */
+  chapter?: number;
+}
+
+const { chapter } = Astro.props;
+const isIntro = chapter === undefined;
+const page = isIntro ? intro : getChapter(chapter);
+const badges = isIntro ? [] : badgesFor(getChapter(chapter));
+---
+
+<BaseLayout title={page.title} current={isIntro ? "intro" : chapter}>
+  <main id="main" class:list={["main", { intro: isIntro }]}>
+    <article class="txt">
+      <p class="kicker">{page.kicker}</p>
+      <h1>{page.title}</h1>
+      {badges.length > 0 && (
+        <p class="badges">
+          {badges.map((b) => (
+            <EvidenceBadge label={b.label} tone={b.tone} />
+          ))}
+        </p>
+      )}
+      <slot>
+        <Placeholder kind="argument" phase={page.phase} />
+      </slot>
+    </article>
+    <section class="viz" aria-label={`Live model: ${page.model}`}>
+      <slot name="model">
+        <Placeholder kind="model" phase={page.phase} name={page.model} />
+      </slot>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 40% 60%;
+    min-height: 0;
+  }
+  .main.intro {
+    grid-template-columns: 38% 62%;
+  }
+
+  .txt {
+    padding: 12px 16px;
+    overflow: auto;
+    border-right: 1px solid var(--rule);
+  }
+  .intro .txt {
+    padding: 14px 18px;
+  }
+
+  .kicker {
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  h1 {
+    font-size: var(--text-h1);
+    margin: 3px 0 6px;
+  }
+  .intro h1 {
+    font-size: var(--text-h1-intro);
+    margin: 2px 0 8px;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .viz {
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-height: 0;
+  }
+
+  /* Desktop: fill the window; the text column scrolls, the model stays in view. */
+  @media (min-width: 800px) {
+    :global(body) {
+      height: 100vh;
+      overflow: hidden;
+    }
+  }
+
+  /* Narrow screens: stack the argument above the model. */
+  @media (max-width: 799.98px) {
+    .main,
+    .main.intro {
+      grid-template-columns: 1fr;
+      align-content: start;
+    }
+    .txt {
+      border-right: 0;
+      border-bottom: 1px solid var(--rule);
+      overflow: visible;
+    }
+    .viz {
+      min-height: 60vh;
+    }
+  }
+</style>

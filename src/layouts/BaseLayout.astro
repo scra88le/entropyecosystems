@@ -1,0 +1,130 @@
+---
+import "../styles/tokens.css";
+import { chapters, intro, withBase } from "../data";
+
+interface Props {
+  /** Page title, without the site name. */
+  title: string;
+  /** "intro" or the chapter number of the current page. */
+  current: "intro" | number;
+  description?: string;
+}
+
+const {
+  title,
+  current,
+  description = "An explorable explanation of why ecosystems are the expected outcome of the second law of thermodynamics on a planet like Earth.",
+} = Astro.props;
+
+const siteName = "Second Law → Biosphere";
+const nav = [
+  { key: "intro" as const, label: "Intro", name: intro.title, href: withBase("") },
+  ...chapters.map((c) => ({
+    key: c.chapter,
+    label: String(c.chapter),
+    name: `Chapter ${c.chapter}: ${c.title}`,
+    href: withBase(`${c.slug}/`),
+  })),
+];
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" href={withBase("favicon.svg")} type="image/svg+xml" />
+    <title>{`${title} · ${siteName}`}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header class="top">
+      <a class="brand" href={withBase("")}>
+        {siteName}
+      </a>
+      <nav aria-label="Chapters">
+        <ol>
+          {nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class:list={["pill", { on: item.key === current }]}
+                aria-current={item.key === current ? "page" : undefined}
+                aria-label={item.name}
+                title={item.name}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </header>
+    <slot />
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: 8px;
+    top: -40px;
+    background: var(--ink);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    z-index: 10;
+  }
+  .skip:focus {
+    top: 6px;
+  }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 7px 14px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--surface);
+  }
+
+  .brand {
+    font-family: var(--font-serif);
+    font-size: var(--text-md);
+    text-decoration: none;
+  }
+
+  ol {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+  }
+
+  .pill {
+    display: inline-block;
+    min-width: 20px;
+    height: 20px;
+    line-height: 18px;
+    padding: 0 5px;
+    text-align: center;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--rule-strong);
+    color: var(--ink-soft);
+    font-size: 11px;
+    text-decoration: none;
+  }
+  .pill:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .pill.on {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+</style>
