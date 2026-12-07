@@ -1,0 +1,34 @@
+{
+  "nielsen2020": {
+    "short": "Nielsen et al. 2020",
+    "authors": "Nielsen, S. N., Müller, F., Marques, J. C., Bastianoni, S. & Jørgensen, S. E.",
+    "year": 2020,
+    "title": "Thermodynamics in ecology: an introductory review",
+    "journal": "Entropy",
+    "volume": "22",
+    "issue": "8",
+    "article": "820",
+    "doi": "10.3390/e22080820"
+  },
+  "cushman2023": {
+    "short": "Cushman 2023",
+    "authors": "Cushman, S. A.",
+    "year": 2023,
+    "title": "Entropy, ecology and evolution: toward a unified philosophy of biology",
+    "journal": "Entropy",
+    "volume": "25",
+    "issue": "3",
+    "article": "405",
+    "doi": "10.3390/e25030405"
+  },
+  "kleidon2023": {
+    "short": "Kleidon 2023",
+    "authors": "Kleidon, A.",
+    "year": 2023,
+    "title": "Working at the limit: a review of thermodynamics and optimality of the Earth system",
+    "journal": "Earth System Dynamics",
+    "volume": "14",
+    "pages": "861–896",
+    "doi": "10.5194/esd-14-861-2023"
+  }
+}

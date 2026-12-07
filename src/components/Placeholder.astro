@@ -1,0 +1,68 @@
+---
+interface Props {
+  /** What will fill this space. */
+  kind: "argument" | "model";
+  /** Build phase that fills it. */
+  phase: number;
+  /** Model name, for kind="model". */
+  name?: string;
+  /** Replaces the default description of what is coming. */
+  text?: string;
+}
+
+const { kind, phase, name, text } = Astro.props;
+---
+
+<div class:list={["placeholder", kind]} data-placeholder={kind} data-phase={phase}>
+  {kind === "model" ? (
+    <>
+      <p class="what">Live model{name && `: ${name}`}</p>
+      <p class="when">{text ?? `Built in Phase ${phase}`}</p>
+    </>
+  ) : (
+    <>
+      <p class="what">Argument</p>
+      <p class="when">
+        {text ??
+          `The argument, its key equation, a “Try:” prompt and sources are written in Phase ${phase}.`}
+      </p>
+    </>
+  )}
+</div>
+
+<style>
+  .placeholder {
+    border: 1px dashed var(--rule-strong);
+    border-radius: var(--radius);
+    color: var(--muted);
+    padding: 10px 12px;
+    margin: 8px 0;
+  }
+  .placeholder.model {
+    flex: 1;
+    min-height: 220px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: var(--surface);
+  }
+  .what {
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .model .what {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink);
+  }
+  .when {
+    margin: 0;
+  }
+</style>

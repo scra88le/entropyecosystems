@@ -1,0 +1,36 @@
+---
+import { getSource, type Source } from "../data";
+
+interface Props {
+  /** Key into src/data/sources.json. An unknown key fails the build. */
+  id: string;
+  /** Optional locator, e.g. "§4.2" or "Table 1". */
+  at?: string;
+}
+
+const { id, at } = Astro.props;
+const s = getSource(id);
+
+function reference(s: Source): string {
+  const where = [s.volume && (s.issue ? `${s.volume}(${s.issue})` : s.volume), s.article ?? s.pages]
+    .filter(Boolean)
+    .join(", ");
+  return `${s.authors} (${s.year}). ${s.title}. ${s.journal}${where ? ` ${where}` : ""}. doi:${s.doi}`;
+}
+---
+
+<!-- prettier-ignore -->
+<cite class="cite" data-source={id}><a href={`https://doi.org/${s.doi}`} title={reference(s)}>{s.short}</a>{at && ` ${at}`}</cite>
+
+<style>
+  .cite {
+    font-style: normal;
+  }
+  .cite a {
+    text-decoration-color: var(--rule-strong);
+    text-underline-offset: 2px;
+  }
+  .cite a:hover {
+    text-decoration-color: currentColor;
+  }
+</style>

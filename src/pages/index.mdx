@@ -1,0 +1,22 @@
+import ChapterLayout from "../components/ChapterLayout.astro";
+import Placeholder from "../components/Placeholder.astro";
+import Equation from "../components/Equation.astro";
+import Cite from "../components/Cite.astro";
+import { withBase } from "../data";
+
+<ChapterLayout>
+  <Placeholder
+    kind="argument"
+    phase={1}
+    text="The argument as four premises and a conclusion, with sources, is written in Phase 1."
+  />
+  <p class="caption">Prigogine’s entropy balance, the starting point of the argument</p>
+  <Equation
+    display
+    tex="dS = d_iS + d_eS, \qquad d_iS \ge 0"
+    label="d S equals d sub i S plus d sub e S, where d sub i S is greater than or equal to zero"
+  />
+  <p class="caption">dᵢS: entropy produced inside the system, never negative. dₑS: entropy exchanged with the surroundings, which can be negative.</p>
+  <div class="caption">Source: <Cite id="nielsen2020" /></div>
+  <p><a class="button primary" href={withBase("ch1/")}>Begin: Chapter 1 →</a></p>
+</ChapterLayout>

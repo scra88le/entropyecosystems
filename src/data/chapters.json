@@ -1,0 +1,87 @@
+{
+  "intro": {
+    "slug": "",
+    "kicker": "Introduction",
+    "title": "Why the biosphere is organised",
+    "phase": 1,
+    "model": "Causal-chain explorer"
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "slug": "ch1",
+      "kicker": "Chapter 1 · Link 1",
+      "title": "The gradient",
+      "links": [1],
+      "phase": 1,
+      "model": "Entropy budget"
+    },
+    {
+      "chapter": 2,
+      "slug": "ch2",
+      "kicker": "Chapter 2 · Link 2",
+      "title": "Order from flow",
+      "links": [2],
+      "phase": 3,
+      "model": "Bénard convection"
+    },
+    {
+      "chapter": 3,
+      "slug": "ch3",
+      "kicker": "Chapter 3 · Links 3–4",
+      "title": "Replicators and power",
+      "links": [3, 4],
+      "phase": 3,
+      "model": "Replicator arena"
+    },
+    {
+      "chapter": 4,
+      "slug": "ch4",
+      "kicker": "Chapter 4 · Link 5",
+      "title": "Matter must cycle",
+      "links": [5],
+      "phase": 2,
+      "model": "Cycling box model"
+    },
+    {
+      "chapter": 5,
+      "slug": "ch5",
+      "kicker": "Chapter 5 · Link 6",
+      "title": "Food webs",
+      "links": [6],
+      "phase": 3,
+      "model": "Food-web Sankey"
+    },
+    {
+      "chapter": 6,
+      "slug": "ch6",
+      "kicker": "Chapter 6 · Link 7",
+      "title": "Working at the limit",
+      "links": [7],
+      "phase": 2,
+      "model": "Two-box heat engine"
+    },
+    {
+      "chapter": 7,
+      "slug": "ch7",
+      "kicker": "Chapter 7 · Link 7",
+      "title": "Succession and climate",
+      "links": [7],
+      "phase": 4,
+      "model": "Succession and climate"
+    },
+    {
+      "chapter": 8,
+      "slug": "ch8",
+      "kicker": "Chapter 8 · Synthesis",
+      "title": "Open debates",
+      "links": [],
+      "badge": {
+        "label": "Unresolved",
+        "tone": "pink"
+      },
+      "phase": 5,
+      "model": "Debates explorer"
+    }
+  ]
+}

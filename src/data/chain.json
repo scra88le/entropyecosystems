@@ -1,0 +1,60 @@
+{
+  "links": [
+    {
+      "link": 1,
+      "name": "Sustained gradient",
+      "claim": "Sustained gradient: Earth exports ~1 W m⁻² K⁻¹ of entropy",
+      "rating": "Established",
+      "tone": "green",
+      "chapters": [1]
+    },
+    {
+      "link": 2,
+      "name": "Dissipative structures",
+      "claim": "Gradients past a threshold self-organise into dissipative structures",
+      "rating": "Established",
+      "tone": "green",
+      "chapters": [2]
+    },
+    {
+      "link": 3,
+      "name": "Replicators appear",
+      "claim": "Some structures become autocatalytic and self-copying",
+      "rating": "Weak link",
+      "tone": "pink",
+      "chapters": [3]
+    },
+    {
+      "link": 4,
+      "name": "Selection for power",
+      "claim": "Competing replicators are selected for power capture (Lotka)",
+      "rating": "Supported",
+      "tone": "yellow",
+      "chapters": [3]
+    },
+    {
+      "link": 5,
+      "name": "Matter must cycle",
+      "claim": "Energy flow through a materially closed system forces matter cycles (Morowitz)",
+      "rating": "Strong (centrepiece)",
+      "tone": "green",
+      "chapters": [4]
+    },
+    {
+      "link": 6,
+      "name": "Food webs and diversity",
+      "claim": "Patchy gradients and trophic layers favour many dissipators",
+      "rating": "Supported",
+      "tone": "yellow",
+      "chapters": [5]
+    },
+    {
+      "link": 7,
+      "name": "Working at the limit",
+      "claim": "Mature systems operate near a thermodynamic limit; which one depends on the process",
+      "rating": "Contested",
+      "tone": "pink",
+      "chapters": [6, 7]
+    }
+  ]
+}
