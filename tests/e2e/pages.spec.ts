@@ -157,3 +157,43 @@ test.describe("causal-chain explorer", () => {
     }
   });
 });
+
+test.describe("Ch 1 entropy-budget model", () => {
+  const readouts = (page: Page) =>
+    page.getByRole("region", { name: "Live model: Entropy budget" }).locator(".readouts b");
+
+  test("shows the CLAUDE.md anchor values at the defaults", async ({ page }) => {
+    const errors = collectErrors(page);
+    await page.goto("ch1/");
+    await expect(readouts(page)).toHaveText(["238 W m⁻²", "255 K", "1.19 W m⁻² K⁻¹", /^\d+%$/]);
+    await expect(page.getByLabel("Albedo")).toHaveValue("0.3");
+    await expect(page.getByLabel("Solar temperature")).toHaveValue("5772");
+    expect(errors).toEqual([]);
+  });
+
+  test("raising the albedo lowers absorbed sunlight and entropy export; Reset restores", async ({
+    page,
+  }) => {
+    await page.goto("ch1/");
+    const r = readouts(page);
+    await expect(r.nth(0)).toHaveText("238 W m⁻²");
+    await page.getByLabel("Albedo").fill("0.5");
+    await expect(r.nth(0)).toHaveText("170 W m⁻²"); // 1361 × 0.5 / 4
+    const exportText = await r.nth(2).textContent();
+    expect(parseFloat(exportText!)).toBeLessThan(1.19);
+
+    await page.getByRole("button", { name: "Reset" }).click();
+    await expect(r).toHaveText(["238 W m⁻²", "255 K", "1.19 W m⁻² K⁻¹", /^\d+%$/]);
+  });
+
+  test("the solar temperature changes entropy export but not the energy budget", async ({
+    page,
+  }) => {
+    await page.goto("ch1/");
+    const r = readouts(page);
+    await page.getByLabel("Solar temperature").fill("3000");
+    await expect(r.nth(0)).toHaveText("238 W m⁻²");
+    await expect(r.nth(1)).toHaveText("255 K");
+    await expect(r.nth(2)).not.toHaveText("1.19 W m⁻² K⁻¹");
+  });
+});
