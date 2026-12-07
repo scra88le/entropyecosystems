@@ -268,7 +268,8 @@
   .node small {
     display: block;
     font-size: 10px;
-    color: var(--muted);
+    /* Darker than --muted so it passes AA on the pink and yellow fills too. */
+    color: #4f4b40;
   }
   .node.green {
     background: var(--badge-green);
