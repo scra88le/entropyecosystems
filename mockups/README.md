@@ -22,5 +22,10 @@ Known differences between the mock-ups and CLAUDE.md, where CLAUDE.md wins:
 
 - `ch7.html` shows a yellow "Supported" badge; the agreed table rates link 7
   Contested (pink), so the site shows Contested.
+- Badge labels follow the table's wording, not the mock-ups': "Established" (not
+  "Established physics"), "Link 3: Weak link" (not "Link 3: weak"), and
+  "Strong (centrepiece)" (not "Strong · the centrepiece"). The intro's chain
+  explorer labels link 5 "Strong"; when it is ported in Phase 1 it becomes
+  "Strong (centrepiece)".
 - `ch1.html`–`ch8.html` omit the "Intro" pill from the chapter navigation; the
   site uses the navigation from `index.html` (Intro, 1–8) on every page.
