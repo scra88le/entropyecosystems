@@ -94,5 +94,81 @@
     "journal": "Reviews of Geophysics",
     "volume": "48",
     "doi": "10.1029/2008RG000275"
+  },
+  "rayleigh1916": {
+    "short": "Rayleigh 1916",
+    "authors": "Rayleigh, Lord",
+    "year": 1916,
+    "title": "On convection currents in a horizontal layer of fluid, when the higher temperature is on the under side",
+    "journal": "Philosophical Magazine (Series 6)",
+    "volume": "32",
+    "issue": "192",
+    "pages": "529–546",
+    "doi": "10.1080/14786441608635602"
+  },
+  "shan1997": {
+    "short": "Shan 1997",
+    "authors": "Shan, X.",
+    "year": 1997,
+    "title": "Simulation of Rayleigh–Bénard convection using a lattice Boltzmann method",
+    "journal": "Physical Review E",
+    "volume": "55",
+    "issue": "3",
+    "pages": "2780–2788",
+    "doi": "10.1103/PhysRevE.55.2780"
+  },
+  "guo2002": {
+    "short": "Guo et al. 2002",
+    "authors": "Guo, Z., Zheng, C. & Shi, B.",
+    "year": 2002,
+    "title": "Discrete lattice effects on the forcing term in the lattice Boltzmann method",
+    "journal": "Physical Review E",
+    "volume": "65",
+    "issue": "4",
+    "article": "046308",
+    "doi": "10.1103/PhysRevE.65.046308"
+  },
+  "pearson1958": {
+    "short": "Pearson 1958",
+    "authors": "Pearson, J. R. A.",
+    "year": 1958,
+    "title": "On convection cells induced by surface tension",
+    "journal": "Journal of Fluid Mechanics",
+    "volume": "4",
+    "pages": "489–500",
+    "doi": "10.1017/S0022112058000616"
+  },
+  "fauve2017": {
+    "short": "Fauve 2017",
+    "authors": "Fauve, S.",
+    "year": 2017,
+    "title": "Henri Bénard and pattern-forming instabilities",
+    "journal": "Comptes Rendus Physique",
+    "volume": "18",
+    "issue": "9–10",
+    "pages": "531–543",
+    "doi": "10.1016/j.crhy.2017.11.002"
+  },
+  "ahlers2009": {
+    "short": "Ahlers et al. 2009",
+    "authors": "Ahlers, G., Grossmann, S. & Lohse, D.",
+    "year": 2009,
+    "title": "Heat transfer and large scale dynamics in turbulent Rayleigh–Bénard convection",
+    "journal": "Reviews of Modern Physics",
+    "volume": "81",
+    "issue": "2",
+    "pages": "503–537",
+    "doi": "10.1103/RevModPhys.81.503"
+  },
+  "prigogine1978": {
+    "short": "Prigogine 1978",
+    "authors": "Prigogine, I.",
+    "year": 1978,
+    "title": "Time, structure, and fluctuations",
+    "journal": "Science",
+    "volume": "201",
+    "issue": "4358",
+    "pages": "777–785",
+    "doi": "10.1126/science.201.4358.777"
   }
 }
