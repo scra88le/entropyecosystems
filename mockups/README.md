@@ -29,3 +29,22 @@ Known differences between the mock-ups and CLAUDE.md, where CLAUDE.md wins:
   "Strong (centrepiece)".
 - `ch1.html`–`ch8.html` omit the "Intro" pill from the chapter navigation; the
   site uses the navigation from `index.html` (Intro, 1–8) on every page.
+
+Deliberate changes made when porting the introduction and Chapter 1 (Phase 1):
+
+- Text reworded after the science review: the intro lead no longer states
+  maximum entropy production as fact; link 6 says "most of the energy" rather
+  than "~90%" (not yet sourced); Ch 1 says "more than twenty times" (the
+  model's ratio is ≈23); several explorer link descriptions are hedged to match
+  their evidence rating. Every number now carries a citation.
+- Explorer nodes name their evidence rating (or "broken" / "no cause") in
+  words, so colour is not the only signal.
+- The broken-chain message names downstream links by number:
+  "Link 3 broken: links 4–7 lose their cause (…)".
+- Where the model panel is narrower than about 760 px (desktop windows under
+  about 1270 px), the chain wraps to two rows with the Sun and Space caps above
+  and below; at phone width it runs down the page. The mock-up's single row
+  overflows at those widths.
+- The solar-temperature slider moves in 1 K steps (arrow keys: 50 K) so the
+  sourced 5772 K default is not snapped to a grid.
+- Muted text is darkened (#6b6656) to pass WCAG AA contrast.
