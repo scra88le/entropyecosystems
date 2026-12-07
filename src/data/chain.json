@@ -6,7 +6,12 @@
       "claim": "Sustained gradient: Earth exports ~1 W m⁻² K⁻¹ of entropy",
       "rating": "Established",
       "tone": "green",
-      "chapters": [1]
+      "chapters": [1],
+      "cause": "The Sun radiates at ~5,800 K; deep space sits near 3 K.",
+      "model": "Radiative entropy budget of the planet.",
+      "consequence": "Earth must export ~1 W m⁻² K⁻¹ of entropy: a sustained, continually renewed disequilibrium.",
+      "role": "Supplies the free energy every later link spends. Exporting entropy (dₑS < 0) is what makes local order possible at all.",
+      "sources": ["prsa2016", "fixsen2009", "stephens2015", "wuliu2010"]
     },
     {
       "link": 2,
@@ -14,7 +19,12 @@
       "claim": "Gradients past a threshold self-organise into dissipative structures",
       "rating": "Established",
       "tone": "green",
-      "chapters": [2]
+      "chapters": [2],
+      "cause": "A gradient steeper than conduction or diffusion can relax.",
+      "model": "Rayleigh–Bénard convection.",
+      "consequence": "Ordered cells appear spontaneously and move heat faster than a still fluid could.",
+      "role": "Past the threshold, ordered flow carries heat, and produces entropy, faster than conduction alone; the structure persists only while the flow through it does.",
+      "sources": ["nielsen2020"]
     },
     {
       "link": 3,
@@ -22,7 +32,12 @@
       "claim": "Some structures become autocatalytic and self-copying",
       "rating": "Weak link",
       "tone": "pink",
-      "chapters": [3]
+      "chapters": [3],
+      "cause": "Chemical free energy plus autocatalytic reaction networks.",
+      "model": "Assumed starting point of the replicator arena.",
+      "consequence": "Structures that copy themselves, with heritable variation.",
+      "role": "The second law permits this and may favour it, but does not derive it. This is the weakest link in the chain.",
+      "sources": ["cushman2023"]
     },
     {
       "link": 4,
@@ -30,7 +45,12 @@
       "claim": "Competing replicators are selected for power capture (Lotka)",
       "rating": "Supported",
       "tone": "yellow",
-      "chapters": [3]
+      "chapters": [3],
+      "cause": "Replicators competing for one finite gradient.",
+      "model": "Replicator arena: uptake rate against efficiency.",
+      "consequence": "Populations tend to evolve towards maximum power rather than maximum efficiency.",
+      "role": "Natural selection tends to favour faster free-energy capture, and so faster dissipation (Lotka).",
+      "sources": ["cushman2023"]
     },
     {
       "link": 5,
@@ -38,7 +58,12 @@
       "claim": "Energy flow through a materially closed system forces matter cycles (Morowitz)",
       "rating": "Strong (centrepiece)",
       "tone": "green",
-      "chapters": [4]
+      "chapters": [4],
+      "cause": "Energy keeps flowing in; the stock of matter is effectively fixed.",
+      "model": "Morowitz cycling box model.",
+      "consequence": "Closed nutrient loops become necessary for the energy flux to continue; on Earth, decomposers close most of them.",
+      "role": "Steady dissipation through a materially closed system forces at least one material cycle.",
+      "sources": ["nielsen2020"]
     },
     {
       "link": 6,
@@ -46,7 +71,12 @@
       "claim": "Patchy gradients and trophic layers favour many dissipators",
       "rating": "Supported",
       "tone": "yellow",
-      "chapters": [5]
+      "chapters": [5],
+      "cause": "Patchy gradients, and free energy left in each trophic level.",
+      "model": "Trophic Sankey; ascendency and eco-exergy.",
+      "consequence": "Layered networks of specialists, each living on what another leaves.",
+      "role": "Each level is one more dissipation step; most of the energy is not passed on and is ultimately dissipated as heat.",
+      "sources": ["nielsen2020", "cushman2023"]
     },
     {
       "link": 7,
@@ -54,7 +84,12 @@
       "claim": "Mature systems operate near a thermodynamic limit; which one depends on the process",
       "rating": "Contested",
       "tone": "pink",
-      "chapters": [6, 7]
+      "chapters": [6, 7],
+      "cause": "Mature systems that deplete the gradients they feed on.",
+      "model": "Two-box heat engine; succession and climate.",
+      "consequence": "Mature systems are expected to run near some thermodynamic limit, such as maximum power; which limit applies, and whether ecosystems also maximise stored exergy, is disputed.",
+      "role": "Some extremum principle bounds the flux, but which one depends on the process.",
+      "sources": ["kleidon2023", "nielsen2020"]
     }
   ]
 }

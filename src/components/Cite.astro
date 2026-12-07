@@ -1,5 +1,5 @@
 ---
-import { getSource, type Source } from "../data";
+import { formatReference, getSource } from "../data";
 
 interface Props {
   /** Key into src/data/sources.json. An unknown key fails the build. */
@@ -10,17 +10,11 @@ interface Props {
 
 const { id, at } = Astro.props;
 const s = getSource(id);
-
-function reference(s: Source): string {
-  const where = [s.volume && (s.issue ? `${s.volume}(${s.issue})` : s.volume), s.article ?? s.pages]
-    .filter(Boolean)
-    .join(", ");
-  return `${s.authors} (${s.year}). ${s.title}. ${s.journal}${where ? ` ${where}` : ""}. doi:${s.doi}`;
-}
+const reference = formatReference(s);
 ---
 
 <!-- prettier-ignore -->
-<cite class="cite" data-source={id}><a href={`https://doi.org/${s.doi}`} title={reference(s)}>{s.short}</a>{at && ` ${at}`}</cite>
+<cite class="cite" data-source={id}><a href={`https://doi.org/${s.doi}`} title={reference}>{s.short}</a>{at && ` ${at}`}</cite>
 
 <style>
   .cite {

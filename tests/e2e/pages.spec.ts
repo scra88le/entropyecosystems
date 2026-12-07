@@ -48,8 +48,8 @@ for (const p of pages) {
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(p.title);
       await expect(page).toHaveTitle(`${p.title} · Second Law → Biosphere`);
 
-      // Badges must match chain.json exactly (and the intro has none).
-      await expect(page.locator(".badge")).toHaveText(p.badges);
+      // Header badges must match chain.json exactly (and the intro has none).
+      await expect(page.locator(".txt .badges .badge")).toHaveText(p.badges);
 
       await expect(page.getByRole("region", { name: `Live model: ${p.model}` })).toBeVisible();
 
@@ -89,15 +89,175 @@ test("chapter pages split 40/60 on a laptop", async ({ page }) => {
   expect(viz!.y + viz!.height).toBeLessThanOrEqual(800);
 });
 
-test("every navigation link and the intro's links resolve", async ({ page, request }) => {
+test("every navigation link and the intro's links resolve", async ({ page, context }) => {
   await page.goto("");
+  const origin = new URL(page.url()).origin;
   const hrefs = await page
     .locator("header a, main a")
     .evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
-  const internal = [...new Set(hrefs)].filter((h) => h.startsWith("http://localhost"));
+  const internal = [...new Set(hrefs)].filter((h) => new URL(h).origin === origin);
   expect(internal.length).toBe(9); // the intro and eight chapters
+  // Load each in the browser (not the request client), so the check also runs behind a proxy.
+  const tab = await context.newPage();
   for (const href of internal) {
-    const r = await request.get(href);
-    expect(r.status(), href).toBe(200);
+    const r = await tab.goto(href);
+    expect(r?.status(), href).toBe(200);
   }
+});
+
+test.describe("causal-chain explorer", () => {
+  const explorer = (page: Page) =>
+    page.getByRole("region", { name: "Live model: Causal-chain explorer" });
+
+  test("steps through the links and shows each one's detail", async ({ page }) => {
+    const errors = collectErrors(page);
+    await page.goto("");
+    const ex = explorer(page);
+    const detail = ex.getByRole("region", { name: "Selected link" });
+    await expect(detail.getByRole("heading")).toContainText("1 · Sustained gradient");
+    await expect(detail.locator(".badge")).toHaveText("Evidence: Established");
+
+    await ex.getByRole("button", { name: "Next link" }).click();
+    await expect(detail.getByRole("heading")).toContainText("2 · Dissipative structures");
+    await ex.getByRole("button", { name: "Previous link" }).click();
+    await ex.getByRole("button", { name: "Previous link" }).click();
+    await expect(detail.getByRole("heading")).toContainText("7 · Working at the limit");
+    await expect(detail.locator(".badge")).toHaveText("Evidence: Contested");
+    await expect(detail).toContainText("Chapters 6–7");
+    expect(errors).toEqual([]);
+  });
+
+  test("breaking a link strikes out everything downstream, and restoring undoes it", async ({
+    page,
+  }) => {
+    await page.goto("");
+    const ex = explorer(page);
+    await ex.getByRole("button", { name: /Replicators appear/ }).click();
+    await ex.getByRole("button", { name: "Break link 3" }).click();
+
+    await expect(ex.locator(".msg")).toHaveText(
+      "Link 3 broken: links 4–7 lose their cause (selection for power; matter must cycle; food webs and diversity; working at the limit).",
+    );
+    const nodes = ex.locator(".node");
+    await expect(nodes.nth(1)).not.toHaveClass(/\boff\b/);
+    for (const i of [2, 3, 4, 5, 6]) await expect(nodes.nth(i)).toHaveClass(/\boff\b/);
+    await expect(nodes.nth(2)).toContainText("broken");
+    await expect(nodes.nth(3)).toContainText("no cause");
+
+    const restoreAll = ex.getByRole("button", { name: "Restore all" });
+    await restoreAll.click();
+    await expect(ex.locator(".msg")).toHaveText(/^All seven links intact/);
+    await expect(ex.locator(".node.off")).toHaveCount(0);
+    // It stays focusable once there is nothing left to restore.
+    await expect(restoreAll).toBeFocused();
+    await expect(restoreAll).toHaveAttribute("aria-disabled", "true");
+  });
+
+  test("names each link's evidence rating in words, not just by colour", async ({ page }) => {
+    await page.goto("");
+    const ex = explorer(page);
+    await expect(
+      ex.getByRole("button", { name: /Replicators appear.*Evidence: Weak link/ }),
+    ).toBeVisible();
+    await expect(ex.locator(".node .foot").nth(4)).toHaveText(
+      "Evidence:\u00a0Strong (centrepiece)",
+    );
+  });
+
+  test("announces the reader's selection", async ({ page }) => {
+    await page.goto("");
+    const ex = explorer(page);
+    await ex.getByRole("button", { name: "Next link" }).click();
+    await expect(ex.locator(".visually-hidden[aria-live]")).toHaveText(
+      "Link 2 of 7: Dissipative structures. Evidence: Established.",
+    );
+  });
+
+  for (const [width, height] of [
+    [1280, 800],
+    [1024, 768],
+    [900, 700],
+    [800, 600],
+  ]) {
+    test(`keeps the chain inside its panel at ${width}×${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto("");
+      const ex = explorer(page);
+      await expect(ex.locator(".node")).toHaveCount(7);
+      const panel = (await ex.boundingBox())!;
+      for (const box of [
+        await ex.locator(".end.space").boundingBox(),
+        await ex.locator(".node").last().boundingBox(),
+      ]) {
+        expect(box!.x + box!.width).toBeLessThanOrEqual(panel.x + panel.width + 0.5);
+      }
+      const overflow = await ex.locator(".chain").evaluate((el) => el.scrollWidth - el.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+      const nodeOverflow = await ex
+        .locator(".node")
+        .evaluateAll((els) => Math.max(...els.map((el) => el.scrollWidth - el.clientWidth)));
+      expect(nodeOverflow).toBeLessThanOrEqual(0);
+    });
+  }
+
+  test("hides Step through when the reader prefers reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("");
+    const ex = explorer(page);
+    await expect(ex.getByRole("button", { name: "Next link" })).toBeVisible();
+    await expect(ex.getByRole("button", { name: "Step through" })).toHaveCount(0);
+  });
+
+  test("cites every temperature it shows", async ({ page }) => {
+    await page.goto("");
+    const temps = explorer(page).locator(".temps");
+    for (const short of [
+      "Prša et al. 2016",
+      "Fixsen 2009",
+      "Stephens et al. 2015",
+      "CODATA 2018",
+    ]) {
+      await expect(temps.getByRole("link", { name: short })).toHaveAttribute("href", /doi\.org/);
+    }
+  });
+});
+
+test.describe("Ch 1 entropy-budget model", () => {
+  const readouts = (page: Page) =>
+    page.getByRole("region", { name: "Live model: Entropy budget" }).locator(".readouts b");
+
+  test("shows the CLAUDE.md anchor values at the defaults", async ({ page }) => {
+    const errors = collectErrors(page);
+    await page.goto("ch1/");
+    await expect(readouts(page)).toHaveText(["238 W m⁻²", "255 K", "1.19 W m⁻² K⁻¹", /^\d+%$/]);
+    await expect(page.getByLabel("Albedo")).toHaveValue("0.3");
+    await expect(page.getByLabel("Solar temperature")).toHaveValue("5772");
+    expect(errors).toEqual([]);
+  });
+
+  test("raising the albedo lowers absorbed sunlight and entropy export; Reset restores", async ({
+    page,
+  }) => {
+    await page.goto("ch1/");
+    const r = readouts(page);
+    await expect(r.nth(0)).toHaveText("238 W m⁻²");
+    await page.getByLabel("Albedo").fill("0.5");
+    await expect(r.nth(0)).toHaveText("170 W m⁻²"); // 1361 × 0.5 / 4
+    const exportText = await r.nth(2).textContent();
+    expect(parseFloat(exportText!)).toBeLessThan(1.19);
+
+    await page.getByRole("button", { name: "Reset" }).click();
+    await expect(r).toHaveText(["238 W m⁻²", "255 K", "1.19 W m⁻² K⁻¹", /^\d+%$/]);
+  });
+
+  test("the solar temperature changes entropy export but not the energy budget", async ({
+    page,
+  }) => {
+    await page.goto("ch1/");
+    const r = readouts(page);
+    await page.getByLabel("Solar temperature").fill("3000");
+    await expect(r.nth(0)).toHaveText("238 W m⁻²");
+    await expect(r.nth(1)).toHaveText("255 K");
+    await expect(r.nth(2)).not.toHaveText("1.19 W m⁻² K⁻¹");
+  });
 });

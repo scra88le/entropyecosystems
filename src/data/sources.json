@@ -30,5 +30,69 @@
     "volume": "14",
     "pages": "861–896",
     "doi": "10.5194/esd-14-861-2023"
+  },
+  "prsa2016": {
+    "short": "Prša et al. 2016",
+    "authors": "Prša, A., Harmanec, P., Torres, G., et al.",
+    "year": 2016,
+    "title": "Nominal values for selected solar and planetary quantities: IAU 2015 Resolution B3",
+    "journal": "The Astronomical Journal",
+    "volume": "152",
+    "issue": "2",
+    "article": "41",
+    "doi": "10.3847/0004-6256/152/2/41"
+  },
+  "stephens2015": {
+    "short": "Stephens et al. 2015",
+    "authors": "Stephens, G. L., O’Brien, D., Webster, P. J., Pilewski, P., Kato, S. & Li, J.-L.",
+    "year": 2015,
+    "title": "The albedo of Earth",
+    "journal": "Reviews of Geophysics",
+    "volume": "53",
+    "issue": "1",
+    "pages": "141–163",
+    "doi": "10.1002/2014RG000449"
+  },
+  "codata2018": {
+    "short": "CODATA 2018",
+    "authors": "Tiesinga, E., Mohr, P. J., Newell, D. B. & Taylor, B. N.",
+    "year": 2021,
+    "title": "CODATA recommended values of the fundamental physical constants: 2018",
+    "journal": "Reviews of Modern Physics",
+    "volume": "93",
+    "issue": "2",
+    "article": "025010",
+    "doi": "10.1103/RevModPhys.93.025010"
+  },
+  "fixsen2009": {
+    "short": "Fixsen 2009",
+    "authors": "Fixsen, D. J.",
+    "year": 2009,
+    "title": "The temperature of the cosmic microwave background",
+    "journal": "The Astrophysical Journal",
+    "volume": "707",
+    "issue": "2",
+    "pages": "916–920",
+    "doi": "10.1088/0004-637X/707/2/916"
+  },
+  "petela1964": {
+    "short": "Petela 1964",
+    "authors": "Petela, R.",
+    "year": 1964,
+    "title": "Exergy of heat radiation",
+    "journal": "Journal of Heat Transfer",
+    "volume": "86",
+    "issue": "2",
+    "pages": "187–192",
+    "doi": "10.1115/1.3687092"
+  },
+  "wuliu2010": {
+    "short": "Wu & Liu 2010",
+    "authors": "Wu, W. & Liu, Y.",
+    "year": 2010,
+    "title": "Radiation entropy flux and entropy production of the Earth system",
+    "journal": "Reviews of Geophysics",
+    "volume": "48",
+    "doi": "10.1029/2008RG000275"
   }
 }
