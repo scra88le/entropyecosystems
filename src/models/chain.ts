@@ -32,12 +32,6 @@ export function isOff(link: number, broken: number | null): boolean {
   return broken !== null && link >= broken;
 }
 
-/** Joins items as "a, b and c" (British style, no serial comma). */
-function listJoin(items: string[]): string {
-  if (items.length <= 1) return items.join("");
-  return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
-}
-
 /**
  * The status line under the chain.
  * @param broken number of the broken link, or null
@@ -54,12 +48,12 @@ export function chainMessage(broken: number | null, names: string[]): string {
   if (broken === count) {
     return `Link ${count} broken: the system still dissipates, but nothing holds it at a thermodynamic limit.`;
   }
-  const down = downstreamOf(broken, count).map((l) => names[l - 1].toLowerCase());
-  const verb =
+  const down = downstreamOf(broken, count);
+  // Names are listed with semicolons: some contain "and", so a comma list would be ambiguous.
+  const named = down.map((l) => names[l - 1].toLowerCase()).join("; ");
+  const which =
     down.length === 1
-      ? "loses its cause"
-      : down.length === 2
-        ? "lose their cause"
-        : "all lose their cause";
-  return `Link ${broken} broken: ${listJoin(down)} ${verb}.`;
+      ? `link ${down[0]} loses its cause`
+      : `links ${down[0]}–${down[down.length - 1]} lose their cause`;
+  return `Link ${broken} broken: ${which} (${named}).`;
 }

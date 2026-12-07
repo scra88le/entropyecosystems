@@ -136,7 +136,7 @@ test.describe("causal-chain explorer", () => {
     await ex.getByRole("button", { name: "Break link 3" }).click();
 
     await expect(ex.locator(".msg")).toHaveText(
-      "Link 3 broken: selection for power, matter must cycle, food webs and diversity and working at the limit all lose their cause.",
+      "Link 3 broken: links 4–7 lose their cause (selection for power; matter must cycle; food webs and diversity; working at the limit).",
     );
     const nodes = ex.locator(".node");
     await expect(nodes.nth(1)).not.toHaveClass(/\boff\b/);
@@ -152,7 +152,12 @@ test.describe("causal-chain explorer", () => {
   test("cites every temperature it shows", async ({ page }) => {
     await page.goto("");
     const temps = explorer(page).locator(".temps");
-    for (const short of ["Prša et al. 2016", "Fixsen 2009", "Kleidon 2023"]) {
+    for (const short of [
+      "Prša et al. 2016",
+      "Fixsen 2009",
+      "Stephens et al. 2015",
+      "CODATA 2018",
+    ]) {
       await expect(temps.getByRole("link", { name: short })).toHaveAttribute("href", /doi\.org/);
     }
   });

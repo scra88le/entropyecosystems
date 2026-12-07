@@ -66,17 +66,19 @@ describe("chainMessage", () => {
     expect(chainMessage(null, names)).toMatch(/^All seven links intact/);
   });
 
-  it("names every downstream link, in order, in lower case", () => {
+  it("gives the range of downstream links and names each, in order, in lower case", () => {
     expect(chainMessage(5, names)).toBe(
-      "Link 5 broken: food webs and diversity and working at the limit lose their cause.",
+      "Link 5 broken: links 6–7 lose their cause (food webs and diversity; working at the limit).",
     );
     expect(chainMessage(3, names)).toBe(
-      "Link 3 broken: selection for power, matter must cycle, food webs and diversity and working at the limit all lose their cause.",
+      "Link 3 broken: links 4–7 lose their cause (selection for power; matter must cycle; food webs and diversity; working at the limit).",
     );
   });
 
   it("uses the singular for one downstream link", () => {
-    expect(chainMessage(6, names)).toBe("Link 6 broken: working at the limit loses its cause.");
+    expect(chainMessage(6, names)).toBe(
+      "Link 6 broken: link 7 loses its cause (working at the limit).",
+    );
   });
 
   it("has its own message for the last link", () => {
