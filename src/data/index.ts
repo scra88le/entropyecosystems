@@ -11,6 +11,16 @@ export interface Link {
   rating: string;
   tone: Tone;
   chapters: number[];
+  /** Explorer text: what drives this link. */
+  cause: string;
+  /** Explorer text: the model that tests it. */
+  model: string;
+  /** Explorer text: what follows from it. */
+  consequence: string;
+  /** Explorer text: the second law's part in it. */
+  role: string;
+  /** Keys into sources.json backing this link's explorer text. */
+  sources: string[];
 }
 
 export interface Badge {
@@ -90,6 +100,20 @@ export function getSource(key: string): Source {
   const source = sources[key];
   if (!source) throw new Error(`Unknown source key "${key}": add it to sources.json`);
   return source;
+}
+
+/** The full reference for a source, as shown in tooltips and source lists. */
+export function formatReference(s: Source): string {
+  const vol = s.volume && (s.issue ? `${s.volume}(${s.issue})` : s.volume);
+  const where = [vol, s.article ?? s.pages].filter(Boolean).join(", ");
+  return `${s.authors} (${s.year}). ${s.title}. ${s.journal}${where ? ` ${where}` : ""}. doi:${s.doi}`;
+}
+
+/** "Chapter 1" or "Chapters 6–7": where a link is tested. */
+export function chapterLabel(link: Link): string {
+  const cs = link.chapters;
+  if (cs.length === 1) return `Chapter ${cs[0]}`;
+  return `Chapters ${cs[0]}–${cs[cs.length - 1]}`;
 }
 
 /** Joins a site-relative path to the configured base, e.g. withBase("ch1/"). */
