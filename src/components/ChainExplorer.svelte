@@ -102,11 +102,18 @@
       title={formatReference(getSource("fixsen2009"))}
     >
       {getSource("fixsen2009").short}
-    </a>). Heat out at ~255 K: Earth's emission temperature (<a
-      href={`https://doi.org/${getSource("kleidon2023").doi}`}
-      title={formatReference(getSource("kleidon2023"))}
+    </a>). Heat out at ~255 K: Earth's emission temperature, at which a blackbody sheds the sunlight
+    Earth absorbs (<a
+      href={`https://doi.org/${getSource("stephens2015").doi}`}
+      title={formatReference(getSource("stephens2015"))}
     >
-      {getSource("kleidon2023").short}
+      {getSource("stephens2015").short}
+    </a>;
+    <a
+      href={`https://doi.org/${getSource("codata2018").doi}`}
+      title={formatReference(getSource("codata2018"))}
+    >
+      {getSource("codata2018").short}
     </a>).
   </p>
 

@@ -85,5 +85,14 @@
     "issue": "2",
     "pages": "187–192",
     "doi": "10.1115/1.3687092"
+  },
+  "wuliu2010": {
+    "short": "Wu & Liu 2010",
+    "authors": "Wu, W. & Liu, Y.",
+    "year": 2010,
+    "title": "Radiation entropy flux and entropy production of the Earth system",
+    "journal": "Reviews of Geophysics",
+    "volume": "48",
+    "doi": "10.1029/2008RG000275"
   }
 }

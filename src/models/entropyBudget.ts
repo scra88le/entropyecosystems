@@ -18,7 +18,7 @@
  * The factor 4/3 is the entropy-to-energy ratio of blackbody radiation (s = (4/3) u / T).
  * In steady state the Earth system's entropy does not change (dS = 0), so by Prigogine's
  * balance dS = dᵢS + dₑS the net export σ = −dₑS equals the entropy produced inside the
- * Earth system, dᵢS ≥ 0 (Kleidon 2023, kleidon2023).
+ * Earth system, dᵢS ≥ 0 (Nielsen et al. 2020, nielsen2020).
  *
  * State: none. Inputs are S, α and T☉; every output follows from them.
  *
@@ -42,9 +42,13 @@
  *   - J = 0 (α = 1 or S = 0): Tₑ = 0, all fluxes 0, σ = 0, ψ = 0, ratio = null.
  *
  * Simplifications
- *   - Sunlight is treated as undiluted blackbody radiation at T☉. Real sunlight at Earth is
- *     dilute (it fills a small solid angle), so its entropy per unit energy is somewhat
- *     higher than (4/3)/T☉; Ṡ_in here is a lower bound and σ an upper bound.
+ *   - Sunlight is counted as a direct blackbody beam from a surface at T☉. Radiance is
+ *     conserved along a ray, so the beam itself carries (4/3)J/T☉. Counting sunlight instead
+ *     as dilute, isotropic radiation (as it becomes once scattered) gives a larger Ṡ_in and
+ *     a smaller σ; the result depends on how radiation entropy is counted (Wu & Liu 2010,
+ *     wuliu2010).
+ *   - Reflected sunlight, and the entropy it carries, is left out: only the absorbed flux J
+ *     enters the budget.
  *   - Earth emits as a single blackbody at one planetary emission temperature Tₑ; no
  *     atmosphere, spectral structure or spatial variation.
  *   - The solar-temperature input changes only the radiation temperature of sunlight, not
@@ -75,7 +79,7 @@ export const SOURCES = {
   albedo: "stephens2015",
   solarTemperature: "prsa2016",
   stefanBoltzmann: "codata2018",
-  entropyBalance: "kleidon2023",
+  entropyBalance: "nielsen2020",
   exergyShare: "petela1964",
 } as const;
 
