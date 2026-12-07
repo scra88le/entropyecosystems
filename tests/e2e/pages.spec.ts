@@ -23,6 +23,17 @@ const pages = [
   })),
 ];
 
+/**
+ * Load a page and wait until its model island has hydrated. Until then the server-rendered
+ * controls are inert, so a click would be lost (noticeable on the live site, where scripts
+ * arrive later than from the local preview server).
+ */
+async function gotoReady(page: Page, path: string) {
+  await page.goto(path);
+  await page.locator(".viz").scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => !document.querySelector("astro-island[ssr]"));
+}
+
 function collectErrors(page: Page): string[] {
   const errors: string[] = [];
   page.on("console", (m) => {
@@ -111,7 +122,7 @@ test.describe("causal-chain explorer", () => {
 
   test("steps through the links and shows each one's detail", async ({ page }) => {
     const errors = collectErrors(page);
-    await page.goto("");
+    await gotoReady(page, "");
     const ex = explorer(page);
     const detail = ex.getByRole("region", { name: "Selected link" });
     await expect(detail.getByRole("heading")).toContainText("1 · Sustained gradient");
@@ -130,7 +141,7 @@ test.describe("causal-chain explorer", () => {
   test("breaking a link strikes out everything downstream, and restoring undoes it", async ({
     page,
   }) => {
-    await page.goto("");
+    await gotoReady(page, "");
     const ex = explorer(page);
     await ex.getByRole("button", { name: /Replicators appear/ }).click();
     await ex.getByRole("button", { name: "Break link 3" }).click();
@@ -154,7 +165,7 @@ test.describe("causal-chain explorer", () => {
   });
 
   test("names each link's evidence rating in words, not just by colour", async ({ page }) => {
-    await page.goto("");
+    await gotoReady(page, "");
     const ex = explorer(page);
     await expect(
       ex.getByRole("button", { name: /Replicators appear.*Evidence: Weak link/ }),
@@ -165,7 +176,7 @@ test.describe("causal-chain explorer", () => {
   });
 
   test("announces the reader's selection", async ({ page }) => {
-    await page.goto("");
+    await gotoReady(page, "");
     const ex = explorer(page);
     await ex.getByRole("button", { name: "Next link" }).click();
     await expect(ex.locator(".visually-hidden[aria-live]")).toHaveText(
@@ -181,7 +192,7 @@ test.describe("causal-chain explorer", () => {
   ]) {
     test(`keeps the chain inside its panel at ${width}×${height}`, async ({ page }) => {
       await page.setViewportSize({ width, height });
-      await page.goto("");
+      await gotoReady(page, "");
       const ex = explorer(page);
       await expect(ex.locator(".node")).toHaveCount(7);
       const panel = (await ex.boundingBox())!;
@@ -202,14 +213,14 @@ test.describe("causal-chain explorer", () => {
 
   test("hides Step through when the reader prefers reduced motion", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("");
+    await gotoReady(page, "");
     const ex = explorer(page);
     await expect(ex.getByRole("button", { name: "Next link" })).toBeVisible();
     await expect(ex.getByRole("button", { name: "Step through" })).toHaveCount(0);
   });
 
   test("cites every temperature it shows", async ({ page }) => {
-    await page.goto("");
+    await gotoReady(page, "");
     const temps = explorer(page).locator(".temps");
     for (const short of [
       "Prša et al. 2016",
@@ -228,7 +239,7 @@ test.describe("Ch 1 entropy-budget model", () => {
 
   test("shows the CLAUDE.md anchor values at the defaults", async ({ page }) => {
     const errors = collectErrors(page);
-    await page.goto("ch1/");
+    await gotoReady(page, "ch1/");
     await expect(readouts(page)).toHaveText(["238 W m⁻²", "255 K", "1.19 W m⁻² K⁻¹", /^\d+%$/]);
     await expect(page.getByLabel("Albedo")).toHaveValue("0.3");
     await expect(page.getByLabel("Solar temperature")).toHaveValue("5772");
@@ -238,7 +249,7 @@ test.describe("Ch 1 entropy-budget model", () => {
   test("raising the albedo lowers absorbed sunlight and entropy export; Reset restores", async ({
     page,
   }) => {
-    await page.goto("ch1/");
+    await gotoReady(page, "ch1/");
     const r = readouts(page);
     await expect(r.nth(0)).toHaveText("238 W m⁻²");
     await page.getByLabel("Albedo").fill("0.5");
@@ -253,7 +264,7 @@ test.describe("Ch 1 entropy-budget model", () => {
   test("the solar temperature changes entropy export but not the energy budget", async ({
     page,
   }) => {
-    await page.goto("ch1/");
+    await gotoReady(page, "ch1/");
     const r = readouts(page);
     await page.getByLabel("Solar temperature").fill("3000");
     await expect(r.nth(0)).toHaveText("238 W m⁻²");
