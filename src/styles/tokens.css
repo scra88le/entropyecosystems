@@ -163,3 +163,8 @@ a {
   padding-top: 6px;
   margin: 4px 0 0;
 }
+
+/* A paragraph that holds components (MDX would otherwise nest <p> in <p>). */
+.para {
+  margin-bottom: 7px;
+}

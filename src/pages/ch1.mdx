@@ -1,3 +1,22 @@
 import ChapterLayout from "../components/ChapterLayout.astro";
+import Equation from "../components/Equation.astro";
+import Cite from "../components/Cite.astro";
+import EntropyBudget from "../viz/EntropyBudget.svelte";
 
-<ChapterLayout chapter={1} />
+<ChapterLayout chapter={1}>
+  <div class="para">Earth absorbs sunlight emitted at ~5,800 K (<Cite id="prsa2016" />) and re-radiates the same energy to space at ~255 K (<Cite id="kleidon2023" />). Energy in equals energy out, but the entropy leaving is more than twenty times the entropy arriving: the ratio is the Sun's temperature over Earth's emission temperature.</div>
+
+  <p>That export is the budget every structure on Earth, living or not, draws on. In a steady state it equals the entropy produced inside the Earth system, by everything from winds to ecosystems.</p>
+
+  <Equation display tex="\sigma \approx \tfrac{4}{3}\left(\frac{J}{T_e} - \frac{J}{T_\odot}\right)" label="sigma is approximately four thirds times, J over T e minus J over T sun" />
+
+  <div class="caption">σ: net entropy export, W m⁻² K⁻¹. J: absorbed sunlight, about 238 W m⁻², from a solar irradiance of 1361 W m⁻² (<Cite id="prsa2016" />) and an albedo of about 0.3 (<Cite id="stephens2015" />). Tₑ: emission temperature. T☉: the Sun's effective temperature, 5772 K (<Cite id="prsa2016" />).</div>
+
+  <p class="caption">Try: raise the albedo. Less sunlight is absorbed, so less entropy is exported.</p>
+
+  <div class="caption">The model treats sunlight and Earth's emission as blackbody radiation and gives the whole planet one emission temperature; real sunlight is diluted, which raises its entropy somewhat (<Cite id="kleidon2023" />). The exergy share follows <Cite id="petela1964" />, taking Earth's emission temperature as the reference.</div>
+
+  <div class="caption">Sources: <Cite id="kleidon2023" /> · <Cite id="nielsen2020" /> · <Cite id="prsa2016" /> · <Cite id="stephens2015" /> · <Cite id="codata2018" /> · <Cite id="petela1964" /></div>
+
+  <EntropyBudget slot="model" client:visible />
+</ChapterLayout>
