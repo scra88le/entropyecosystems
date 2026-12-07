@@ -14,6 +14,10 @@
   let broken = $state<number | null>(null);
   let stepping = $state(false);
   let reducedMotion = $state(false);
+  /** Text for the hidden live region: set on the reader's own selections, not by Step through. */
+  let announcement = $state("");
+  let stepButton = $state<HTMLButtonElement>();
+  let nextButton = $state<HTMLButtonElement>();
 
   const link = $derived(links[selected - 1]);
   const message = $derived(chainMessage(broken, names));
@@ -23,6 +27,8 @@
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     reducedMotion = mq.matches;
     const onChange = () => {
+      // Move focus off "Step through" before it is removed, so it is not dropped to the page.
+      if (mq.matches && document.activeElement === stepButton) nextButton?.focus();
       reducedMotion = mq.matches;
       if (reducedMotion) stepping = false;
     };
@@ -39,6 +45,8 @@
   function select(n: number) {
     stepping = false;
     selected = n;
+    const l = links[n - 1];
+    announcement = `Link ${n} of ${count}: ${l.name}. Evidence: ${l.rating}.`;
   }
 
   function toggleBreak() {
@@ -47,6 +55,7 @@
   }
 
   function restoreAll() {
+    if (broken === null) return;
     stepping = false;
     broken = null;
   }
@@ -80,8 +89,18 @@
               aria-pressed={l.link === selected}
               onclick={() => select(l.link)}
             >
-              <small>Link {l.link}{status(l.link) && ` · ${status(l.link)}`}</small>
+              <small>Link {l.link}</small>
               <span class="name">{l.name}</span>
+              <!-- Rating in words, so colour is not the only signal; an off node shows its status. -->
+              {#if status(l.link)}
+                <small class="foot">
+                  {status(l.link)}<span class="visually-hidden">; evidence: {l.rating}</span>
+                </small>
+              {:else}
+                <small class="foot">
+                  <span class="visually-hidden">Evidence:&nbsp;</span>{l.rating}
+                </small>
+              {/if}
             </button>
           </li>
         {/each}
@@ -125,12 +144,19 @@
     >
       ◀
     </button>
-    <button type="button" aria-label="Next link" onclick={() => select(nextLink(selected, count))}>
+    <button
+      type="button"
+      aria-label="Next link"
+      bind:this={nextButton}
+      onclick={() => select(nextLink(selected, count))}
+    >
       ▶
     </button>
     {#if !reducedMotion}
       <button
         type="button"
+        class="step"
+        bind:this={stepButton}
         class:on={stepping}
         aria-pressed={stepping}
         onclick={() => (stepping = !stepping)}
@@ -141,11 +167,13 @@
     <button type="button" onclick={toggleBreak}>
       {broken === selected ? `Restore link ${selected}` : `Break link ${selected}`}
     </button>
-    <button type="button" onclick={restoreAll} disabled={broken === null}>Restore all</button>
+    <!-- aria-disabled rather than disabled: a focused button that becomes disabled loses focus. -->
+    <button type="button" onclick={restoreAll} aria-disabled={broken === null}>Restore all</button>
     <a class="go" href={withBase("ch1/")}>Begin: Chapter 1 →</a>
   </div>
 
   <p class="msg" aria-live="polite">{message}</p>
+  <p class="visually-hidden" aria-live="polite">{announcement}</p>
 
   <section class="det" aria-label="Selected link">
     <h3>
@@ -243,8 +271,9 @@
   .chain {
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 16px;
+    /* minmax(0, …): columns may shrink below their longest word; names hyphenate instead. */
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 12px;
   }
   .chain li {
     position: relative;
@@ -253,7 +282,7 @@
   .chain li:not(:last-child)::after {
     content: "→";
     position: absolute;
-    right: -13px;
+    right: -11px;
     top: 50%;
     transform: translateY(-50%);
     color: var(--muted);
@@ -261,22 +290,32 @@
   }
   .node {
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
     font: inherit;
     font-size: var(--text-sm);
     line-height: 1.3;
     text-align: left;
     color: var(--ink);
     border-radius: var(--radius);
-    padding: 6px 7px;
+    padding: 6px 5px;
     min-height: 66px;
+    overflow-wrap: break-word;
+    hyphens: auto;
     border: 2px solid transparent;
     cursor: pointer;
   }
   .node small {
     display: block;
     font-size: 10px;
+    line-height: 1.25;
     /* Darker than --muted so it passes AA on the pink and yellow fills too. */
     color: #4f4b40;
+  }
+  .node .foot {
+    margin-top: auto;
+    padding-top: 3px;
   }
   .node.green {
     background: var(--badge-green);
@@ -292,7 +331,7 @@
   }
   .node.off {
     background: #e9e6de;
-    color: var(--ink-soft);
+    color: #555;
   }
   .node.off .name {
     text-decoration: line-through;
@@ -332,7 +371,7 @@
     background: var(--ink);
     color: #fff;
   }
-  .controls button:disabled {
+  .controls button[aria-disabled="true"] {
     opacity: 0.45;
     cursor: default;
   }
@@ -402,8 +441,9 @@
     margin: 0;
   }
 
-  /* Narrow screens: the chain runs down the page. */
-  @media (max-width: 799.98px) {
+  /* Narrower model panel (desktop windows under ~1270 px, tablets): two rows of links, with
+     the Sun and Space caps above and below. The panel is a size container (ChapterLayout). */
+  @container model (max-width: 759.98px) {
     .flow {
       flex-direction: column;
     }
@@ -411,11 +451,22 @@
       width: auto;
       flex-direction: row;
       gap: 8px;
-      padding: 6px 10px;
+      padding: 4px 10px;
     }
     .end b {
       display: inline;
     }
+    .chain {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      row-gap: 10px;
+    }
+    .chain li:nth-child(4)::after {
+      content: none;
+    }
+  }
+
+  /* Phone-width panel: the chain runs down the page. */
+  @container model (max-width: 439.98px) {
     .hint {
       display: none;
     }
@@ -423,7 +474,8 @@
       grid-template-columns: 1fr;
       gap: 14px;
     }
-    .chain li:not(:last-child)::after {
+    .chain li:not(:last-child)::after,
+    .chain li:nth-child(4)::after {
       content: "↓";
       right: auto;
       left: 50%;
@@ -440,6 +492,23 @@
     }
     .go {
       margin-left: 0;
+    }
+  }
+
+  /* Touch screens and phones: larger targets. */
+  @media (max-width: 799.98px) {
+    .controls button,
+    .go {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 14px;
+    }
+  }
+
+  /* Hide "Step through" before the island loads, too; the script also stops it. */
+  @media (prefers-reduced-motion: reduce) {
+    .step {
+      display: none;
     }
   }
 </style>

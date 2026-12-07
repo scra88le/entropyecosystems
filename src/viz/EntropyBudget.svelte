@@ -105,6 +105,26 @@
         : [`Same energy flux both ways; entropy out ≈ ${times}× entropy in`],
   );
 
+  // Screen readers: one labelled summary, 400 ms after the last change (not on load, and not
+  // on every slider step). The visible readouts and slider outputs are not live regions.
+  const summary = $derived(
+    `Absorbed sunlight ${fmt(budget.absorbedFlux, 0)} watts per square metre; ` +
+      `emission temperature ${fmt(budget.emissionTemperature, 0)} kelvin; ` +
+      `net entropy export ${fmt(budget.netExport, 2)} ${UNIT_SPOKEN}; ` +
+      `exergy share ${fmt(budget.exergyShare * 100, 0)} percent.`,
+  );
+  let spoken = $state("");
+  let firstRun = true;
+  $effect(() => {
+    const text = summary;
+    if (firstRun) {
+      firstRun = false;
+      return;
+    }
+    const id = setTimeout(() => (spoken = text), 400);
+    return () => clearTimeout(id);
+  });
+
   const ariaLabel = $derived(
     `Bar chart of radiative entropy fluxes. Entropy in with sunlight: ${fmt(budget.entropyIn, 3)}; ` +
       `entropy out as heat: ${fmt(budget.entropyOut, 2)} ${UNIT_SPOKEN}` +
@@ -123,7 +143,7 @@
       step="0.01"
       bind:value={albedo}
     />
-    <output for="{uid}-albedo">{fmt(albedo, 2)}</output>
+    <output for="{uid}-albedo" aria-live="off">{fmt(albedo, 2)}</output>
   </div>
   <div class="slider">
     <label for="{uid}-tsun">Solar temperature</label>
@@ -137,7 +157,7 @@
       bind:value={solarTemperature}
       onkeydown={onTempKey}
     />
-    <output for="{uid}-tsun">{fmt(solarTemperature, 0)} K</output>
+    <output for="{uid}-tsun" aria-live="off">{fmt(solarTemperature, 0)} K</output>
   </div>
 
   <div class="row">
@@ -189,7 +209,7 @@
     </svg>
   </div>
 
-  <div class="readouts" aria-live="polite">
+  <div class="readouts">
     <div>Absorbed J<b>{fmt(budget.absorbedFlux, 0)} W m⁻²</b></div>
     <div>Emission Tₑ<b>{fmt(budget.emissionTemperature, 0)} K</b></div>
     <div>Net entropy export σ<b>{fmt(budget.netExport, 2)} {UNIT}</b></div>
@@ -197,6 +217,7 @@
       Exergy share of sunlight<b>{fmt(budget.exergyShare * 100, 0)}%</b>
     </div>
   </div>
+  <p class="visually-hidden" aria-live="polite">{spoken}</p>
 </div>
 
 <style>
@@ -282,6 +303,9 @@
   }
   .in {
     fill: var(--sun);
+    /* Outline so the pale bar reaches 3:1 against white (WCAG 1.4.11). */
+    stroke: #9a6215;
+    stroke-width: 1;
   }
   .out {
     fill: var(--cool);
@@ -314,5 +338,16 @@
     font-weight: normal;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+  }
+
+  /* Phones: larger touch targets. */
+  @media (max-width: 799.98px) {
+    .reset {
+      min-height: 44px;
+      padding: 8px 14px;
+    }
+    .slider input {
+      height: 32px;
+    }
   }
 </style>

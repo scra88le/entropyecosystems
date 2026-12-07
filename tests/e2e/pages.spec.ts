@@ -144,9 +144,68 @@ test.describe("causal-chain explorer", () => {
     await expect(nodes.nth(2)).toContainText("broken");
     await expect(nodes.nth(3)).toContainText("no cause");
 
-    await ex.getByRole("button", { name: "Restore all" }).click();
+    const restoreAll = ex.getByRole("button", { name: "Restore all" });
+    await restoreAll.click();
     await expect(ex.locator(".msg")).toHaveText(/^All seven links intact/);
     await expect(ex.locator(".node.off")).toHaveCount(0);
+    // It stays focusable once there is nothing left to restore.
+    await expect(restoreAll).toBeFocused();
+    await expect(restoreAll).toHaveAttribute("aria-disabled", "true");
+  });
+
+  test("names each link's evidence rating in words, not just by colour", async ({ page }) => {
+    await page.goto("");
+    const ex = explorer(page);
+    await expect(
+      ex.getByRole("button", { name: /Replicators appear.*Evidence: Weak link/ }),
+    ).toBeVisible();
+    await expect(ex.locator(".node .foot").nth(4)).toHaveText(
+      "Evidence:\u00a0Strong (centrepiece)",
+    );
+  });
+
+  test("announces the reader's selection", async ({ page }) => {
+    await page.goto("");
+    const ex = explorer(page);
+    await ex.getByRole("button", { name: "Next link" }).click();
+    await expect(ex.locator(".visually-hidden[aria-live]")).toHaveText(
+      "Link 2 of 7: Dissipative structures. Evidence: Established.",
+    );
+  });
+
+  for (const [width, height] of [
+    [1280, 800],
+    [1024, 768],
+    [900, 700],
+    [800, 600],
+  ]) {
+    test(`keeps the chain inside its panel at ${width}×${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto("");
+      const ex = explorer(page);
+      await expect(ex.locator(".node")).toHaveCount(7);
+      const panel = (await ex.boundingBox())!;
+      for (const box of [
+        await ex.locator(".end.space").boundingBox(),
+        await ex.locator(".node").last().boundingBox(),
+      ]) {
+        expect(box!.x + box!.width).toBeLessThanOrEqual(panel.x + panel.width + 0.5);
+      }
+      const overflow = await ex.locator(".chain").evaluate((el) => el.scrollWidth - el.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+      const nodeOverflow = await ex
+        .locator(".node")
+        .evaluateAll((els) => Math.max(...els.map((el) => el.scrollWidth - el.clientWidth)));
+      expect(nodeOverflow).toBeLessThanOrEqual(0);
+    });
+  }
+
+  test("hides Step through when the reader prefers reduced motion", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("");
+    const ex = explorer(page);
+    await expect(ex.getByRole("button", { name: "Next link" })).toBeVisible();
+    await expect(ex.getByRole("button", { name: "Step through" })).toHaveCount(0);
   });
 
   test("cites every temperature it shows", async ({ page }) => {

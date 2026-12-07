@@ -95,6 +95,8 @@ const badges = isIntro ? [] : badgesFor(getChapter(chapter));
   }
 
   .viz {
+    /* Size container: models adapt to the panel's width, not the window's. */
+    container: model / inline-size;
     padding: 10px 14px;
     display: flex;
     flex-direction: column;
