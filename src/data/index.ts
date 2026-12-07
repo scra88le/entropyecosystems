@@ -1,6 +1,6 @@
-import chainData from "./chain.json";
-import chaptersData from "./chapters.json";
-import sourcesData from "./sources.json";
+import chainData from "./chain.json" with { type: "json" };
+import chaptersData from "./chapters.json" with { type: "json" };
+import sourcesData from "./sources.json" with { type: "json" };
 
 export type Tone = "green" | "yellow" | "pink";
 
