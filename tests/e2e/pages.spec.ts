@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { badgesFor, chapters, intro } from "../../src/data/index";
 
@@ -54,6 +55,18 @@ for (const p of pages) {
 
       expect(errors).toEqual([]);
     });
+
+    for (const [w, h] of [
+      [1280, 800],
+      [390, 844],
+    ]) {
+      test(`has no accessibility violations at ${w} × ${h}`, async ({ page }) => {
+        await page.setViewportSize({ width: w, height: h });
+        await page.goto(p.path);
+        const { violations } = await new AxeBuilder({ page }).analyze();
+        expect(violations.map((v) => `${v.id}: ${v.nodes.length} node(s)`)).toEqual([]);
+      });
+    }
 
     test("stacks the argument above the model on a phone", async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });

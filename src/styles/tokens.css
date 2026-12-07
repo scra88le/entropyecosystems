@@ -3,7 +3,8 @@
   /* Colour */
   --ink: #1d2433;
   --ink-soft: #667;
-  --muted: #8a8577;
+  /* Mock-ups use #8a8577 (3.5:1 on paper); darkened to pass WCAG AA (5.5:1). */
+  --muted: #6b6656;
   --paper: #fbfaf6;
   --surface: #fff;
   --rule: #e3e0d6;

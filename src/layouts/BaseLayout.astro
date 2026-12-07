@@ -18,7 +18,7 @@ const {
 
 const siteName = "Second Law → Biosphere";
 const nav = [
-  { key: "intro" as const, label: "Intro", name: intro.title, href: withBase("") },
+  { key: "intro" as const, label: "Intro", name: `Intro: ${intro.title}`, href: withBase("") },
   ...chapters.map((c) => ({
     key: c.chapter,
     label: String(c.chapter),
@@ -126,5 +126,19 @@ const nav = [
     background: var(--ink);
     border-color: var(--ink);
     color: #fff;
+  }
+
+  /* Larger tap targets on phones. */
+  @media (max-width: 799.98px) {
+    ol {
+      gap: 6px;
+    }
+    .pill {
+      min-width: 32px;
+      height: 32px;
+      line-height: 30px;
+      border-radius: 16px;
+      font-size: 13px;
+    }
   }
 </style>
