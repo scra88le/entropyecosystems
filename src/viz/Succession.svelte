@@ -334,11 +334,11 @@
   const liveLabel = $derived(
     `Line chart against years since clearing, 0 to 400, each line as a share of its maximum. ` +
       `Exergy captured rises quickly and levels off within about 50 years; exergy stored rises ` +
-      `slowly, passing half its mature value at about 90 years; the share of absorbed radiation ` +
-      `to evapotranspiration rises from the Sahara's 2 percent towards a mature forest's 70 ` +
+      `slowly, passing half its mature value at about 90 years; the share of incoming radiation ` +
+      `to evapotranspiration rises from a bare-ground 2 percent (the Sahara's share, shown for reference) towards a mature forest's 70 ` +
       `percent. Marker at ${years(now.t)}: exergy captured ${pct(now.captured)} of its plateau, ` +
       `exergy stored ${pct(now.stored)} of a mature forest's, ${pct(now.et)} of radiation to ` +
-      `evapotranspiration, ${degrees(now.cooling)} cooler than bare ground.`,
+      `evapotranspiration, surface ${degrees(now.cooling)} cooler than bare ground.`,
   );
   // The chart's label follows the regrowth but is not rewritten every frame: it updates once
   // the values have held still for a moment.
@@ -354,8 +354,8 @@
   // reader has interacted. Visible readouts are not live regions.
   const summary = $derived(
     `${years(now.t)} since clearing. Exergy captured ${pct(now.captured)} of its plateau; ` +
-      `exergy stored ${pct(now.stored)} of a mature forest's; ${pct(now.et)} of absorbed ` +
-      `radiation to evapotranspiration; ${degrees(now.cooling)} cooler than bare ground.`,
+      `exergy stored ${pct(now.stored)} of a mature forest's; ${pct(now.et)} of incoming ` +
+      `radiation to evapotranspiration; surface ${degrees(now.cooling)} cooler than bare ground.`,
   );
   let spoken = $state("");
   $effect(() => {
@@ -441,22 +441,26 @@
     <div>Exergy captured (of plateau)<b>{pct(now.captured)}</b></div>
     <div>Exergy stored (of mature)<b>{pct(now.stored)}</b></div>
     <div>Radiation to ET<b>{pct(now.et)}</b></div>
-    <div>Cooler than bare ground<b>{degrees(now.cooling)}</b></div>
+    <div>Surface cooler than bare ground<b>{degrees(now.cooling)}</b></div>
   </div>
   <p class="caption">
     Thin red line: exergy captured, as a share of its plateau. Thick green line (square marker):
     exergy stored in biomass and structure, as a share of a {T_RANGE.max}-year-old forest's. Dashed
-    blue: the share of absorbed radiation going to evapotranspiration (ET), scaled to a mature
+    blue: the share of incoming radiation going to evapotranspiration (ET), scaled to a mature
     forest's {pct(P.etMax)}; dotted: the Sahara's {pct(SAHARA_ET)} on the same scale. Vertical line: the
     year on the slider.
   </p>
   <p class="caption">
     The curves are illustrative: their shapes follow {cite(SOURCES.review)} §7.7 (exergy captured levels
-    off early while exergy stored keeps rising) but are not fitted to data, and their time scales ({P.tauC},
-    {P.tMid} and {P.tauE} years) and bare ground's {pct(P.et0)} are illustrative. Cooling is assumed to
-    rise in step with ET. Mature forest {pct(P.etMax)} of radiation to ET, Sahara
-    {pct(SAHARA_ET)}, and up to {P.coolingMax} °C cooler than bare ground: {cite(SOURCES.review)} §7.6.1.
-    MODIS land-surface temperature and ET will replace these curves in a later phase.
+    off early while exergy stored keeps rising), which compares sites of different maturity; drawing both
+    against time is this site's illustration, not fitted to data, and their time scales ({P.tauC},
+    {P.tMid} and {P.tauE} years) and bare ground's {pct(P.et0)} are illustrative (a deliberately low value;
+    bare ground in a wet climate evaporates far more). Mature forest {pct(P.etMax)} of radiation to ET,
+    Sahara
+    {pct(SAHARA_ET)}, and surfaces up to {P.coolingMax} °C cooler than their surroundings:
+    {cite(SOURCES.review)} §7.6.1. The model takes that upper figure as a mature forest's cooling relative
+    to bare ground and assumes cooling rises in step with ET. MODIS land-surface temperature and ET will
+    replace these curves in a later phase.
   </p>
   <p class="visually-hidden" aria-live="polite">{spoken}</p>
 </div>

@@ -8,7 +8,7 @@
  *   Exergy captured, share of its plateau     C(t)  = 1 − exp(−t / τ_c)
  *   Logistic build-up of stored exergy        L(t)  = 1 / (1 + exp(−(t − t_s) / w_s))
  *   Exergy stored, share of a mature forest's S(t)  = (L(t) − L(0)) / (L(400) − L(0))
- *   Share of absorbed radiation to ET         ET(t) = ET₀ + (ET_max − ET₀)(1 − exp(−t / τ_e))
+ *   Share of incoming radiation to ET         ET(t) = ET₀ + (ET_max − ET₀)(1 − exp(−t / τ_e))
  *   Surface cooling relative to bare ground   ΔT(t) = ΔT_max (ET(t) − ET₀) / (ET_max − ET₀)
  *                                                   = ΔT_max (1 − exp(−t / τ_e))        [K]
  *
@@ -22,15 +22,16 @@
  *   τ_c      time constant of exergy capture, 15 yr                       illustrative
  *   t_s      midpoint of the build-up of stored exergy, 90 yr             illustrative
  *   w_s      width of that build-up, 25 yr                                illustrative
- *   ET_max   share of absorbed radiation to evapotranspiration in a mature forest, 0.70
+ *   ET_max   share of incoming radiation to evapotranspiration in a mature forest, 0.70
  *            sourced: nielsen2020 §7.6.1 (mature Amazon rainforest, about 70%)
  *   ET₀      share on bare ground, 0.02                                   illustrative
  *            (the same source gives about 2% for the Sahara; used as a reference point,
  *            exported as SAHARA_ET, not as a measurement of a cleared plot)
  *   τ_e      time constant of the recovery of ET, 30 yr                   illustrative
  *   ΔT_max   cooling of a mature forest relative to bare ground, 25 K
- *            sourced: nielsen2020 §7.6.1 ("up to 25 °C" cooler; an upper value, a
- *            temperature difference, so 25 K)
+ *            from nielsen2020 §7.6.1: mature surfaces "up to 25 °C" cooler than their
+ *            surroundings. Taking that upper figure as the mature value, relative to bare
+ *            ground, is this model's assumption (a temperature difference, so 25 K)
  *
  * The SHAPES of all four curves are illustrative. They are chosen to match the pattern in
  * Nielsen et al. (2020) §7.7 and Fig. 20: during succession the exergy an ecosystem captures
@@ -58,9 +59,9 @@ export interface SuccessionParams {
   tMid: number;
   /** width of the logistic build-up of stored exergy w_s, yr (> 0) */
   width: number;
-  /** share of absorbed radiation to evapotranspiration in a mature forest, ET_max, dimensionless (ET₀ < ET_max ≤ 1) */
+  /** share of incoming radiation to evapotranspiration in a mature forest, ET_max, dimensionless (ET₀ < ET_max ≤ 1) */
   etMax: number;
-  /** share of absorbed radiation to evapotranspiration on bare ground, ET₀, dimensionless (0 ≤ ET₀ < ET_max) */
+  /** share of incoming radiation to evapotranspiration on bare ground, ET₀, dimensionless (0 ≤ ET₀ < ET_max) */
   et0: number;
   /** time constant of the recovery of evapotranspiration τ_e, yr (> 0) */
   tauE: number;
@@ -76,7 +77,7 @@ export interface SuccessionState {
   captured: number;
   /** exergy stored, share of a mature (400-yr) forest's S, dimensionless in [0, 1] */
   stored: number;
-  /** share of absorbed radiation to evapotranspiration ET, dimensionless in [ET₀, ET_max] */
+  /** share of incoming radiation to evapotranspiration ET, dimensionless in [ET₀, ET_max] */
   et: number;
   /** surface cooling relative to bare ground ΔT, K, in [0, ΔT_max] */
   cooling: number;
@@ -103,7 +104,7 @@ export const T_RANGE = Object.freeze({ min: 0, max: 400 });
 export const DEFAULT_T = 40;
 
 /**
- * Share of absorbed radiation to evapotranspiration over the Sahara, about 2%,
+ * Share of incoming radiation to evapotranspiration over the Sahara, about 2%,
  * dimensionless (sourced: nielsen2020 §7.6.1). A reference point on the ET scale.
  */
 export const SAHARA_ET = 0.02;
@@ -138,7 +139,7 @@ function checkParams(p: SuccessionParams): void {
   }
   if (!(p.et0 >= 0 && p.et0 < p.etMax && p.etMax <= 1)) {
     throw new RangeError(
-      `need 0 ≤ et0 < etMax ≤ 1 (shares of absorbed radiation), got et0 = ${p.et0}, etMax = ${p.etMax}`,
+      `need 0 ≤ et0 < etMax ≤ 1 (shares of incoming radiation), got et0 = ${p.et0}, etMax = ${p.etMax}`,
     );
   }
 }
