@@ -421,7 +421,7 @@
   <div class="readouts">
     <div>Regime<b>{regime}</b></div>
     <div>Heat flux, Nu<b>{fmt(nu, 2)}</b></div>
-    <div>Onset<b>Ra<sub>c</sub> ≈&nbsp;1708</b></div>
+    <div>Onset<b>Ra<sub>c</sub>&nbsp;≈&nbsp;1708</b></div>
     <div>Entropy production ÷ its conduction value<b>{fmt(dissipation, 2)}</b></div>
   </div>
   <p class="caption">
@@ -432,11 +432,10 @@
     )}); while the flow is changing the two can differ.
   </p>
   <p class="caption">
-    Ra ({cite(SOURCES.rayleighNumber)}); Ra<sub>c</sub> ≈&nbsp;{RA_C.toFixed(0)} for rigid plates ({cite(
-      SOURCES.criticalRayleigh,
-    )}). The line follows four rolls; above about 3 Ra<sub>c</sub> a fresh start can settle into six
-    narrower rolls, which carry less heat, so the live dot then sits below the line. Slider range is
-    illustrative. {reducedMotion
+    Ra ({cite(SOURCES.rayleighNumber)}); Ra<sub>c</sub>&nbsp;≈&nbsp;{RA_C.toFixed(0)} for rigid plates
+    ({cite(SOURCES.criticalRayleigh)}). The line follows four rolls; above about 3 Ra<sub>c</sub> a
+    fresh start can settle into six narrower rolls, which carry less heat, so the live dot then sits
+    below the line. Slider range is illustrative. {reducedMotion
       ? "One tiny random disturbance (at most 0.1% of ΔT, illustrative) is added before each steady-state search, so a state above onset has something to grow from."
       : "A tiny random disturbance (at most 0.05% of ΔT, illustrative) is added every tenth of a diffusion time, standing in for the small disturbances of a real fluid."}
   </p>
