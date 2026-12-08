@@ -165,7 +165,7 @@
       <path class="line power" d={powerPath} />
 
       <!-- Direct labels: efficiency at its start, power at its peak, heat flux along its line. -->
-      <text class="lab eta-lab" x={M.l + 4} y={yTop - 5}>{tiny ? "η" : "efficiency η"}</text>
+      <text class="lab eta-lab" x={M.l + 8} y={yTop - 5}>{tiny ? "η" : "efficiency η"}</text>
       <text
         class="lab flux-lab"
         transform="translate({xOf(J_LABEL_X)} {yOf(fluxShare(J_LABEL_X)) - 5}) rotate({fluxAngle})"
@@ -202,7 +202,7 @@
   <p class="caption">
     Here entropy production is P / T<sub>c</sub>, so it peaks at the same flux as power ({cite(
       SOURCES.carnot,
-    )}, eq. 5). Outputs of this illustrative model, not estimates for Earth.
+    )} eq. 5). Outputs of this illustrative model, not estimates for Earth.
   </p>
   <p class="visually-hidden" aria-live="polite">{spoken}</p>
 </div>

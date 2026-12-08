@@ -32,10 +32,17 @@
   let visible = $state(true);
   let userActed = false;
 
-  /** RK4 steps per animation frame: at 60 fps the default run settles in about 3 s. */
+  /** RK4 steps per trace sample. */
   const STEPS_PER_FRAME = 2;
-  /** Model time between trace samples (one sample per frame). */
+  /** Model time between trace samples. */
   const SAMPLE_DT = STEPS_PER_FRAME * DEFAULT_DT;
+  /** Model time per second of wall-clock time (one sample per 60 Hz frame): the default run
+   * settles in about 3 s whatever the screen's refresh rate. */
+  const MODEL_RATE = SAMPLE_DT * 60;
+  /** Longest wall-clock gap counted in one frame, s (a stalled tab does not jump ahead). */
+  const MAX_FRAME_S = 0.05;
+  /** The run counts as settled, and the loop idles, when no stock moves more than this per sample. */
+  const SETTLED = 1e-9;
   /** Model time shown in the trace window. */
   const WINDOW = 30;
   const MAX_POINTS = Math.round(WINDOW / SAMPLE_DT) + 1;
@@ -48,6 +55,8 @@
   let trace: number[] = [];
   let shown = $state<CyclingState>({ ...DEFAULT_STATE });
   let traceVersion = $state(0);
+  /** True once the run has stopped changing; any input wakes it. */
+  let settled = $state(false);
 
   const uptake = $derived(throughput(shown, params));
   const steadyUptake = $derived(throughput(steadyState(params), params));
@@ -65,12 +74,37 @@
     traceVersion += 1;
   }
 
-  function advance() {
+  /** Advance one trace sample; returns the largest change in any stock. */
+  function sample(): number {
     const p = { ...DEFAULT_PARAMS, d };
+    const before = stocks;
     for (let k = 0; k < STEPS_PER_FRAME; k++) stocks = step(stocks, p, DEFAULT_DT);
     trace.push(throughput(stocks, p));
     if (trace.length > MAX_POINTS) trace.splice(0, trace.length - MAX_POINTS);
+    return Math.max(
+      Math.abs(stocks.N - before.N),
+      Math.abs(stocks.B - before.B),
+      Math.abs(stocks.D - before.D),
+    );
+  }
+
+  let pending = 0;
+  function advance(seconds: number) {
+    pending += Math.min(seconds, MAX_FRAME_S) * MODEL_RATE;
+    let change = Infinity;
+    while (pending >= SAMPLE_DT) {
+      change = sample();
+      pending -= SAMPLE_DT;
+    }
+    if (change < SETTLED) settled = true;
     publish();
+  }
+
+  /** Any input restarts a paused or settled run, so the readouts follow the controls. */
+  function wake() {
+    userActed = true;
+    settled = false;
+    playing = true;
   }
 
   /**
@@ -96,15 +130,20 @@
 
   // ---- Animation loop ---------------------------------------------------------------------
   let raf = 0;
-  function frame() {
+  let last = 0;
+  function frame(t: number) {
     raf = 0;
-    if (reducedMotion || !playing || !visible) return;
-    advance();
+    if (reducedMotion || !playing || !visible || settled) return;
+    if (last) advance((t - last) / 1000);
+    last = t;
     raf = requestAnimationFrame(frame);
   }
   $effect(() => {
-    if (!reducedMotion && playing && visible) {
-      if (!raf) raf = requestAnimationFrame(frame);
+    if (!reducedMotion && playing && visible && !settled) {
+      if (!raf) {
+        last = 0;
+        raf = requestAnimationFrame(frame);
+      }
     } else if (raf) {
       cancelAnimationFrame(raf);
       raf = 0;
@@ -144,22 +183,22 @@
 
   // ---- Controls ---------------------------------------------------------------------------
   function onSlider(e: Event & { currentTarget: HTMLInputElement }) {
-    userActed = true;
+    wake();
     d = e.currentTarget.valueAsNumber;
     if (reducedMotion) runStatic();
   }
 
   function removeDecomposers() {
-    userActed = true;
+    wake();
     d = 0;
     if (reducedMotion) runStatic();
   }
 
   function reset() {
-    userActed = true;
+    wake();
     d = DEFAULT_PARAMS.d;
     stocks = { ...DEFAULT_STATE };
-    trace = [];
+    trace = [throughput(stocks, DEFAULT_PARAMS)];
     if (reducedMotion) runStatic();
     else publish();
   }
@@ -167,6 +206,7 @@
   function togglePlay() {
     userActed = true;
     playing = !playing;
+    settled = false;
   }
 
   // ---- Chart geometry ---------------------------------------------------------------------
@@ -249,12 +289,21 @@
   });
 
   // ---- Text alternatives ------------------------------------------------------------------
-  const ariaLabel = $derived(
+  const liveLabel = $derived(
     `Line chart of throughput (uptake) over the last ${WINDOW} model time units: now ` +
       `${fmt(uptake, 3)}; steady state for this decomposition rate ${fmt(steadyUptake, 3)}. ` +
       `Stacked bar of the nutrient stock: nutrients ${pct(shown.N)}, biomass ${pct(shown.B)}, ` +
       `detritus ${pct(shown.D)}.`,
   );
+  // The chart's label follows the run but is not rewritten every frame: it updates once the
+  // values have held still for a moment (and at once when the run is settled or static).
+  // svelte-ignore state_referenced_locally
+  let ariaLabel = $state(liveLabel);
+  $effect(() => {
+    const text = liveLabel;
+    const id = setTimeout(() => (ariaLabel = text), 1000);
+    return () => clearTimeout(id);
+  });
 
   // Screen readers: announce once the state has settled (text unchanged for 1.5 s), and only
   // after the reader has interacted. Visible readouts are not live regions.
