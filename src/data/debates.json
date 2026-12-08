@@ -1,0 +1,184 @@
+{
+  "principles": [
+    {
+      "id": "max-exergy-storage",
+      "name": "Maximum exergy storage",
+      "framing": "ecology",
+      "proponents": "Jørgensen and colleagues",
+      "claim": {
+        "text": "As an ecosystem develops it stores more exergy, the free energy and information held in its biomass, and of the states open to it, it tends towards those that store the most.",
+        "cite": [
+          { "source": "nielsen2020", "at": "Table 1" },
+          { "source": "nielsen2020", "at": "§7.3" }
+        ]
+      },
+      "evidence": {
+        "text": "Succession is accompanied by rising exergy, with most of the supporting evidence from aquatic ecosystems. Models that let their parameters adjust to maximise exergy reproduce observed shifts in species composition.",
+        "cite": [
+          { "source": "nielsen2020", "at": "abstract" },
+          { "source": "nielsen2020", "at": "§7.4" }
+        ]
+      },
+      "objection": {
+        "text": "The value depends on the reference state. Early versions needed the probability of finding organisms at thermodynamic equilibrium, a number too small to measure; eco-exergy, with dead organic matter as the reference, was developed in answer to that criticism.",
+        "cite": [
+          { "source": "nielsen2020", "at": "§7.3.3" },
+          { "source": "nielsen2020", "at": "§8" }
+        ]
+      },
+      "fits": {
+        "text": "Ecosystem development and models of changing communities, especially in water. In Chapter 7 it is the stored exergy that keeps rising after captured exergy levels off.",
+        "cite": [{ "source": "nielsen2020", "at": "§7.7" }]
+      },
+      "chapters": [5, 7]
+    },
+    {
+      "id": "max-exergy-degradation",
+      "name": "Maximum exergy degradation",
+      "framing": "ecology",
+      "proponents": "Schneider and Kay",
+      "claim": {
+        "text": "Ecosystems develop to degrade the gradients they live on as fully as they can: the structures that emerge are those that make most use of the gradient.",
+        "cite": [
+          { "source": "nielsen2020", "at": "§7.5" },
+          { "source": "nielsen2020", "at": "Table 1" }
+        ]
+      },
+      "evidence": {
+        "text": "Remote sensing shows that mature ecosystems, from rainforests to old Douglas fir stands, send more of the radiation they absorb into evapotranspiration and run cooler than younger or bare surfaces.",
+        "cite": [{ "source": "nielsen2020", "at": "§7.6.1–7.6.2" }]
+      },
+      "objection": {
+        "text": "Degradation alone misses what ecosystems build: more structure emerges as gradients are used, and once resources become limiting, efficiency matters more than throughput. Kleidon adds that 'ecosystems maximise entropy production' supplies no mechanism; the exchange of gases at the leaf surface can.",
+        "cite": [
+          { "source": "nielsen2020", "at": "§7.7" },
+          { "source": "kleidon2023", "at": "§3.3" }
+        ]
+      },
+      "fits": {
+        "text": "Early succession, and the energy balance of vegetated land: the evapotranspiration and cooling in Chapter 7.",
+        "cite": [{ "source": "nielsen2020", "at": "§7.6–7.7" }]
+      },
+      "chapters": [2, 7]
+    },
+    {
+      "id": "max-entropy-production",
+      "name": "Maximum entropy production",
+      "framing": "physics",
+      "proponents": "Paltridge; Lorenz and colleagues; Martyushev",
+      "claim": {
+        "text": "A system far from equilibrium, with enough freedom to choose among steady states, settles in the one that produces entropy fastest.",
+        "cite": [
+          { "source": "kleidon2023", "at": "§1" },
+          { "source": "nielsen2020", "at": "Table 1" }
+        ]
+      },
+      "evidence": {
+        "text": "Its main application is to the atmosphere's poleward heat transport: simple climate models that maximise the entropy produced by this transport reproduce the observed pattern.",
+        "cite": [
+          { "source": "kleidon2023", "at": "§1" },
+          { "source": "kleidon2023", "at": "§3.1" }
+        ]
+      },
+      "objection": {
+        "text": "Entropy production alone cannot tell processes that do work from those that only dissipate. And the planet's total entropy production is almost fixed by the sunlight it absorbs, so when one process maximises its entropy production it largely minimises another's.",
+        "cite": [{ "source": "kleidon2023", "at": "§4.2" }]
+      },
+      "fits": {
+        "text": "Large-scale atmospheric heat transport, where it coincides with maximum power (Chapters 2 and 6).",
+        "cite": [{ "source": "kleidon2023", "at": "§4.2" }]
+      },
+      "chapters": [2, 6]
+    },
+    {
+      "id": "min-dissipation",
+      "name": "Minimum dissipation",
+      "framing": "physics",
+      "proponents": "Prigogine; Mauersberger for aquatic ecosystems",
+      "claim": {
+        "text": "As a system settles into a steady state, its dissipation, measured as entropy production per unit mass, falls to a minimum.",
+        "cite": [
+          { "source": "nielsen2020", "at": "§5.2" },
+          { "source": "nielsen2020", "at": "Table 1" }
+        ]
+      },
+      "evidence": {
+        "text": "Entropy production rises while a structure builds up, then levels off at a minimum of specific entropy production. Engineered and natural flow networks, from power plants to river and vascular networks, are well described by minimising internal losses.",
+        "cite": [
+          { "source": "nielsen2020", "at": "§5.2" },
+          { "source": "kleidon2023", "at": "§4.2" }
+        ]
+      },
+      "objection": {
+        "text": "Maximising and minimising can describe the same system from different sides: drawing maximum power from a source requires minimising dissipation within it. Which applies depends on the process looked at, and mixing up entropy production with entropy production per unit mass fuels many disputes.",
+        "cite": [
+          { "source": "kleidon2023", "at": "§1, §4.2" },
+          { "source": "nielsen2020", "at": "§5.2" }
+        ]
+      },
+      "fits": {
+        "text": "Mature systems fine-tuning their efficiency once resources are limiting, and flow networks such as rivers and blood vessels.",
+        "cite": [
+          { "source": "nielsen2020", "at": "§7.7" },
+          { "source": "kleidon2023", "at": "§4.2" }
+        ]
+      },
+      "chapters": [3, 7]
+    },
+    {
+      "id": "max-power",
+      "name": "Maximum power",
+      "framing": "physics",
+      "proponents": "Lotka; Odum and Pinkerton; Kleidon",
+      "claim": {
+        "text": "Systems tend to maximise the rate at which they generate free energy, their power, rather than their efficiency. For an engine that wears down its own gradient, this happens at an intermediate flux.",
+        "cite": [
+          { "source": "kleidon2023", "at": "§2.4" },
+          { "source": "hall2023", "at": "§2a" }
+        ]
+      },
+      "evidence": {
+        "text": "Treating atmospheric convection as a heat engine at its maximum-power limit gives estimates of heat transport and evaporation that compare well with observations. In biology the argument goes back to Lotka and to Odum and Pinkerton.",
+        "cite": [
+          { "source": "kleidon2023", "at": "§3, §4.1" },
+          { "source": "hall2023", "at": "§2a" }
+        ]
+      },
+      "objection": {
+        "text": "That a limit exists does not show whether or how a system reaches it, and the case for it is specific to how atmospheric motion is generated, so it cannot simply be carried over to other processes.",
+        "cite": [{ "source": "kleidon2023", "at": "§1, §2.5" }]
+      },
+      "fits": {
+        "text": "Processes that do work: the atmosphere's heat engines (Chapter 6) and, through selection, competing organisms (Chapter 3).",
+        "cite": [{ "source": "kleidon2023", "at": "§4.2" }]
+      },
+      "chapters": [3, 6]
+    },
+    {
+      "id": "ascendency",
+      "name": "Ascendency",
+      "framing": "ecology",
+      "proponents": "Ulanowicz",
+      "claim": {
+        "text": "As ecosystems grow and develop, their ascendency, a measure of their network of flows, increases.",
+        "cite": [{ "source": "nielsen2020", "at": "Table 1" }]
+      },
+      "evidence": {
+        "text": "In the aquatic networks studied, ascendency correlates well with exergy, and changes in flows that make a network more thermodynamically efficient also raise its ascendency.",
+        "cite": [{ "source": "nielsen2020", "at": "§7.4.3" }]
+      },
+      "objection": {
+        "text": "The support is mostly correlation in particular networks, and it is offered as an indicator of ecosystem state and a candidate goal function rather than a law.",
+        "cite": [
+          { "source": "nielsen2020", "at": "Table 1" },
+          { "source": "nielsen2020", "at": "§7.4.3" }
+        ]
+      },
+      "fits": {
+        "text": "Analysing food webs and other networks of flows (Chapter 5).",
+        "cite": [{ "source": "nielsen2020", "at": "§7.4.3" }]
+      },
+      "chapters": [5]
+    }
+  ]
+}
