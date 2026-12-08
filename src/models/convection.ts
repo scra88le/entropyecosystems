@@ -83,9 +83,10 @@
  *     L/n = 4d/n, so the onset is measured for wavenumber π d⁻¹ (Ra_c(π) ≈ 1707.92,
  *     about 0.01% above Ra_c(k_c) = 1707.76).
  *
- * Check against steady-roll calculations: at Pr = 0.71 and wavelength 2d this model's Nu is
- * within 1% of Clever & Busse's values (via fei2018, Table 1); convection.test.ts checks
- * Ra = 5000.
+ * Check against steady-roll calculations: at Pr = 0.71, wavelength 2d and the shipped 32 nodes
+ * across the layer, this model's Nu is within 0.5% of Clever & Busse's values for
+ * Ra = 3000–10⁴ (as tabulated in fei2018, Table 1); convection.test.ts checks Ra = 5000.
+ * The page states this figure, so keep the test if the grid changes.
  */
 
 /** Critical Rayleigh number for rigid–rigid plates, dimensionless. Source: shan1997. */

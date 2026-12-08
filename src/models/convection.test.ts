@@ -314,13 +314,13 @@ describe("convection: precomputed heat-flux curve (src/data/convection-curve.jso
 });
 
 describe("convection: benchmark against steady-roll calculations", () => {
-  it("Nu at Ra = 5000, Pr = 0.71, wavelength 2d is within 1% of Clever & Busse's 2.116 (via Fei et al. 2018, Table 1)", () => {
+  it("Nu at Ra = 5000, Pr = 0.71, wavelength 2d, shipped depth is within 0.5% of Clever & Busse's 2.116 (via Fei et al. 2018, Table 1)", () => {
     // One roll pair in a box 2d wide fixes the wavelength at 2d, as in the benchmark.
-    const ny = 16;
+    const ny = DEFAULT_NY; // ch2.mdx quotes the shipped resolution's accuracy
     const sim = createConvection({ nx: 2 * ny, ny, ratio: 5000 / RA_C, prandtl: 0.71, seed: 1 });
     const result = runToSteady(sim, { tolerance: 1e-5, maxSteps: 60 * diffusionTime(ny) });
     expect(result.converged).toBe(true);
     expect(sim.cellCount()).toBe(2);
-    expect(Math.abs(sim.nusselt() / 2.116 - 1)).toBeLessThan(0.01);
+    expect(Math.abs(sim.nusselt() / 2.116 - 1)).toBeLessThan(0.005);
   });
 });

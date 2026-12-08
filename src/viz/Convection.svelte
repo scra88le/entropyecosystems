@@ -397,8 +397,9 @@
   <p class="caption">
     Colour: temperature (hot red, cold blue){reducedMotion ? "" : " · dots: fluid tracers"}. Regime
     is convection when Nu &gt; {NU_CONVECTING}. Entropy production from heat flow, divided by its
-    value for conduction alone, equals Nu in a steady state ({cite(SOURCES.thermalDissipation)});
-    while the flow is changing the two can differ.
+    value for conduction alone, equals Nu in a steady state, to within the grid's accuracy ({cite(
+      SOURCES.thermalDissipation,
+    )}); while the flow is changing the two can differ.
   </p>
   <p class="caption">
     Model: 2-D thermal lattice Boltzmann ({cite(SOURCES.method)}; forcing {cite(SOURCES.forcing)}),
