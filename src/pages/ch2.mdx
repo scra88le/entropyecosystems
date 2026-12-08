@@ -1,3 +1,26 @@
 import ChapterLayout from "../components/ChapterLayout.astro";
+import Equation from "../components/Equation.astro";
+import Cite from "../components/Cite.astro";
+import Convection from "../viz/Convection.svelte";
 
-<ChapterLayout chapter={2} />
+<ChapterLayout chapter={2}>
+  <div class="para">Heat a layer of fluid from below and cool it from above. While the temperature difference is small, heat crosses the layer by conduction alone and the fluid stays still. Past a threshold, measured by the Rayleigh number, the still state becomes unstable and the fluid organises itself into convection rolls that carry heat faster than conduction can (<Cite id="rayleigh1916" />). Between rigid plates the threshold is Ra<sub>c</sub> ≈ 1708 (<Cite id="shan1997" />).</div>
+
+  <div class="para">The rolls are a dissipative structure (<Cite id="prigogine1978" />): they exist only while the gradient is maintained, and die away when it is removed. The structure is the system's response to a gradient it cannot relax quickly enough by conduction.</div>
+
+  <Equation display tex="\mathrm{Ra} = \frac{g\,\alpha\,\Delta T\,d^{3}}{\nu\,\kappa}, \qquad \text{onset at } \mathrm{Ra}_c \approx 1708" label="R a equals g alpha delta T d cubed over nu kappa; onset at R a sub c, approximately 1708" />
+
+  <div class="caption">g: gravitational acceleration. α: thermal expansion coefficient. ΔT: temperature difference across the layer. d: layer depth. ν: kinematic viscosity. κ: thermal diffusivity. Nu, the Nusselt number: the heat carried across the layer divided by what conduction alone would carry; Nu = 1 for a still fluid.</div>
+
+  <div class="para">Carrying heat faster also means producing entropy faster. For the small temperature differences modelled here, the entropy produced by heat flow is proportional to the mean squared temperature gradient, which is exactly Nu times its value in the still fluid (<Cite id="ahlers2009" at="eq. 10" />). Convection raises the rate of entropy production because it moves heat faster; the rolls do not form in order to produce entropy.</div>
+
+  <p class="caption">Try: push ΔT past the threshold and watch the rolls appear, then pull it back below and watch them die away.</p>
+
+  <div class="caption">Bénard's experiments of 1900 were the first quantitative study of convection cells, but his thin layers had a free surface, and his cells turned out to be driven mainly by surface tension rather than buoyancy (<Cite id="fauve2017" at="§4.2" />; <Cite id="pearson1958" />). The buoyancy-driven case modelled here is Rayleigh's.</div>
+
+  <div class="caption">The model is a two-dimensional lattice Boltzmann simulation (<Cite id="shan1997" />; <Cite id="guo2002" />) of a layer four times as wide as it is deep, on a 128 × 32 grid, with an illustrative Prandtl number of 0.71; the onset does not depend on it. The heat-flux curve is computed by the same model.</div>
+
+  <div class="caption">Sources: <Cite id="rayleigh1916" /> · <Cite id="shan1997" /> · <Cite id="guo2002" /> · <Cite id="prigogine1978" /> · <Cite id="ahlers2009" /> · <Cite id="fauve2017" /> · <Cite id="pearson1958" /></div>
+
+  <Convection slot="model" client:load />
+</ChapterLayout>
