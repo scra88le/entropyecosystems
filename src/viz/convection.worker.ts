@@ -35,6 +35,8 @@ export interface ConvectionFrame {
   tracers: Float32Array;
   /** layer-mean Nusselt number, dimensionless */
   nu: number;
+  /** thermal dissipation (entropy production from heat flow) ÷ its conduction value, dimensionless */
+  dissipation: number;
   /** mean kinetic energy, lattice units */
   ke: number;
   /** current Ra/Ra_c */
@@ -191,6 +193,7 @@ function post(steady?: boolean) {
     temperature,
     tracers: tr,
     nu: sim.nusselt(),
+    dissipation: sim.thermalDissipationRatio(),
     ke: sim.kineticEnergy(),
     ratio: sim.ratio,
     steps: sim.steps,

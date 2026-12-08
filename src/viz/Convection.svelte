@@ -33,6 +33,7 @@
 
   // Readouts (throttled copies of the latest frame).
   let nu = $state(1);
+  let dissipation = $state(1);
   let cells = $state(0);
   let liveRatio = $state(initialRatio);
   let stepsPerSecond = $state(0);
@@ -102,6 +103,7 @@
       if (now - lastReadout > READOUT_MS || f.steady !== undefined) {
         lastReadout = now;
         nu = f.nu;
+        dissipation = f.dissipation;
         cells = f.cells;
         liveRatio = f.ratio;
         stepsPerSecond = f.stepsPerSecond;
@@ -272,9 +274,7 @@
   const beside = $derived(panelsW >= 800 && panelsW > 2.6 * panelsH);
 
   // ---- Text alternatives -------------------------------------------------------------------
-  const cellText = $derived(
-    convecting && cells > 0 ? `, ${cells} convection cells (${cells / 2} pairs of rolls)` : "",
-  );
+  const cellText = $derived(convecting && cells > 0 ? `, ${cells} rolls (${cells / 2} pairs)` : "");
   const ariaLabel = $derived(
     `Temperature field of the fluid layer, hot plate at the bottom, cold plate at the top. ` +
       `Ra/Ra_c ${fmt(liveRatio, 2)}. Regime: ${regime.toLowerCase()}${cellText}. ` +
@@ -282,16 +282,17 @@
       (convecting ? "." : ": heat crosses by conduction alone and the fluid is still."),
   );
   const plotLabel = $derived(
-    `Line chart of heat flux, Nu, against Ra/Ra_c, computed by this model: Nu is 1 below the ` +
-      `onset at Ra/Ra_c = 1 and rises to ${fmt(curve.points[curve.points.length - 1].nu, 2)} ` +
-      `at 5. Live point: Ra/Ra_c ${fmt(liveRatio, 2)}, Nu ${fmt(nu, 2)}.`,
+    `Line chart of heat flux, Nu, against Ra/Ra_c, computed by this model for four rolls: Nu ` +
+      `is 1 below the onset at Ra/Ra_c = 1 and rises to ` +
+      `${fmt(curve.points[curve.points.length - 1].nu, 2)} at 5. ` +
+      `Live point: Ra/Ra_c ${fmt(liveRatio, 2)}, Nu ${fmt(nu, 2)}.`,
   );
 
   // Screen readers: announce once the state has settled (text unchanged for 1.5 s), and only
   // after the reader has interacted. Visible readouts are not live regions.
   const summary = $derived(
     `Ra over Ra c ${fmt(liveRatio, 2)}. ${regime}${cellText}. Heat flux Nu ${fmt(nu, 2)}; ` +
-      `entropy production about ${fmt(nu, 2)} times the conduction value.`,
+      `entropy production ${fmt(dissipation, 2)} times its conduction value.`,
   );
   let spoken = $state("");
   $effect(() => {
@@ -339,7 +340,8 @@
       {:else}
         Reset starts again from a fresh random disturbance.
       {/if}
-      Slider range is illustrative.
+      Slider range is illustrative. A tiny random disturbance (at most 0.05% of ΔT, illustrative) is added
+      every tenth of a diffusion time, standing in for the small disturbances of a real fluid.
     </p>
   </div>
 
@@ -375,7 +377,9 @@
         <circle class="live" cx={xOf(liveRatio)} cy={yOf(nu)} r="4.5" />
         <!-- Legend in the empty lower-right corner (the curve is high there). -->
         <text class="note" x={pw - M.r - 4} y={ph - M.b - 22} text-anchor="end">
-          {pw < 480 ? "line: model steady states" : "line: steady states computed by this model"}
+          {pw < 480
+            ? "line: model, four rolls"
+            : "line: steady states computed by this model, four rolls"}
         </text>
         <text class="note" x={pw - M.r - 4} y={ph - M.b - 8} text-anchor="end">
           dot: live simulation
@@ -388,20 +392,22 @@
     <div>Regime<b>{regime}</b></div>
     <div>Heat flux, Nu<b>{fmt(nu, 2)}</b></div>
     <div>Onset<b>Ra<sub>c</sub> ≈ 1708</b></div>
-    <div>Entropy production ÷ conduction<b>≈ {fmt(nu, 2)}</b></div>
+    <div>Entropy production ÷ its conduction value<b>{fmt(dissipation, 2)}</b></div>
   </div>
   <p class="caption">
     Colour: temperature (hot red, cold blue){reducedMotion ? "" : " · dots: fluid tracers"}. Regime
     is convection when Nu &gt; {NU_CONVECTING}. Entropy production from heat flow, divided by its
-    value for conduction alone, equals Nu in a steady state ({cite(SOURCES.thermalDissipation)}).
+    value for conduction alone, equals Nu in a steady state ({cite(SOURCES.thermalDissipation)});
+    while the flow is changing the two can differ.
   </p>
   <p class="caption">
     Model: 2-D thermal lattice Boltzmann ({cite(SOURCES.method)}; forcing {cite(SOURCES.forcing)}),
     128 × 32 grid, Prandtl number 0.71 (illustrative). Ra ({cite(SOURCES.rayleighNumber)}); Ra<sub>
       c
     </sub>
-    = {RA_C.toFixed(0)} for rigid plates ({cite(SOURCES.criticalRayleigh)}). The live dot can sit
-    off the line when the box holds a different number of rolls.
+    ≈ {RA_C.toFixed(0)} for rigid plates ({cite(SOURCES.criticalRayleigh)}). The line follows four
+    rolls; above about 3 Ra<sub>c</sub> a fresh start can settle into six narrower rolls, which carry
+    less heat, so the live dot then sits below the line.
   </p>
   <p class="visually-hidden" aria-live="polite">{spoken}</p>
 </div>
