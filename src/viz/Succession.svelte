@@ -275,6 +275,11 @@
         { x: M.l, y: saharaY },
         { x: plotR, y: saharaY },
       ],
+      // the top gridline (y = 1), where captured and stored level off
+      [
+        { x: M.l, y: yOf(1) },
+        { x: plotR, y: yOf(1) },
+      ],
     ];
     const placed: Placed[] = [];
     const inside = (b: Box) =>
@@ -322,9 +327,11 @@
     return placed;
   }
 
-  // Place once for the chart's size; re-place only while the marker crosses a label.
+  // Place once for the chart's size; re-place only while the marker crosses a label, and not
+  // during regrowth, so the labels hold still while the marker sweeps past.
   const basePlacement = $derived(place(null));
   const labels = $derived.by(() => {
+    if (playing) return basePlacement;
     const mx = markerX;
     const hit = basePlacement.some((p) => mx >= p.box.x0 - 5 && mx <= p.box.x1 + 5);
     return hit ? place(mx) : basePlacement;
@@ -451,16 +458,12 @@
     year on the slider.
   </p>
   <p class="caption">
-    The curves are illustrative: their shapes follow {cite(SOURCES.review)} §7.7 (exergy captured levels
-    off early while exergy stored keeps rising), which compares sites of different maturity; drawing both
-    against time is this site's illustration, not fitted to data, and their time scales ({P.tauC},
-    {P.tMid} and {P.tauE} years) and bare ground's {pct(P.et0)} are illustrative (a deliberately low value;
-    bare ground in a wet climate evaporates far more). Mature forest {pct(P.etMax)} of radiation to ET,
-    Sahara
-    {pct(SAHARA_ET)}, and surfaces up to {P.coolingMax} °C cooler than their surroundings:
-    {cite(SOURCES.review)} §7.6.1. The model takes that upper figure as a mature forest's cooling relative
-    to bare ground and assumes cooling rises in step with ET. MODIS land-surface temperature and ET will
-    replace these curves in a later phase.
+    Illustrative curves, not fitted to data: shapes after {cite(SOURCES.review)} §7.7; time scales ({P.tauC},
+    {P.tMid} and {P.tauE} years) and bare ground's {pct(P.et0)} are illustrative. Mature forest {pct(
+      P.etMax,
+    )} of radiation to ET, Sahara {pct(SAHARA_ET)}, and up to {P.coolingMax} °C cooler: {cite(
+      SOURCES.review,
+    )} §7.6.1.
   </p>
   <p class="visually-hidden" aria-live="polite">{spoken}</p>
 </div>

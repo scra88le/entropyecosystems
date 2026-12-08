@@ -140,3 +140,7 @@ Deliberate changes made when porting Chapters 7 and 8 (Phase 5):
   single framing (physics or ecology); maximum power is listed under physics,
   with its ecological advocates named. The page closes the argument and notes
   that both main sources are written by advocates of particular principles.
+- Layout: on wide model panels (600 px and up) the Ch 8 principle list and the
+  detail card sit side by side; the mock-up stacks them. Narrow panels and
+  phones stack them as on the mock-up. Ch 7 labels its three lines directly on
+  the chart instead of using a colour legend, so colour is not the only signal.

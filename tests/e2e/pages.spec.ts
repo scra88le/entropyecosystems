@@ -542,6 +542,22 @@ test.describe("Ch 8 debates explorer", () => {
   const list = (page: Page) =>
     model(page).getByRole("list", { name: "Principles" }).getByRole("button");
 
+  test("citations stay well formed when a filter changes the principle shown", async ({ page }) => {
+    await gotoReady(page, "ch8/");
+    await model(page).getByRole("button", { name: "Physics framing" }).click();
+    await expect(model(page).locator("[data-principle]")).toHaveAttribute(
+      "data-principle",
+      "max-entropy-production",
+    );
+    await expect(model(page).locator(".cites").first()).toHaveText(
+      "(Kleidon 2023 §1; Nielsen et al. 2020 Table 1)",
+    );
+    for (const text of await model(page).locator(".cites").allTextContents()) {
+      expect(text).toMatch(/^\([^;]/);
+      expect(text).not.toMatch(/;\s*;|;\s*\)$/);
+    }
+  });
+
   test("lists six principles, filters by framing and shows claim, evidence and objection", async ({
     page,
   }) => {

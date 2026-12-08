@@ -34,10 +34,17 @@
   // Screen readers: one polite announcement per choice, and only after the reader acts.
   let spoken = $state("");
 
+  // The detail card scrolls on its own in short panels: start each new principle at its top.
+  let cardEl = $state<HTMLElement | null>(null);
+  const toTop = () => {
+    if (cardEl) cardEl.scrollTop = 0;
+  };
+
   function choose(id: string) {
     selectedId = id;
     const p = principles.find((x) => x.id === id);
     if (p) spoken = `Showing ${p.name}.`;
+    toTop();
   }
 
   function setFilter(id: FilterId) {
@@ -48,14 +55,17 @@
     const label = FILTERS.find((f) => f.id === id)?.label ?? "";
     spoken =
       `${label}: ${n} ${n === 1 ? "principle" : "principles"}.` + (p ? ` Showing ${p.name}.` : "");
+    toTop();
   }
 
   /** Citations for one block, grouped by source, each with its full reference and link. */
   function citesFor(cite: { source: string; at?: string }[]) {
-    return groupCites(cite).map((g) => {
+    return groupCites(cite).map((g, i) => {
       const s = getSource(g.source);
       return {
         key: g.source,
+        // separator in the data, not from the each-block index (which can go stale on reorder)
+        sep: i ? "; " : "",
         short: s.short,
         at: g.at.join(", "),
         href: sourceHref(s),
@@ -102,6 +112,7 @@
 
     <section
       id="{uid}-detail"
+      bind:this={cardEl}
       class="card"
       aria-labelledby="{uid}-name"
       data-principle={selected?.id ?? ""}
@@ -118,7 +129,7 @@
             <dd>
               {selected[b.key].text}
               <!-- prettier-ignore -->
-              <span class="cites">({#each cites as c, i (c.key)}{i ? "; " : ""}<cite class="cite"><a href={c.href} title={c.title}>{c.short}</a>{c.at ? ` ${c.at}` : ""}</cite>{/each})</span>
+              <span class="cites">({#each cites as c (c.key)}<span>{c.sep}<cite class="cite"><a href={c.href} title={c.title}>{c.short}</a>{c.at ? ` ${c.at}` : ""}</cite></span>{/each})</span>
             </dd>
           {/each}
         </dl>
@@ -135,8 +146,8 @@
   </div>
 
   <p class="caption">
-    Framing: the field a principle is usually argued in. Each block's sources follow it; full
-    references are in each link's tooltip.
+    Framing: the field a principle is usually argued in. Each block's sources follow it: each link
+    opens the source; hover for the full reference.
   </p>
   <p class="visually-hidden" aria-live="polite">{spoken}</p>
 </div>
@@ -292,9 +303,21 @@
     .list {
       overflow: auto;
       min-height: 0;
+      /* room for the focus ring inside the scrolling list */
+      padding: 4px;
     }
     .item .who {
       flex-basis: 100%;
+    }
+  }
+
+  /* Stacked (narrow panel): the card grows with its text rather than overlapping the caption. */
+  @container model (max-width: 599.98px) {
+    .body {
+      flex: 1 0 auto;
+    }
+    .card {
+      flex: 1 1 120px;
     }
   }
 
