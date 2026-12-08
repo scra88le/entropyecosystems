@@ -272,3 +272,62 @@ test.describe("Ch 1 entropy-budget model", () => {
     await expect(r.nth(2)).not.toHaveText("1.19 W m⁻² K⁻¹");
   });
 });
+
+test.describe("Ch 2 convection model", () => {
+  const model = (page: Page) =>
+    page.getByRole("region", { name: "Live model: Rayleigh–Bénard convection" });
+  const readouts = (page: Page) => model(page).locator(".readouts b");
+
+  test("starts below onset: still fluid, conduction only", async ({ page }) => {
+    const errors = collectErrors(page);
+    await gotoReady(page, "ch2/");
+    await expect(model(page).getByLabel(/Temperature difference/)).toHaveValue("0.6");
+    await expect(readouts(page).nth(0)).toHaveText("Conduction");
+    await expect(readouts(page).nth(1)).toHaveText("1.00");
+    await expect(readouts(page).nth(2)).toHaveText("Rac ≈ 1708");
+    expect(errors).toEqual([]);
+  });
+
+  test("past the threshold, rolls form and carry more heat; the field shows both hot and cold", async ({
+    page,
+  }) => {
+    const errors = collectErrors(page);
+    await gotoReady(page, "ch2/");
+    await model(page)
+      .getByLabel(/Temperature difference/)
+      .fill("3");
+    await expect(readouts(page).nth(0)).toHaveText("Convection", { timeout: 20_000 });
+    await expect
+      .poll(async () => parseFloat((await readouts(page).nth(1).textContent()) ?? "0"), {
+        timeout: 20_000,
+      })
+      .toBeGreaterThan(1.1);
+
+    // The canvas is drawn: it holds reddish (hot) and bluish (cold) pixels.
+    const colours = await model(page)
+      .locator("canvas")
+      .first()
+      .evaluate((c: HTMLCanvasElement) => {
+        const { data } = c.getContext("2d")!.getImageData(0, 0, c.width, c.height);
+        let hot = 0;
+        let cold = 0;
+        for (let i = 0; i < data.length; i += 4 * 97) {
+          if (data[i] > data[i + 2] + 60) hot++;
+          if (data[i + 2] > data[i] + 60) cold++;
+        }
+        return { hot, cold };
+      });
+    expect(colours.hot).toBeGreaterThan(0);
+    expect(colours.cold).toBeGreaterThan(0);
+
+    await model(page).getByRole("button", { name: "Reset" }).click();
+    expect(errors).toEqual([]);
+  });
+
+  test("under reduced motion it computes the steady state without animating", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await gotoReady(page, "ch2/");
+    await expect(model(page).getByRole("button", { name: /Pause|Play/ })).toHaveCount(0);
+    await expect(readouts(page).nth(0)).toHaveText("Conduction", { timeout: 20_000 });
+  });
+});
