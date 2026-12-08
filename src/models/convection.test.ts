@@ -298,11 +298,29 @@ describe("convection: precomputed heat-flux curve (src/data/convection-curve.jso
     }
   });
 
-  it("re-running the 3 Ra_c point reproduces the curve", () => {
-    const p = curve.points.find((q) => q.ratio === 3);
+  it("follows one branch: every convective point has the same number of rolls", () => {
+    const rolls = curve.points.filter((p) => p.ratio > 1).map((p) => p.cells);
+    expect(new Set(rolls)).toEqual(new Set([4]));
+  });
+
+  it("re-running the 2 Ra_c point from a fresh start reproduces the curve", () => {
+    const p = curve.points.find((q) => q.ratio === 2);
     expect(p).toBeDefined();
-    const sim = createConvection({ ratio: 3, prandtl: curve.pr, seed: curve.seed });
+    const sim = createConvection({ ratio: 2, prandtl: curve.pr, seed: curve.seed });
     runToSteady(sim, curve.steady);
+    expect(sim.cellCount()).toBe(p!.cells);
     expect(Math.abs(sim.nusselt() - p!.nu)).toBeLessThan(1e-3);
+  });
+});
+
+describe("convection: benchmark against steady-roll calculations", () => {
+  it("Nu at Ra = 5000, Pr = 0.71, wavelength 2d is within 1% of Clever & Busse's 2.116 (via Fei et al. 2018, Table 1)", () => {
+    // One roll pair in a box 2d wide fixes the wavelength at 2d, as in the benchmark.
+    const ny = 16;
+    const sim = createConvection({ nx: 2 * ny, ny, ratio: 5000 / RA_C, prandtl: 0.71, seed: 1 });
+    const result = runToSteady(sim, { tolerance: 1e-5, maxSteps: 60 * diffusionTime(ny) });
+    expect(result.converged).toBe(true);
+    expect(sim.cellCount()).toBe(2);
+    expect(Math.abs(sim.nusselt() / 2.116 - 1)).toBeLessThan(0.01);
   });
 });

@@ -170,5 +170,15 @@
     "issue": "4358",
     "pages": "777–785",
     "doi": "10.1126/science.201.4358.777"
+  },
+  "fei2018": {
+    "short": "Fei et al. 2018",
+    "authors": "Fei, L., Luo, K. H., Lin, C. & Li, Q.",
+    "year": 2018,
+    "title": "Modeling incompressible thermal flows using a central-moments-based lattice Boltzmann method",
+    "journal": "International Journal of Heat and Mass Transfer",
+    "volume": "120",
+    "pages": "624–634",
+    "doi": "10.1016/j.ijheatmasstransfer.2017.12.052"
   }
 }

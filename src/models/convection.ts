@@ -80,8 +80,12 @@
  *     viscous heating neglected.
  *   - Coarse grid (32 nodes across the layer) and a weakly compressible, low-Mach scheme.
  *   - Periodic side boundaries instead of side walls; the box admits only wavelengths
- *     L/n = 4d/n, so the onset is measured for wavenumber π d⁻¹ (Ra_c(π) differs from
- *     Ra_c(3.117) by much less than 0.1%).
+ *     L/n = 4d/n, so the onset is measured for wavenumber π d⁻¹ (Ra_c(π) ≈ 1707.92,
+ *     about 0.01% above Ra_c(k_c) = 1707.76).
+ *
+ * Check against steady-roll calculations: at Pr = 0.71 and wavelength 2d this model's Nu is
+ * within 1% of Clever & Busse's values (via fei2018, Table 1); convection.test.ts checks
+ * Ra = 5000.
  */
 
 /** Critical Rayleigh number for rigid–rigid plates, dimensionless. Source: shan1997. */
