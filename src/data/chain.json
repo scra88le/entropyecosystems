@@ -50,7 +50,7 @@
       "model": "Replicator arena: uptake rate against efficiency.",
       "consequence": "Populations tend to evolve towards maximum power rather than maximum efficiency.",
       "role": "Natural selection tends to favour faster free-energy capture, and so faster dissipation (Lotka).",
-      "sources": ["cushman2023"]
+      "sources": ["lotka1922", "hall2023"]
     },
     {
       "link": 5,
@@ -76,7 +76,7 @@
       "model": "Trophic Sankey; ascendency and eco-exergy.",
       "consequence": "Layered networks of specialists, each living on what another leaves.",
       "role": "Each level is one more dissipation step; most of the energy is not passed on and is ultimately dissipated as heat.",
-      "sources": ["nielsen2020", "cushman2023"]
+      "sources": ["lindeman1942", "cushman2023", "nielsen2020"]
     },
     {
       "link": 7,
