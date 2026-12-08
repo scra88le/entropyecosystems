@@ -1,7 +1,7 @@
 <script lang="ts">
   // The introduction's causal-chain explorer: step through the seven links, or break one
   // and see which links downstream lose their cause. Ported from mockups/index.html.
-  import { chapterLabel, formatReference, getSource, links, withBase } from "../data";
+  import { chapterLabel, formatReference, getSource, links, sourceHref, withBase } from "../data";
   import { chainMessage, isOff, nextLink, prevLink } from "../models/chain";
   import EvidenceBadge from "./EvidenceBadge.svelte";
 
@@ -201,7 +201,7 @@
       <p class="f wide srcs">
         Sources:
         {#each linkSources as s, i (s.key)}
-          <a href={`https://doi.org/${s.doi}`} title={formatReference(s)}>{s.short}</a>{i <
+          <a href={sourceHref(s)} title={formatReference(s)}>{s.short}</a>{i <
           linkSources.length - 1
             ? " · "
             : ""}

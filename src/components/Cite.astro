@@ -1,5 +1,5 @@
 ---
-import { formatReference, getSource } from "../data";
+import { formatReference, getSource, sourceHref } from "../data";
 
 interface Props {
   /** Key into src/data/sources.json. An unknown key fails the build. */
@@ -11,10 +11,11 @@ interface Props {
 const { id, at } = Astro.props;
 const s = getSource(id);
 const reference = formatReference(s);
+const href = sourceHref(s);
 ---
 
 <!-- prettier-ignore -->
-<cite class="cite" data-source={id}><a href={`https://doi.org/${s.doi}`} title={reference}>{s.short}</a>{at && ` ${at}`}</cite>
+<cite class="cite" data-source={id}><a href={href} title={reference}>{s.short}</a>{at && ` ${at}`}</cite>
 
 <style>
   .cite {
