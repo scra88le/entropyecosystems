@@ -60,7 +60,10 @@ const CHUNK_MS = 8;
 /** Minimum interval between frames, ms. */
 const FRAME_MS = 1000 / 60 - 1;
 /** Steady-state search: give up after this many diffusion times d²/κ. */
-const STEADY_MAX_TD = 12;
+const STEADY_MAX_TD = 8;
+/** Steady-state search: relative change in Nu per check window below which it stops. The
+ * readouts show two decimals, so this is looser than runToSteady's default. */
+const STEADY_TOLERANCE = 1e-4;
 /**
  * Ambient noise (illustrative): every NOISE_EVERY_TD diffusion times, add a disturbance of
  * at most NOISE_AMPLITUDE ΔT. A real fluid is never perfectly still; without this, a layer
@@ -247,7 +250,7 @@ function tickSteady() {
   const run = steadyRun!;
   const td = (s.ny * s.ny) / s.kappa;
   const window = Math.round(0.05 * td);
-  const tolerance = 1e-5;
+  const tolerance = STEADY_TOLERANCE;
   const t0 = performance.now();
   let now = t0;
   let done = 0;
