@@ -352,7 +352,7 @@
         {narrow ? "efficiency η" : "efficiency η = 1 − r"}
       </text>
       <text class="lab power-lab" x={xOf(0.5)} y={yOf(1) + 14} text-anchor="middle">
-        {narrow ? "power P" : "power P = r(1 − r)"}
+        {narrow ? "power P" : "useful power P = r(1 − r)"}
       </text>
       <text class="lab pop-lab" x={popLabel.x} y={popLabel.y} text-anchor={popLabel.anchor}>
         population
@@ -368,17 +368,18 @@
     <div>Generation<b>{shown.gen}</b></div>
     <div>Mean r<b>{fmt(shown.meanR, 2)}</b></div>
     <div>Mean efficiency η<b>{pct(shown.meanEta)}</b></div>
-    <div>Power ÷ maximum<b>{pct(shown.powerShare)}</b></div>
+    <div>Mean power ÷ maximum<b>{pct(shown.powerShare)}</b></div>
   </div>
   <p class="caption">
     Bars: how many of the {DEFAULT_POPULATION.n} replicators have each uptake rate, scaled to the tallest
-    bar. Solid line: captured power P = r(1 − r); dashed: efficiency η = 1 − r; both as a share of their
+    bar. Solid line: useful power P = r(1 − r); dashed: efficiency η = 1 − r; both as a share of their
     maximum. Vertical line: the population mean.
   </p>
   <p class="caption">
     The trade-off η = 1 − r and fitness ∝ power are assumptions of this illustrative model, as are
     the baseline fitness ({DEFAULT_PARAMS.baseline}) and mutation size (±{DEFAULT_PARAMS.mutation}).
-    Maximum-power argument: {cite(SOURCES.lotka)}; reviewed in {cite(SOURCES.review)}.
+    Maximum energy flux: {cite(SOURCES.lotka)}; speed–efficiency trade-off (Odum &amp; Pinkerton)
+    reviewed in {cite(SOURCES.review)}.
   </p>
   <p class="visually-hidden" aria-live="polite">{spoken}</p>
 </div>

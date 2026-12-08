@@ -197,8 +197,8 @@
     <li><span class="sw sw-level" aria-hidden="true"></span>Level: energy flowing in</li>
     <li><span class="sw sw-band" aria-hidden="true"></span>Passed on to the next level</li>
     <li>
-      <span class="sw sw-branch" aria-hidden="true"></span>Not passed on: respired as heat, or to
-      detritus and decomposers
+      <span class="sw sw-branch" aria-hidden="true"></span>Not passed on: respired as heat by
+      consumers, or to detritus and decomposers
     </li>
   </ul>
 
@@ -212,7 +212,7 @@
     widths ∝ √flux, so small flows stay visible. Grey bars: levels below 1 unit.
   </p>
   <p class="caption">
-    F<sub>n</sub> = F<sub>0</sub> ε<sup>n</sup> ({cite(SOURCES.trophicDynamics)}). Default ε of
+    F<sub>n</sub> = F<sub>0</sub> ε<sup>n</sup>, after {cite(SOURCES.trophicDynamics)}. Default ε of
     roughly a tenth: {cite(SOURCES.tenth)} §4; the slider range is illustrative. Decomposers dissipate
     most of what reaches them as heat.
   </p>

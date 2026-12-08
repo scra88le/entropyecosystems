@@ -49,7 +49,7 @@
       "cause": "Replicators competing for one finite gradient.",
       "model": "Replicator arena: uptake rate against efficiency.",
       "consequence": "Populations tend to evolve towards maximum power rather than maximum efficiency.",
-      "role": "Natural selection tends to favour faster free-energy capture, and so faster dissipation (Lotka).",
+      "role": "Natural selection tends to favour faster capture of useful power, up to the maximum-power point; faster dissipation follows as a by-product (Lotka; Odum and Pinkerton).",
       "sources": ["lotka1922", "hall2023"]
     },
     {

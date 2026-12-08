@@ -5,8 +5,8 @@
  * ε (the trophic transfer efficiency) of the energy flowing into one level flows into the
  * next (Lindeman's trophic-dynamic picture, lindeman1942). "Roughly a tenth" is a common rule
  * of thumb (cushman2023 §4: about 90% lost per trophic level, less lost in aquatic webs).
- * The rest, F_n (1 − ε), is not passed on: it is respired as heat by the level itself, or
- * leaves as dead matter (detritus, faeces, unconsumed biomass) to the decomposers, which
+ * The rest, F_n (1 − ε), is not passed on: part is respired as heat by the consumers, and the
+ * rest leaves as dead matter (detritus, faeces, unconsumed biomass) to the decomposers, which
  * dissipate most of it as heat in turn. In a steady state all of the
  * energy is eventually degraded to heat, but the model does not track the detritus
  * pathway, so "not passed on" is not all heat at the step where it leaves the chain.

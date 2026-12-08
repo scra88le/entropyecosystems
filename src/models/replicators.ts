@@ -3,16 +3,16 @@
  *
  * A population of N asexual replicators shares one energy gradient. Each has an uptake
  * rate r: how fast it draws on the gradient. Faster uptake wastes more, so the share of the
- * captured energy turned into useful work (the efficiency η) falls as r rises. The power a
- * replicator captures is the product, which peaks at an intermediate rate. If fitness is
- * proportional to captured power (Lotka's maximum-power argument, lotka1922; reviewed in
- * hall2023), selection drives the population away from slow, thrifty uptake and away
+ * captured energy turned into offspring (the efficiency η) falls as r rises. The useful
+ * power, r η, peaks at an intermediate rate. If fitness is proportional to useful power
+ * (Lotka's maximum energy flux, lotka1922, sharpened by Odum and Pinkerton's speed–efficiency
+ * trade-off; both reviewed in hall2023), selection drives the population away from slow, thrifty uptake and away
  * from fast, wasteful uptake, towards the maximum-power point.
  *
  * Assumptions (the model's whole content; both are stated on the page)
  *   - The trade-off η(r) = 1 − r is an ASSUMED, ILLUSTRATIVE form, chosen because it is the
  *     simplest one with a single interior maximum of power. It is not derived or fitted.
- *   - Fitness ∝ captured power is the KEY ASSUMPTION (Lotka). The model shows what follows
+ *   - Fitness ∝ useful power is the KEY ASSUMPTION (Lotka; Odum and Pinkerton). The model shows what follows
  *     if it holds; it does not test whether it holds.
  *
  * Units: none. r and η are dimensionless; power is a share of the gradient's available power
@@ -20,7 +20,7 @@
  *
  * Equations
  *   Efficiency                 η(r) = 1 − r
- *   Captured power             P(r) = r η(r) = r (1 − r)        maximum ¼ at r = ½
+ *   Useful power               P(r) = r η(r) = r (1 − r)        maximum ¼ at r = ½
  *   Fitness (relative weight)  w(r) = P(r) + b
  *   Wright–Fisher generation   N parents drawn with replacement, Pr(parent i) = wᵢ / Σ w;
  *                              each offspring r' = clamp(r_parent + U(−m, m), r_min, r_max)
@@ -84,7 +84,7 @@ export interface PopulationStats {
   meanR: number;
   /** mean efficiency η = 1 − mean r */
   meanEta: number;
-  /** mean captured power, mean of r (1 − r), as a share of the gradient's power (max ¼) */
+  /** mean useful power, mean of r (1 − r), as a share of the gradient's power (max ¼) */
   meanPower: number;
   /** mean power ÷ the maximum ¼ (≤ 1) */
   powerShare: number;
@@ -106,7 +106,7 @@ export const R_BOUNDS = { min: 0.01, max: 0.99 } as const;
 /** Slider range for the starting uptake rate, dimensionless (illustrative). */
 export const START_R_RANGE = { min: 0.02, max: 0.98 } as const;
 
-/** Largest captured power, P(½) = ¼ (share of the gradient's power). */
+/** Largest useful power, P(½) = ¼ (share of the gradient's power). */
 export const MAX_POWER = 0.25;
 
 /** Source keys (into src/data/sources.json). */
@@ -228,7 +228,7 @@ export function generation(
   return next;
 }
 
-/** Mean r, mean η, mean captured power and its share of the maximum (all dimensionless). */
+/** Mean r, mean η, mean useful power and its share of the maximum (all dimensionless). */
 export function stats(pop: ArrayLike<number>): PopulationStats {
   if (pop.length < 1) throw new RangeError("population must not be empty");
   let sr = 0;
