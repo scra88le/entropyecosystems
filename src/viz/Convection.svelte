@@ -22,6 +22,14 @@
   let playing = $state(true);
   let reducedMotion = $state(false);
   let busy = $state(false);
+  /** Seconds since the reduced-motion steady-state search started (shown as progress). */
+  let busySeconds = $state(0);
+  $effect(() => {
+    if (!busy) return;
+    busySeconds = 0;
+    const id = setInterval(() => (busySeconds += 1), 1000);
+    return () => clearInterval(id);
+  });
   let userActed = false;
 
   /** Number of fluid tracers drawn over the field. */
@@ -189,6 +197,10 @@
   });
 
   onMount(() => {
+    const wide = window.matchMedia("(min-width: 800px)");
+    fixedHeight = wide.matches;
+    const onWide = () => (fixedHeight = wide.matches);
+    wide.addEventListener("change", onWide);
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     reducedMotion = mq.matches;
 
@@ -222,6 +234,7 @@
 
     return () => {
       mq.removeEventListener("change", onMotion);
+      wide.removeEventListener("change", onWide);
       io.disconnect();
       document.removeEventListener("visibilitychange", updateVisible);
       if (raf) cancelAnimationFrame(raf);
@@ -256,12 +269,12 @@
   const ph = $derived(plotH > 0 ? plotH : 200);
   const M = { l: 40, r: 12, t: 22, b: 30 };
   const X_MAX = RATIO_RANGE.max;
-  const NU_MAX = Math.ceil(Math.max(...curve.points.map((p) => p.nu)) * 2) / 2;
+  const NU_MAX = Math.ceil((Math.max(...curve.points.map((p) => p.nu)) + 0.1) * 4) / 4;
   const xOf = (r: number) => M.l + ((pw - M.l - M.r) * Math.min(Math.max(r, 0), X_MAX)) / X_MAX;
   const yOf = (n: number) =>
     ph - M.b - ((ph - M.t - M.b) * (Math.min(Math.max(n, 1), NU_MAX) - 1)) / (NU_MAX - 1);
   const X_TICKS = [0, 1, 2, 3, 4, 5];
-  const Y_TICKS = Array.from({ length: Math.round((NU_MAX - 1) * 2) + 1 }, (_, i) => 1 + i / 2);
+  const Y_TICKS = Array.from({ length: Math.floor((NU_MAX - 1) * 2) + 1 }, (_, i) => 1 + i / 2);
   const curvePath = $derived(
     curve.points
       .map((p, i) => `${i ? "L" : "M"}${xOf(p.ratio).toFixed(1)},${yOf(p.nu).toFixed(1)}`)
@@ -272,11 +285,26 @@
   let panelsW = $state(0);
   let panelsH = $state(0);
   const beside = $derived(panelsW >= 800 && panelsW > 2.6 * panelsH);
+  /** Smallest height the heat-flux plot is given when stacked below the field, px. */
+  const PLOT_MIN = 120;
+  /** Plate labels, legend and gaps around the field, px. */
+  const FIELD_CHROME = 52;
+  // Desktop: the page fills the window, so the panels' height is fixed by the window. When
+  // stacked, cap the field's width so that field + plot fit; the field keeps its 4:1 shape.
+  let fixedHeight = $state(false);
+  const fieldMaxW = $derived(
+    fixedHeight && !beside && panelsH > 0
+      ? Math.max(240, 4 * (panelsH - 8 - PLOT_MIN - FIELD_CHROME))
+      : undefined,
+  );
 
   // ---- Text alternatives -------------------------------------------------------------------
   const cellText = $derived(convecting && cells > 0 ? `, ${cells} rolls (${cells / 2} pairs)` : "");
   const ariaLabel = $derived(
     `Temperature field of the fluid layer, hot plate at the bottom, cold plate at the top. ` +
+      (busy
+        ? `Computing the steady state for Ra/Ra_c ${fmt(ratio, 2)}; showing the previous one. `
+        : "") +
       `Ra/Ra_c ${fmt(liveRatio, 2)}. Regime: ${regime.toLowerCase()}${cellText}. ` +
       `Heat flux Nu ${fmt(nu, 2)}` +
       (convecting ? "." : ": heat crosses by conduction alone and the fluid is still."),
@@ -308,7 +336,7 @@
   data-steps={steps}
   data-steps-per-second={Math.round(stepsPerSecond)}
   data-nu={fmt(nu, 4)}
-  data-cells={cells}
+  data-cells={convecting ? cells : 0}
 >
   <div class="slider">
     <label for="{uid}-ratio">Temperature difference, as Ra / Ra<sub>c</sub></label>
@@ -333,20 +361,18 @@
     <p class="caption">
       {#if reducedMotion}
         {busy
-          ? "Computing the steady state…"
+          ? `Computing the steady state… ${busySeconds} s`
           : steady === false
             ? "Still settling: shown after the time limit."
             : "Steady state shown (reduced motion)."}
       {:else}
         Reset starts again from a fresh random disturbance.
       {/if}
-      Slider range is illustrative. A tiny random disturbance (at most 0.05% of ΔT, illustrative) is added
-      every tenth of a diffusion time, standing in for the small disturbances of a real fluid.
     </p>
   </div>
 
   <div class="panels" class:beside bind:clientWidth={panelsW} bind:clientHeight={panelsH}>
-    <div class="field-wrap">
+    <div class="field-wrap" style:max-width={fieldMaxW ? `${fieldMaxW}px` : null}>
       <span class="plate">cold plate</span>
       <div class="field" bind:clientWidth={fieldW} bind:clientHeight={fieldH}>
         <canvas bind:this={canvas} role="img" aria-label={ariaLabel}></canvas>
@@ -359,7 +385,9 @@
 
     <div class="plot" bind:clientWidth={plotW} bind:clientHeight={plotH}>
       <svg viewBox="0 0 {pw} {ph}" width="100%" height="100%" role="img" aria-label={plotLabel}>
-        <text class="title" x={M.l} y={13}>Heat flux (Nu) vs Ra / Ra_c</text>
+        <text class="title" x={M.l} y={13}>
+          Heat flux (Nu) vs Ra / Ra<tspan baseline-shift="sub" font-size="75%">c</tspan>
+        </text>
         {#each Y_TICKS as t (t)}
           <line class="grid" x1={M.l} x2={pw - M.r} y1={yOf(t)} y2={yOf(t)} />
           <text class="tick" x={M.l - 6} y={yOf(t)} text-anchor="end" dominant-baseline="central">
@@ -372,7 +400,9 @@
         <line class="axis" x1={M.l} x2={pw - M.r} y1={ph - M.b} y2={ph - M.b} />
         <line class="onset" x1={xOf(1)} x2={xOf(1)} y1={M.t} y2={ph - M.b} />
         <text class="tick" x={xOf(1) + 4} y={M.t + 9}>onset</text>
-        <text class="tick" x={pw - M.r} y={ph - 4} text-anchor="end">Ra / Ra_c</text>
+        <text class="tick" x={pw - M.r} y={ph - 4} text-anchor="end">
+          Ra / Ra<tspan baseline-shift="sub" font-size="75%">c</tspan>
+        </text>
         <path class="curve" d={curvePath} />
         <circle class="live" cx={xOf(liveRatio)} cy={yOf(nu)} r="4.5" />
         <!-- Legend in the empty lower-right corner (the curve is high there). -->
@@ -391,7 +421,7 @@
   <div class="readouts">
     <div>Regime<b>{regime}</b></div>
     <div>Heat flux, Nu<b>{fmt(nu, 2)}</b></div>
-    <div>Onset<b>Ra<sub>c</sub> ≈ 1708</b></div>
+    <div>Onset<b>Ra<sub>c</sub> ≈&nbsp;1708</b></div>
     <div>Entropy production ÷ its conduction value<b>{fmt(dissipation, 2)}</b></div>
   </div>
   <p class="caption">
@@ -402,13 +432,13 @@
     )}); while the flow is changing the two can differ.
   </p>
   <p class="caption">
-    Model: 2-D thermal lattice Boltzmann ({cite(SOURCES.method)}; forcing {cite(SOURCES.forcing)}),
-    128 × 32 grid, Prandtl number 0.71 (illustrative). Ra ({cite(SOURCES.rayleighNumber)}); Ra<sub>
-      c
-    </sub>
-    ≈ {RA_C.toFixed(0)} for rigid plates ({cite(SOURCES.criticalRayleigh)}). The line follows four
-    rolls; above about 3 Ra<sub>c</sub> a fresh start can settle into six narrower rolls, which carry
-    less heat, so the live dot then sits below the line.
+    Ra ({cite(SOURCES.rayleighNumber)}); Ra<sub>c</sub> ≈&nbsp;{RA_C.toFixed(0)} for rigid plates ({cite(
+      SOURCES.criticalRayleigh,
+    )}). The line follows four rolls; above about 3 Ra<sub>c</sub> a fresh start can settle into six
+    narrower rolls, which carry less heat, so the live dot then sits below the line. Slider range is
+    illustrative. {reducedMotion
+      ? "One tiny random disturbance (at most 0.1% of ΔT, illustrative) is added before each steady-state search, so a state above onset has something to grow from."
+      : "A tiny random disturbance (at most 0.05% of ΔT, illustrative) is added every tenth of a diffusion time, standing in for the small disturbances of a real fluid."}
   </p>
   <p class="visually-hidden" aria-live="polite">{spoken}</p>
 </div>
@@ -419,7 +449,7 @@
     display: flex;
     flex-direction: column;
     gap: 7px;
-    min-height: 0;
+    min-height: auto;
   }
 
   .slider {
@@ -470,7 +500,9 @@
 
   .panels {
     flex: 1;
-    min-height: 0;
+    /* Never shrink below field + plot minimum: on a very short window the panel scrolls
+       (ChapterLayout .viz) instead of the plot sliding under the readouts. */
+    min-height: auto;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -484,6 +516,8 @@
     flex-direction: column;
     gap: 2px;
     flex: none;
+    width: 100%;
+    align-self: center;
   }
   .beside .field-wrap {
     flex: 62 1 0;
@@ -528,7 +562,7 @@
   .plot {
     position: relative;
     flex: 1;
-    min-height: 150px;
+    min-height: 120px;
     background: var(--surface);
     border: 1px solid var(--rule);
     border-radius: var(--radius-sm);
