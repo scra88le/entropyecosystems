@@ -1,3 +1,24 @@
 import ChapterLayout from "../components/ChapterLayout.astro";
+import Equation from "../components/Equation.astro";
+import Cite from "../components/Cite.astro";
+import HeatEngine from "../viz/HeatEngine.svelte";
 
-<ChapterLayout chapter={6} />
+<ChapterLayout chapter={6}>
+  <div class="para">A heat engine that runs on a temperature difference also wears it down: the more heat it moves, the smaller the difference left to work with. Power is heat flux times efficiency, so it peaks at an intermediate flux. This is the maximum-power limit Kleidon describes for convection in the atmosphere, which he argues operates close to it (<Cite id="kleidon2023" at="§2.4" />).</div>
+
+  <div class="para">In this model the work the engine does ends up as heat at the cold side, so its entropy production is simply its power divided by the cold temperature, and it peaks at the same flux. That coincidence is one reason maximum power and maximum entropy production are easily confused. They are different claims: entropy production alone cannot tell processes that do work from those that do not (<Cite id="kleidon2023" at="§2.3, §3.1" />).</div>
+
+  <div class="para">Whether mature systems run near a limit, and which one, is contested. Kleidon concludes that no single extremum principle, maximum power included, applies to every Earth system process (<Cite id="kleidon2023" at="§4" />); the rival principles are compared in Chapter 8.</div>
+
+  <Equation display tex="P = J\,\frac{T_h - T_c}{T_h}, \qquad T_h - T_c = \Delta T_{\max}\left(1 - \frac{J}{R}\right)" label="P equals J times T h minus T c over T h; T h minus T c equals delta T max times one minus J over R" />
+
+  <div class="caption">P: power, W m⁻². J: heat flux through the engine, W m⁻². T<sub>h</sub>, T<sub>c</sub>: hot and cold temperatures; (T<sub>h</sub> − T<sub>c</sub>)/T<sub>h</sub> is the Carnot efficiency, the most work a heat flux can give (<Cite id="kleidon2023" at="eq. 4" />). R: absorbed sunlight, about 240 W m⁻² (<Cite id="stephens2015" />). T<sub>c</sub>: Earth's emission temperature, 255 K (<Cite id="stephens2015" />; <Cite id="codata2018" />). ΔT<sub>max</sub>: the temperature difference with no heat flux, 60 K (illustrative). Entropy production σ = J(1/T<sub>c</sub> − 1/T<sub>h</sub>) = P/T<sub>c</sub>.</div>
+
+  <p class="caption">Try: find the flux that maximises power. How does the efficiency there compare with the largest possible efficiency, with no heat flux at all?</p>
+
+  <div class="caption">The model has two boxes and one engine working at the Carnot limit, in a steady state. The temperature difference falls in proportion to the heat flux, as it does when radiative cooling is linearised (<Cite id="kleidon2023" at="eqs 6–9" />), and the work is dissipated as heat at the cold side (<Cite id="kleidon2023" at="App. A" />). Curzon and Ahlborn found a related limit for engines held back by slow heat transfer (<Cite id="curzon1975" />); Kleidon notes that such losses do not apply to engines heated and cooled by radiation (<Cite id="kleidon2023" at="§2.3" />).</div>
+
+  <div class="caption">Sources: <Cite id="kleidon2023" /> · <Cite id="curzon1975" /> · <Cite id="stephens2015" /> · <Cite id="codata2018" /></div>
+
+  <HeatEngine slot="model" client:load />
+</ChapterLayout>

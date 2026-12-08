@@ -1,3 +1,22 @@
 import ChapterLayout from "../components/ChapterLayout.astro";
+import Equation from "../components/Equation.astro";
+import Cite from "../components/Cite.astro";
+import Cycling from "../viz/Cycling.svelte";
 
-<ChapterLayout chapter={4} />
+<ChapterLayout chapter={4}>
+  <div class="para">The biosphere receives a steady flow of energy but almost no new matter: for most purposes Earth can be treated as a closed system, open to energy and closed to matter (<Cite id="nielsen2020" at="§4.1" />). Morowitz showed that in a steady state, energy flowing through such a system from a source to a sink drives its matter round at least one cycle (<Cite id="morowitz1968" />; <Cite id="morowitz1974" />).</div>
+
+  <div class="para">Energy passes through once: sunlight is captured, used and finally leaves as heat, carrying with it the entropy produced along the way (Chapter 1). Matter has nowhere to go, so it must go round. Nutrients taken up by living things have to be returned, mostly by decomposers, before they can be taken up again. In the model, take the decomposers away and nutrients pile up as dead matter, and the flow of energy through living things stops.</div>
+
+  <Equation display tex="N + B + D = \text{constant}, \qquad U = u\,N\,B" label="N plus B plus D is constant; uptake U equals u times N times B" />
+
+  <div class="caption">N: nutrients. B: biomass. D: detritus (dead matter). Each is a share of a fixed stock of nutrient. U: uptake, the rate at which living things take up nutrients. u, m, d: rate constants for uptake, death and decomposition, in model time units. All are illustrative.</div>
+
+  <p class="caption">Try: remove the decomposers and watch the throughput fall to zero as nutrients pile up as detritus. Then Reset.</p>
+
+  <div class="caption">The model has three well-mixed boxes: uptake turns nutrients into biomass (U = u·N·B), death turns biomass into detritus (m·B), and decomposition returns detritus to nutrients (d·D). In a steady state with decomposers, nutrients settle at N = m/u, whatever the decomposition rate. Decomposers are a rate here, not a population, and the throughput (uptake) is taken to be proportional to the energy that living things capture. Real ecosystems cycle many elements through many paths; the model keeps only the loop the argument needs.</div>
+
+  <div class="caption">Sources: <Cite id="morowitz1968" /> · <Cite id="morowitz1974" /> · <Cite id="nielsen2020" at="§4.1" /></div>
+
+  <Cycling slot="model" client:load />
+</ChapterLayout>
