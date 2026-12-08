@@ -1,3 +1,24 @@
 import ChapterLayout from "../components/ChapterLayout.astro";
+import Equation from "../components/Equation.astro";
+import Cite from "../components/Cite.astro";
+import Replicators from "../viz/Replicators.svelte";
 
-<ChapterLayout chapter={3} />
+<ChapterLayout chapter={3}>
+  <div class="para">The first two links need no biology: a sustained gradient, and structures that dissipate it once it is steep enough. The next step does. For selection to act, some structures must make copies of themselves, with variations that the copies inherit. Organisms can be described as self-copying dissipative structures (<Cite id="cushman2023" at="§3" />), but how the first ones arose is another matter. The second law permits self-copying chemistry and may favour it; it does not show that it must appear. This site assumes heredity rather than deriving it. That assumption is the weak link, and it is why the site calls ecosystems the expected outcome of the second law, not an inevitable one.</div>
+
+  <div class="para">Once self-copying structures exist and compete for one gradient, Lotka argued that natural selection tends to increase the flow of available energy through the living system, as far as its constraints allow: those that capture energy faster leave more descendants (<Cite id="lotka1922" />; <Cite id="hall2023" at="§2a" />). Odum and Pinkerton added that capturing energy faster costs efficiency, so the most useful power comes at an intermediate rate, with an efficiency of about half the ideal (<Cite id="hall2023" at="§2a" />). In the model, a population that starts thrifty evolves to capture energy faster and use it less efficiently, up to the maximum-power point and no further.</div>
+
+  <div class="para">Chapter 6 finds a maximum-power point in a heat engine. The reason here is different: selection among competing copies, not a limit set by the physics of the gradient. Lotka himself noted that where energy is scarce, efficiency and economy can win instead (<Cite id="hall2023" at="§2b" />), much as fast growth wins in young ecosystems with abundant resources and thrift matters more once they become limiting (<Cite id="nielsen2020" at="§7.7" />). Faster capture also means faster dissipation, but on this view entropy production is a by-product of selection for useful power, not its target (<Cite id="hall2023" at="§2e" />).</div>
+
+  <Equation display tex="P(r) = r\,\eta(r), \qquad \eta(r) = 1 - r \quad\Rightarrow\quad P_{\max} = \tfrac{1}{4} \text{ at } r = \tfrac{1}{2}" label="P of r equals r times eta of r; eta of r equals one minus r; so P is largest, one quarter, at r equals one half" />
+
+  <div class="caption">r: uptake rate, the share of the available energy a replicator captures per generation. η: efficiency, the share of captured energy turned into offspring. P: captured power, which sets fitness. All three are dimensionless and illustrative; the form η = 1 − r is assumed, the simplest trade-off with a maximum in between.</div>
+
+  <p class="caption">Try: start the population thrifty (r ≈ 0.1) and run selection. Then start it wasteful (r ≈ 0.9). Where does it end up each time?</p>
+
+  <div class="caption">The model has 300 replicators with asexual reproduction and a fixed population size. Each generation, parents are drawn in proportion to their power plus a small baseline (0.005), which keeps extreme populations alive, and each offspring's r differs from its parent's by up to ±0.02. All values are illustrative. Selection finds the maximum of whatever fitness it is given: the substantive claim, that fitness tracks captured power, comes from Lotka, and real selection also acts on survival, predation and much else. That is why link 4 is rated Supported, not Established.</div>
+
+  <div class="caption">Sources: <Cite id="lotka1922" /> · <Cite id="hall2023" /> · <Cite id="cushman2023" at="§3" /> · <Cite id="nielsen2020" at="§7.7" /></div>
+
+  <Replicators slot="model" client:load />
+</ChapterLayout>

@@ -1,3 +1,24 @@
 import ChapterLayout from "../components/ChapterLayout.astro";
+import Equation from "../components/Equation.astro";
+import Cite from "../components/Cite.astro";
+import FoodChain from "../viz/FoodChain.svelte";
 
-<ChapterLayout chapter={5} />
+<ChapterLayout chapter={5}>
+  <div class="para">Energy moves through an ecosystem in steps. Lindeman described a community as a series of trophic levels, each living on the energy captured by the level below (<Cite id="lindeman1942" />). At each step only a fraction of the energy becomes new biomass at the next level: as a rule of thumb about a tenth on land, and somewhat more in water (<Cite id="cushman2023" at="§4" />). That fraction combines how much of a level is eaten, how much of what is eaten is assimilated, and how much of that becomes new tissue (<Cite id="cushman2023" at="§4" />).</div>
+
+  <div class="para">The rest is not passed on. It is respired as heat by the level itself, or goes to detritus, where decomposers dissipate most of it and return its nutrients to the cycle of Chapter 4. Because the losses multiply, the transfer efficiency sets how many levels primary production can support; on land more than three or four is rare (<Cite id="cushman2023" at="§4" />). In a steady state all of primary production is eventually dissipated, with or without consumers: extra levels do not add to the total. What they change is how many dissipators share it, each living on what another leaves, and how much structure the flow supports on the way.</div>
+
+  <div class="para">Link 6 also rests on gradients being patchy: ecosystems vary in space and time, and that variation shapes ecological and evolutionary processes (<Cite id="cushman2023" at="§4" />). This chapter's model covers only the trophic layers. Ecologists have proposed measures of how organised such networks are. Eco-exergy, refined from exergy, estimates the free energy and information stored in an ecosystem's biomass relative to dead organic matter (<Cite id="nielsen2020" at="§7.3, §8" />); Ulanowicz proposed that ascendency, a measure of the network of flows, increases as ecosystems develop (<Cite id="nielsen2020" at="Table 1" />). The two correlate in the aquatic networks studied (<Cite id="nielsen2020" at="§7.4.3" />). Whether ecosystems develop to maximise either is debated; Chapter 8 compares them with the other proposed principles.</div>
+
+  <Equation display tex="F_n = F_0\,\varepsilon^{n}, \qquad F_n - F_{n+1} = F_n\,(1 - \varepsilon)" label="F n equals F 0 times epsilon to the n; F n minus F n plus 1 equals F n times one minus epsilon" />
+
+  <div class="caption">F<sub>n</sub>: energy flow into trophic level n per unit time; n = 0 for producers, 1 for herbivores, 2 for carnivores and 3 for top predators. F<sub>0</sub>: primary production, 1000 units (illustrative). ε: transfer efficiency, the share of a level's energy that becomes biomass at the next level; the default of 10% is the rule of thumb above (<Cite id="cushman2023" at="§4" />), and the slider's range of 3–25% is illustrative. F<sub>n</sub> − F<sub>n+1</sub>: energy not passed on at step n.</div>
+
+  <p class="caption">Try: drop ε to 5% and watch the top predators fall below one unit. Then raise it to 25%.</p>
+
+  <div class="caption">The model is a straight chain, not a web: one transfer efficiency for every step, in a steady state, in arbitrary units. Energy that leaves a level as detritus is counted as not passed on, although decomposers and the animals that eat them form food chains of their own. Bar heights are proportional to the square root of the flow, so that small flows stay visible.</div>
+
+  <div class="caption">Sources: <Cite id="lindeman1942" /> · <Cite id="cushman2023" at="§4" /> · <Cite id="nielsen2020" at="§7.3–7.4, Table 1" /></div>
+
+  <FoodChain slot="model" client:load />
+</ChapterLayout>
