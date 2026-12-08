@@ -170,10 +170,10 @@
   let height = $state(0);
   const w = $derived(width > 0 ? width : 560);
   const h = $derived(height > 0 ? height : 240);
-  const narrow = $derived(w < 440);
-  const M = $derived({ l: narrow ? 34 : 44, r: 14, t: 18, b: 34 });
-  /** Band above the plot for the mean's label, px. */
-  const BAND = 14;
+  const narrow = $derived(w < 440 || h < 220);
+  const M = $derived({ l: narrow ? 38 : 44, r: 14, t: 6, b: 34 });
+  /** Band above the plot: power label in the top row, the mean's label in the second, px. */
+  const BAND = 30;
   const yTop = $derived(M.t + BAND);
   const plotB = $derived(h - M.b);
   const plotR = $derived(w - M.r);
@@ -224,10 +224,18 @@
     const occupied = bars.filter((b) => b.h > 0);
     const left = occupied.length ? occupied[0].x : meanX;
     const right = occupied.length ? occupied[occupied.length - 1].x + occupied[0].w : meanX;
-    const y = yOf(BAR_TOP * 0.45);
-    return right + 6 + POP_LABEL_W <= plotR
-      ? { x: right + 6, y, anchor: "start" as const }
-      : { x: Math.max(M.l + POP_LABEL_W, left - 6), y, anchor: "end" as const };
+    const toR = (x: number) => (x - M.l) / (plotR - M.l);
+    const place =
+      right + 6 + POP_LABEL_W <= plotR
+        ? { x: right + 6, anchor: "start" as const, mid: right + 6 + POP_LABEL_W / 2 }
+        : {
+            x: Math.max(M.l + POP_LABEL_W, left - 6),
+            anchor: "end" as const,
+            mid: Math.max(M.l + POP_LABEL_W, left - 6) - POP_LABEL_W / 2,
+          };
+    // Keep clear of the dashed efficiency line (height 1 − r) where the label sits.
+    const level = Math.abs(BAR_TOP * 0.45 - (1 - toR(place.mid))) < 0.08 ? 0.2 : 0.45;
+    return { x: place.x, y: yOf(BAR_TOP * level), anchor: place.anchor };
   });
 
   // ---- Text alternatives ------------------------------------------------------------------
@@ -289,13 +297,7 @@
   </div>
 
   <div class="row">
-    <button
-      type="button"
-      class="btn"
-      class:on={running}
-      aria-pressed={reducedMotion ? undefined : running}
-      onclick={onRun}
-    >
+    <button type="button" class="btn" class:on={running} onclick={onRun}>
       {runLabel}
     </button>
     <button type="button" class="btn" onclick={reset}>Reset</button>
@@ -331,7 +333,7 @@
         transform="translate(11 {(yTop + plotB) / 2}) rotate(-90)"
         text-anchor="middle"
       >
-        {narrow ? "share of maximum" : "lines: share of maximum"}
+        {narrow ? "share of maximum" : "lines: share of each maximum"}
       </text>
 
       <line class="line eta" x1={xOf(0)} y1={yOf(1)} x2={xOf(1)} y2={yOf(0)} />
@@ -351,7 +353,7 @@
       >
         {narrow ? "efficiency η" : "efficiency η = 1 − r"}
       </text>
-      <text class="lab power-lab" x={xOf(0.5)} y={yOf(1) + 14} text-anchor="middle">
+      <text class="lab power-lab" x={xOf(0.5)} y={M.t + 11} text-anchor="middle">
         {narrow ? "power P" : "useful power P = r(1 − r)"}
       </text>
       <text class="lab pop-lab" x={popLabel.x} y={popLabel.y} text-anchor={popLabel.anchor}>

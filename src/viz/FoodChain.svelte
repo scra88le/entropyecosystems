@@ -53,6 +53,8 @@
   /** Rows under the flow area: loss values, then level name and flow. */
   const LABEL_ROWS = $derived(narrow ? 50 : 52);
   const colW = $derived((w - M.l - M.r) / DEFAULT_LEVELS);
+  /** The first loss value carries "not passed on" only where the column has room for it. */
+  const longLoss = $derived(colW >= 130);
   const barW = $derived(Math.min(46, Math.max(18, colW * 0.3)));
   const flowTop = $derived(M.t + 14);
   const flowBottom = $derived(h - LABEL_ROWS - 14);
@@ -172,9 +174,9 @@
           class="loss-lab"
           x={t.labelX}
           y={flowBottom + 13}
-          text-anchor={t.i === 0 && !narrow ? "start" : "middle"}
+          text-anchor={t.i === 0 && longLoss ? "start" : "middle"}
         >
-          {units(t.loss)}{t.i === 0 && !narrow ? " not passed on" : ""}
+          {units(t.loss)}{t.i === 0 && longLoss ? " not passed on" : ""}
         </text>
       {/each}
 
