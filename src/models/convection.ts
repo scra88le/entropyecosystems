@@ -89,6 +89,11 @@
  * The page states this figure, so keep the test if the grid changes.
  */
 
+import { mulberry32 } from "./random";
+
+/** Re-exported from ./random, where the shared seeded PRNG now lives. */
+export { mulberry32 };
+
 /** Critical Rayleigh number for rigid–rigid plates, dimensionless. Source: shan1997. */
 export const RA_C = 1707.762;
 
@@ -196,18 +201,6 @@ export interface Convection {
   temperature(out?: Float32Array): Float32Array;
   /** Velocity, interleaved (u_x, u_y) per node in the same order, δx/δt. */
   velocity(out?: Float32Array): Float32Array;
-}
-
-/** mulberry32: a small, fast, seeded PRNG returning numbers in [0, 1). */
-export function mulberry32(seed: number): () => number {
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 /**
