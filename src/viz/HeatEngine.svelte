@@ -202,7 +202,7 @@
   <p class="caption">
     Here entropy production is P / T<sub>c</sub>, so it peaks at the same flux as power ({cite(
       SOURCES.carnot,
-    )}).
+    )}, eq. 5). Outputs of this illustrative model, not estimates for Earth.
   </p>
   <p class="visually-hidden" aria-live="polite">{spoken}</p>
 </div>

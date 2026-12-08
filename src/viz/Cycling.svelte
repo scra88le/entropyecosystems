@@ -53,9 +53,7 @@
   const steadyUptake = $derived(throughput(steadyState(params), params));
 
   /** Every key is in sources.json (an unknown key fails the build via getSource). */
-  const refs = [...SOURCES.cyclingTheorem, SOURCES.review]
-    .map((k) => getSource(k).short)
-    .join("; ");
+  const cite = (...keys: readonly string[]) => keys.map((k) => getSource(k).short).join("; ");
 
   function fmt(v: number, digits: number): string {
     return Number.isFinite(v) ? v.toFixed(digits) : "–";
@@ -359,8 +357,9 @@
     to the energy captured (arbitrary units); dashed: its steady state for the current d.
   </p>
   <p class="caption">
-    All rates are illustrative and dimensionless (uptake u = 3, mortality m = 0.3, time in model
-    units); the slider range is illustrative too.{refs ? ` Cycling argument: ${refs}.` : ""}
+    All rates are illustrative, in arbitrary model units (uptake u = 3, mortality m = 0.3); the
+    slider range is illustrative too. Cycling theorem: {cite(...SOURCES.cyclingTheorem)}. Earth as a
+    closed system: {cite(SOURCES.review)} §4.1.
   </p>
   <p class="visually-hidden" aria-live="polite">{spoken}</p>
 </div>

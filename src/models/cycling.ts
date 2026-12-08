@@ -5,9 +5,9 @@
  * nutrient sits in one of three boxes: free nutrients N, living biomass B and dead matter
  * (detritus) D. Energy enters only through uptake, so uptake stands in for the energy
  * captured. Morowitz's argument is that a steady energy flow through a materially closed
- * system needs matter to cycle (Morowitz 1968, morowitz1968; reviewed by Nielsen et al.
- * 2020, nielsen2020): here, cut the return path (decomposition) and the nutrients pile up
- * as detritus and the energy throughput stops.
+ * system needs matter to cycle (morowitz1968; morowitz1974). Earth as a materially
+ * (quasi-)closed system: nielsen2020 §4.1. Here, cut the return path (decomposition) and
+ * the nutrients pile up as detritus and the energy throughput falls towards zero.
  *
  * Units: none. All stocks are fractions of the total nutrient stock and all rates are per
  * unit model time; the model is a qualitative toy, so SI units do not apply. Every rate
