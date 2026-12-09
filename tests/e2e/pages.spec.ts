@@ -481,3 +481,119 @@ test.describe("Ch 5 food chain", () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe("Ch 7 succession model", () => {
+  const model = (page: Page) =>
+    page.getByRole("region", { name: "Live model: Succession and climate" });
+  const readouts = (page: Page) => model(page).locator(".readouts b");
+  const attr = async (page: Page, name: string) =>
+    Number(await model(page).locator("[data-t]").getAttribute(name));
+
+  test("defaults, clearing and full regrowth", async ({ page }) => {
+    const errors = collectErrors(page);
+    await gotoReady(page, "ch7/");
+    const slider = model(page).getByLabel(/Years since clearing/);
+    await expect(slider).toHaveValue("40");
+    // t = 40 yr: captured 1 − e^(−40/15) ≈ 93%; stored ≈ 10%; ET ≈ 52%; cooling ≈ 18 °C.
+    await expect(readouts(page).nth(0)).toHaveText("93%");
+    await expect(readouts(page).nth(1)).toHaveText("10%");
+    await expect(readouts(page).nth(2)).toHaveText("52%");
+    await expect(readouts(page).nth(3)).toHaveText("18 °C");
+
+    await model(page).getByRole("button", { name: "Clear the forest" }).click();
+    await expect(slider).toHaveValue("0");
+    await expect(readouts(page).nth(2)).toHaveText("2%");
+    await expect(readouts(page).nth(3)).toHaveText("0.0 °C");
+
+    // Captured passes 90% long before stored does.
+    await slider.fill("35");
+    expect(await attr(page, "data-captured")).toBeGreaterThan(0.9);
+    expect(await attr(page, "data-stored")).toBeLessThan(0.1);
+
+    await slider.fill("400");
+    await expect(readouts(page).nth(2)).toHaveText("70%");
+    await expect(readouts(page).nth(1)).toHaveText("100%");
+    expect(errors).toEqual([]);
+  });
+
+  test("Let it regrow plays towards 400 years; Pause stops it", async ({ page }) => {
+    await gotoReady(page, "ch7/");
+    await model(page).getByRole("button", { name: "Clear the forest" }).click();
+    await model(page).getByRole("button", { name: "Let it regrow" }).click();
+    await expect.poll(() => attr(page, "data-t"), { timeout: 10_000 }).toBeGreaterThan(50);
+    await model(page).getByRole("button", { name: "Pause" }).click();
+    const t = await attr(page, "data-t");
+    await page.waitForTimeout(400);
+    expect(await attr(page, "data-t")).toBe(t);
+  });
+
+  test("under reduced motion, Let it regrow jumps to 400 years", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await gotoReady(page, "ch7/");
+    await model(page).getByRole("button", { name: "Clear the forest" }).click();
+    await model(page).getByRole("button", { name: "Let it regrow" }).click();
+    await expect(model(page).getByLabel(/Years since clearing/)).toHaveValue("400");
+    await expect(model(page).getByRole("button", { name: "Pause" })).toHaveCount(0);
+  });
+});
+
+test.describe("Ch 8 debates explorer", () => {
+  const model = (page: Page) => page.getByRole("region", { name: "Live model: Debates explorer" });
+  const list = (page: Page) =>
+    model(page).getByRole("list", { name: "Principles" }).getByRole("button");
+
+  test("citations stay well formed when a filter changes the principle shown", async ({ page }) => {
+    await gotoReady(page, "ch8/");
+    await model(page).getByRole("button", { name: "Physics framing" }).click();
+    await expect(model(page).locator("[data-principle]")).toHaveAttribute(
+      "data-principle",
+      "max-entropy-production",
+    );
+    await expect(model(page).locator(".cites").first()).toHaveText(
+      "(Kleidon 2023 §1; Nielsen et al. 2020 Table 1)",
+    );
+    for (const text of await model(page).locator(".cites").allTextContents()) {
+      expect(text).toMatch(/^\([^;]/);
+      expect(text).not.toMatch(/;\s*;|;\s*\)$/);
+    }
+  });
+
+  test("lists six principles, filters by framing and shows claim, evidence and objection", async ({
+    page,
+  }) => {
+    const errors = collectErrors(page);
+    await gotoReady(page, "ch8/");
+    await expect(list(page)).toHaveCount(6);
+
+    await model(page).getByRole("button", { name: "Physics framing" }).click();
+    await expect(list(page)).toHaveCount(3);
+    await expect(list(page).filter({ hasText: "Maximum entropy production" })).toHaveCount(1);
+    await expect(list(page).filter({ hasText: "Maximum exergy storage" })).toHaveCount(0);
+
+    await model(page).getByRole("button", { name: "Ecology framing" }).click();
+    await expect(list(page)).toHaveCount(3);
+    await model(page).getByRole("button", { name: "All", exact: true }).click();
+    await expect(list(page)).toHaveCount(6);
+
+    await list(page).filter({ hasText: "Maximum power" }).click();
+    const card = model(page).locator("[data-principle]");
+    await expect(card).toHaveAttribute("data-principle", "max-power");
+    await expect(card.getByRole("heading", { name: "Maximum power" })).toBeVisible();
+    for (const label of ["Claim", "Evidence", "Main objection", "Where it fits"]) {
+      await expect(card.getByText(label, { exact: true })).toBeVisible();
+    }
+    await expect(card.locator("cite").first()).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test("a principle can be chosen with the keyboard", async ({ page }) => {
+    await gotoReady(page, "ch8/");
+    const asc = list(page).filter({ hasText: "Ascendency" });
+    await asc.focus();
+    await page.keyboard.press("Enter");
+    await expect(model(page).locator("[data-principle]")).toHaveAttribute(
+      "data-principle",
+      "ascendency",
+    );
+  });
+});

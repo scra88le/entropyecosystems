@@ -1,10 +1,20 @@
 import ChapterLayout from "../components/ChapterLayout.astro";
-import Placeholder from "../components/Placeholder.astro";
+import Cite from "../components/Cite.astro";
+import DebatesExplorer from "../viz/DebatesExplorer.svelte";
+import { withBase } from "../data";
 
 <ChapterLayout chapter={8}>
-  <Placeholder
-    kind="argument"
-    phase={5}
-    text="The comparison of the six rival extremum principles (their claims, evidence, objections and where each applies), with sources, is written in Phase 5."
-  />
+  <div class="para">The earlier chapters met several proposals for what open systems far from equilibrium optimise, if anything. Six have been put forward for ecosystems: maximum exergy storage, maximum exergy degradation, maximum entropy production, minimum dissipation, maximum power and ascendency (<Cite id="nielsen2020" at="Table 1" />; <Cite id="kleidon2023" at="§1" />). Ecologists tend to speak of storing exergy, physicists mostly of producing entropy; maximum power has advocates in both camps. Both of this chapter's main sources are written by advocates of particular principles, so read them, and this summary, with that in mind.</div>
+
+  <div class="para">Kleidon argues that they are less contradictory than they look. In a steady state, if no free energy is passed on to another process, power balances dissipation, and dissipation produces entropy, so maximising power, dissipation and entropy production are closely related. And because the sunlight the planet absorbs almost fixes its total entropy production, a process that maximises its own entropy production largely minimises another's. What separates processes is whether they do work, and no single principle applies to every process (<Cite id="kleidon2023" at="§1, §3.1, §4" />). In the explorer, each principle has its claim, its evidence, the main objection to it and the places where it fits best.</div>
+
+  <div class="para">Some of the disagreement is about words. Mixing up entropy production with entropy production per unit mass, specific entropy production, may lie behind many of the disputes (<Cite id="nielsen2020" at="§5.2, §8" />). This site has kept entropy, entropy production and specific entropy production apart throughout, and has treated maximum power, maximum entropy production and minimum dissipation as separate claims.</div>
+
+  <div class="para">Where this leaves the argument: links 1, 2 and 5 (established, or strong) and links 4 and 6 (supported) make networks of matter-cycling dissipative structures the expected steady state on a planet like Earth, given link 3, the origin of heredity, which this site assumes rather than derives. Link 4 needs only that selection tends to favour faster capture of useful power, not that ecosystems sit at any limit. Which limit mature systems run near, link 7, is the open question this chapter maps: it bears on how ecosystems run, not on whether they are expected. Expected, then, not inevitable. Step through the whole argument, or break a link, in the <a href={withBase("")}>introduction's causal chain</a>.</div>
+
+  <p class="caption">Try: filter by framing, then pick a principle to see its claim, evidence and main objection.</p>
+
+  <div class="caption">Sources: <Cite id="nielsen2020" at="§5.2, §7, Table 1" /> · <Cite id="kleidon2023" at="§1, §2.4–2.5, §3, §4" /> · <Cite id="hall2023" at="§2a" /></div>
+
+  <DebatesExplorer slot="model" client:load />
 </ChapterLayout>

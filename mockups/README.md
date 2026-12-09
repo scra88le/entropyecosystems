@@ -119,3 +119,28 @@ Deliberate changes made when porting Chapters 3 and 5 (Phase 4):
   a given primary production rather than adding to it (though faster nutrient
   cycling can raise primary production), and names ascendency and eco-exergy
   without modelling them. Ulanowicz is cited through Nielsen et al. 2020.
+
+Deliberate changes made when porting Chapters 7 and 8 (Phase 5):
+
+- Ch 7: the badge reads "Contested" (pink), following the table for link 7;
+  the mock-up's "Supported" was a mock-up error (Anthony's choice). The slider
+  runs to 400 years (the oldest stand in Nielsen et al. 2020 §7.6.2), "Let it
+  regrow" plays the recovery, and a fourth readout gives surface cooling
+  relative to bare ground. A dotted line marks the Sahara's 2% for reference.
+  The curves stay illustrative, as on the mock-up; satellite data is a later
+  phase.
+- Ch 7 text, after the science review, says the Amazon–Sahara contrast in
+  evapotranspiration is mostly water supply, that Nielsen's Fig. 20 compares
+  sites rather than tracking one forest through time, and that 25 °C is an
+  upper figure relative to surroundings. Kleidon et al. 2000 (on the mock-up)
+  is not cited: it is not in the verified sources, and Kleidon 2023 §3.3
+  covers the vegetation–climate link.
+- Ch 8: the six principles each have a claim, evidence, main objection and
+  where it fits, with citations and links to the related chapters. Each has a
+  single framing (physics or ecology); maximum power is listed under physics,
+  with its ecological advocates named. The page closes the argument and notes
+  that both main sources are written by advocates of particular principles.
+- Layout: on wide model panels (600 px and up) the Ch 8 principle list and the
+  detail card sit side by side; the mock-up stacks them. Narrow panels and
+  phones stack them as on the mock-up. Ch 7 labels its three lines directly on
+  the chart instead of using a colour legend, so colour is not the only signal.

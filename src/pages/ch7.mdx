@@ -1,3 +1,24 @@
 import ChapterLayout from "../components/ChapterLayout.astro";
+import Equation from "../components/Equation.astro";
+import Cite from "../components/Cite.astro";
+import Succession from "../viz/Succession.svelte";
 
-<ChapterLayout chapter={7} />
+<ChapterLayout chapter={7}>
+  <div class="para">Clear a forest and watch it come back. The exergy the ecosystem captures from sunlight rises quickly and levels off surprisingly early, while the exergy it stores in biomass keeps rising long after (<Cite id="nielsen2020" at="§7.7" />). Mature forests sit on the plateau: they capture no more than forests a fraction of their age, but at about the same cost they hold far more biomass and diversity (<Cite id="nielsen2020" at="§7.7" />).</div>
+
+  <div class="para">Where the captured energy goes changes too. The Amazon rainforest absorbs about as much sunlight as the Sahara, but uses about 70% of the sunlight it receives for evapotranspiration, against about 2%, and mature ecosystems can be up to 25 °C cooler than their surroundings (<Cite id="nielsen2020" at="§7.6.1" />, reporting Schneider and Kay). That contrast is driven largely by water supply, which also limits evaporation on land (<Cite id="kleidon2023" at="§3.3" />). Across one landscape, from a quarry and a clear-cut to a 400-year-old Douglas fir forest, the most mature stands degrade the most exergy and cool the most (<Cite id="nielsen2020" at="§7.6.2" />). Vegetation therefore feeds back on the climate that drives it. Kleidon traces the link to the exchange of gases: to take up carbon dioxide, leaves must let water evaporate, and that exchange is driven by absorbed sunlight. Deeper roots, which keep evaporation going through dry seasons, raise the biosphere's power by about 10% (<Cite id="kleidon2023" at="§3.3" />).</div>
+
+  <div class="para">This is link 7, and it is contested. Some read these observations as ecosystems maximising the exergy they degrade, others as maximising the exergy they store; Nielsen et al. suggest a sequence, with fast growth and capture while resources are abundant and efficiency once they become limiting (<Cite id="nielsen2020" at="§7.7" />). Kleidon argues that mature systems run near a thermodynamic limit, but that which limit applies depends on the process, and that the bare statement that life enhances entropy production supplies no mechanism; the gas exchange that limits photosynthesis can (<Cite id="kleidon2023" at="§3.3, §4" />). Chapter 8 compares the candidates. Either way, ecosystems themselves remain the expected outcome on a planet like Earth, not an inevitable one; what is contested is which limit they run near.</div>
+
+  <Equation display tex="\mathrm{ET}(t) = \mathrm{ET}_0 + (\mathrm{ET}_{\max} - \mathrm{ET}_0)\left(1 - e^{-t/\tau}\right)" label="ET of t equals ET 0 plus ET max minus ET 0, times one minus e to the minus t over tau" />
+
+  <div class="caption">ET(t): the share of incoming sunlight that goes into evapotranspiration, t years after clearing. ET<sub>max</sub>: 70%, the share for the mature Amazon (<Cite id="nielsen2020" at="§7.6.1" />). ET<sub>0</sub>: 2% for bare ground (illustrative and deliberately low: it equals the Sahara's share in the same source, which the plot shows for reference, and bare ground in a wet climate evaporates far more). τ: 30 years (illustrative). Cooling relative to bare ground is taken to grow in step with ET, up to 25 °C at maturity (<Cite id="nielsen2020" at="§7.6.1" />, where it is an upper figure).</div>
+
+  <p class="caption">Try: clear the forest and let it regrow. Which levels off first: the exergy captured or the exergy stored?</p>
+
+  <div class="caption">The curves are illustrative. Their shapes follow the pattern in Nielsen et al. (<Cite id="nielsen2020" at="§7.7, Fig. 20" />), who plot captured exergy against stored exergy across sites of different maturity; drawing both against time is this site's illustration. Captured exergy rises fast to a plateau, with a time scale of 15 years, and stored exergy rises slowly in an S-shape, halfway at about 90 years. These time scales are not fitted to any forest. The model is one site with no feedback on its own climate, and treats cooling as proportional to the gain in evapotranspiration. Satellite records of land-surface temperature and evapotranspiration will replace the curves in a later phase.</div>
+
+  <div class="caption">Sources: <Cite id="nielsen2020" at="§7.6–7.7" /> · <Cite id="kleidon2023" at="§3.3, §4" /></div>
+
+  <Succession slot="model" client:load />
+</ChapterLayout>
