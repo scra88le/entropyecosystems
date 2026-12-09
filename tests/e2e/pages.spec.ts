@@ -406,3 +406,78 @@ test.describe("Ch 6 heat-engine model", () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe("Ch 3 replicator arena", () => {
+  const model = (page: Page) => page.getByRole("region", { name: "Live model: Replicator arena" });
+  const arena = (page: Page) => model(page).locator("[data-generation]");
+  const meanR = async (page: Page) => Number(await arena(page).getAttribute("data-mean-r"));
+  const generation = async (page: Page) =>
+    Number(await arena(page).getAttribute("data-generation"));
+
+  test("selection moves a thrifty population towards maximum power; Pause and Reset work", async ({
+    page,
+  }) => {
+    const errors = collectErrors(page);
+    await gotoReady(page, "ch3/");
+    await expect(model(page).getByLabel(/Starting uptake rate/)).toHaveValue("0.1");
+    await expect(model(page).locator(".readouts b").nth(0)).toHaveText("0");
+    expect(await meanR(page)).toBeCloseTo(0.1, 1);
+
+    await model(page).getByRole("button", { name: "Run selection" }).click();
+    await expect.poll(() => meanR(page), { timeout: 30_000 }).toBeGreaterThan(0.35);
+    expect(await generation(page)).toBeGreaterThan(10);
+
+    await model(page).getByRole("button", { name: "Pause" }).click();
+    const paused = await generation(page);
+    await page.waitForTimeout(500);
+    expect(await generation(page)).toBe(paused);
+
+    await model(page).getByRole("button", { name: "Reset" }).click();
+    await expect(model(page).locator(".readouts b").nth(0)).toHaveText("0");
+    expect(await meanR(page)).toBeCloseTo(0.1, 1);
+    expect(errors).toEqual([]);
+  });
+
+  test("a wasteful start also moves towards r = 0.5", async ({ page }) => {
+    await gotoReady(page, "ch3/");
+    await model(page)
+      .getByLabel(/Starting uptake rate/)
+      .fill("0.9");
+    expect(await meanR(page)).toBeCloseTo(0.9, 1);
+    await model(page).getByRole("button", { name: "Run selection" }).click();
+    await expect.poll(() => meanR(page), { timeout: 30_000 }).toBeLessThan(0.65);
+  });
+
+  test("under reduced motion, 'Run 50 generations' advances at once", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await gotoReady(page, "ch3/");
+    await model(page).getByRole("button", { name: "Run 50 generations" }).click();
+    await expect(model(page).locator(".readouts b").nth(0)).toHaveText("50");
+    expect(await meanR(page)).toBeGreaterThan(0.2);
+  });
+});
+
+test.describe("Ch 5 food chain", () => {
+  const model = (page: Page) => page.getByRole("region", { name: "Live model: Food-web Sankey" });
+  const readouts = (page: Page) => model(page).locator(".readouts b");
+
+  test("transfer efficiency sets how many levels get at least one unit", async ({ page }) => {
+    const errors = collectErrors(page);
+    await gotoReady(page, "ch5/");
+    const slider = model(page).getByLabel(/Transfer efficiency/);
+    await expect(slider).toHaveValue("10");
+    await expect(readouts(page).nth(0)).toHaveText("1.00 units");
+    await expect(readouts(page).nth(1)).toHaveText("4 of 4");
+    await expect(readouts(page).nth(2)).toHaveText("90%");
+
+    await slider.fill("5");
+    await expect(readouts(page).nth(0)).toHaveText("0.13 units");
+    await expect(readouts(page).nth(1)).toHaveText("3 of 4");
+    await expect(model(page).getByText("below 1 unit").first()).toBeVisible();
+
+    await slider.fill("25");
+    await expect(readouts(page).nth(0)).toHaveText("16 units");
+    await expect(readouts(page).nth(1)).toHaveText("4 of 4");
+    expect(errors).toEqual([]);
+  });
+});

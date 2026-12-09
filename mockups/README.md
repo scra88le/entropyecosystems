@@ -95,3 +95,27 @@ Deliberate changes made when porting Chapters 4 and 6 (Phase 3):
 - Ch 6 adds a "J at maximum power" readout, says the outputs are not estimates
   for Earth, and explains why the efficiency at maximum power has the
   Curzon–Ahlborn form.
+
+Deliberate changes made when porting Chapters 3 and 5 (Phase 4):
+
+- Ch 3: the badges read "Link 3: Weak link" and "Link 4: Supported" (table
+  wording). P = r·η is labelled useful power, not captured power, after the
+  science review: r alone is the capture rate, and fitness tracking the useful
+  part is Odum and Pinkerton's sharpening of Lotka. The readout "Power vs
+  maximum" became "Mean power ÷ maximum" (the population mean of r(1 − r)
+  divided by ¼). Under reduced motion the run button reads "Run 50
+  generations" and computes them at once.
+- Ch 3 text adds that heredity is assumed (the weak link), Lotka's own caveat
+  that efficiency can win where energy is scarce, that entropy production is a
+  by-product of selection for useful power, and how this maximum-power point
+  differs from Chapter 6's (an assumed trade-off reached by selection, rather
+  than a gradient worn down by its own heat engine). Odum and Pinkerton are
+  cited through Hall & McWhirter 2023, which reviews them.
+- Ch 5: "lost as heat" became "not passed on: respired as heat by consumers, or
+  to detritus and decomposers", and the red heat branches became hatched
+  "not passed on" branches. Levels below 1 unit are greyed and labelled. The
+  "roughly a tenth" default is cited to Cushman 2023 §4.
+- Ch 5 text adds that, in a steady state, extra levels share the dissipation of
+  a given primary production rather than adding to it (though faster nutrient
+  cycling can raise primary production), and names ascendency and eco-exergy
+  without modelling them. Ulanowicz is cited through Nielsen et al. 2020.
