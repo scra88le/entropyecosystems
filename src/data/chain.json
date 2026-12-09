@@ -20,7 +20,7 @@
       "rating": "Established",
       "tone": "green",
       "chapters": [2],
-      "cause": "A gradient steeper than conduction or diffusion can relax.",
+      "cause": "A gradient past the threshold where buoyancy overcomes viscous and thermal damping (the critical Rayleigh number).",
       "model": "Rayleigh–Bénard convection.",
       "consequence": "Ordered cells appear spontaneously and move heat faster than a still fluid could.",
       "role": "Past the threshold, ordered flow carries heat, and produces entropy, faster than conduction alone; the structure persists only while the flow through it does.",
@@ -73,7 +73,7 @@
       "tone": "yellow",
       "chapters": [5],
       "cause": "Patchy gradients, and free energy left in each trophic level.",
-      "model": "Trophic Sankey; ascendency and eco-exergy.",
+      "model": "A four-level food chain; ascendency and eco-exergy (Ch 8).",
       "consequence": "Layered networks of specialists, each living on what another leaves.",
       "role": "Each level is one more dissipation step; most of the energy is not passed on and is ultimately dissipated as heat.",
       "sources": ["lindeman1942", "cushman2023", "nielsen2020"]
