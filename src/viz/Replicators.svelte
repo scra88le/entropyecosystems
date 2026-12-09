@@ -337,7 +337,7 @@
       </text>
 
       <!-- White casings keep the lines legible where they cross the bars. -->
-      <line class="casing" x1={xOf(0)} y1={yOf(1)} x2={xOf(1)} y2={yOf(0)} />
+      <line class="casing casing-eta" x1={xOf(0)} y1={yOf(1)} x2={xOf(1)} y2={yOf(0)} />
       <path class="casing casing-power" d={powerPath} />
       <line class="line eta" x1={xOf(0)} y1={yOf(1)} x2={xOf(1)} y2={yOf(0)} />
       <path class="line power" d={powerPath} />
@@ -488,6 +488,12 @@
   }
   .casing-power {
     stroke-width: 5.5;
+  }
+  /* Dashed like the line it sits under (period 9), 1 px wider at each end of a dash,
+     so the gaps still show the bar and the dash pattern stays a visible cue. */
+  .casing-eta {
+    stroke-dasharray: 7 2;
+    stroke-dashoffset: 1;
   }
   .line {
     fill: none;
