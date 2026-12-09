@@ -31,7 +31,7 @@
       "kicker": "Chapter 3 · Links 3–4",
       "title": "Replicators and power",
       "links": [3, 4],
-      "phase": 3,
+      "phase": 4,
       "model": "Replicator arena"
     },
     {
@@ -49,7 +49,7 @@
       "kicker": "Chapter 5 · Link 6",
       "title": "Food webs",
       "links": [6],
-      "phase": 3,
+      "phase": 4,
       "model": "Food-web Sankey"
     },
     {
@@ -67,7 +67,7 @@
       "kicker": "Chapter 7 · Link 7",
       "title": "Succession and climate",
       "links": [7],
-      "phase": 4,
+      "phase": 5,
       "model": "Succession and climate"
     },
     {

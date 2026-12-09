@@ -55,12 +55,18 @@ export interface Source {
   authors: string;
   year: number;
   title: string;
-  journal: string;
+  /** Journal articles. */
+  journal?: string;
   volume?: string;
   issue?: string;
   article?: string;
   pages?: string;
-  doi: string;
+  /** Books: publisher, place and any reprint details. */
+  publisher?: string;
+  isbn?: string;
+  /** Every source has a DOI, or else a stable URL (books: an ISBN record). */
+  doi?: string;
+  url?: string;
 }
 
 export const links = chainData.links as Link[];
@@ -106,7 +112,14 @@ export function getSource(key: string): Source {
 export function formatReference(s: Source): string {
   const vol = s.volume && (s.issue ? `${s.volume}(${s.issue})` : s.volume);
   const where = [vol, s.article ?? s.pages].filter(Boolean).join(", ");
-  return `${s.authors} (${s.year}). ${s.title}. ${s.journal}${where ? ` ${where}` : ""}. doi:${s.doi}`;
+  const venue = s.journal ? `${s.journal}${where ? ` ${where}` : ""}` : (s.publisher ?? "");
+  const id = s.doi ? `doi:${s.doi}` : s.isbn ? `ISBN ${s.isbn}` : (s.url ?? "");
+  return [`${s.authors} (${s.year})`, s.title, venue, id].filter(Boolean).join(". ") + ".";
+}
+
+/** Where a citation links to: the DOI if there is one, else the source's URL. */
+export function sourceHref(s: Source): string | undefined {
+  return s.doi ? `https://doi.org/${s.doi}` : s.url;
 }
 
 /** "Chapter 1" or "Chapters 6–7": where a link is tested. */

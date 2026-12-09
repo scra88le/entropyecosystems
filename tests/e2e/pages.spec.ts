@@ -331,3 +331,269 @@ test.describe("Ch 2 convection model", () => {
     await expect(readouts(page).nth(0)).toHaveText("Conduction", { timeout: 20_000 });
   });
 });
+
+test.describe("Ch 4 cycling model", () => {
+  const model = (page: Page) => page.getByRole("region", { name: "Live model: Cycling box model" });
+  const readouts = (page: Page) => model(page).locator(".readouts b");
+  const share = async (page: Page, i: number) =>
+    parseFloat((await readouts(page).nth(i).textContent()) ?? "NaN");
+
+  test("settles at the steady state; without decomposers throughput stops; Reset restores it", async ({
+    page,
+  }) => {
+    const errors = collectErrors(page);
+    await gotoReady(page, "ch4/");
+    await expect(model(page).getByLabel(/Decomposition rate/)).toHaveValue("0.3");
+    // Steady state for u = 3, m = 0.3, d = 0.3: N = 10%, B = D = 45%, throughput 0.135.
+    await expect(readouts(page).nth(1)).toHaveText("10%", { timeout: 20_000 });
+    await expect(readouts(page).nth(2)).toHaveText("45%");
+    await expect(readouts(page).nth(3)).toHaveText("45%");
+    await expect(readouts(page).nth(0)).toHaveText("0.135");
+
+    await model(page).getByRole("button", { name: "Remove decomposers" }).click();
+    await expect(model(page).getByLabel(/Decomposition rate/)).toHaveValue("0");
+    await expect.poll(() => share(page, 0), { timeout: 30_000 }).toBeLessThan(0.002);
+    await expect.poll(() => share(page, 3), { timeout: 30_000 }).toBeGreaterThan(95);
+
+    await model(page).getByRole("button", { name: "Reset" }).click();
+    await expect(model(page).getByLabel(/Decomposition rate/)).toHaveValue("0.3");
+    await expect(readouts(page).nth(0)).toHaveText("0.135", { timeout: 20_000 });
+    expect(errors).toEqual([]);
+  });
+
+  test("under reduced motion it shows where the run settles, without a Pause button", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await gotoReady(page, "ch4/");
+    await expect(model(page).getByRole("button", { name: /Pause|Play/ })).toHaveCount(0);
+    await expect(readouts(page).nth(1)).toHaveText("10%");
+    await model(page).getByRole("button", { name: "Remove decomposers" }).click();
+    await expect.poll(() => share(page, 0)).toBeLessThan(0.002);
+  });
+});
+
+test.describe("Ch 6 heat-engine model", () => {
+  const model = (page: Page) =>
+    page.getByRole("region", { name: "Live model: Two-box heat engine" });
+  const readouts = (page: Page) => model(page).locator(".readouts b");
+  const power = async (page: Page) =>
+    parseFloat((await readouts(page).nth(0).textContent()) ?? "NaN");
+
+  test("power peaks near 0.53 R and vanishes at both ends", async ({ page }) => {
+    const errors = collectErrors(page);
+    await gotoReady(page, "ch6/");
+    const slider = model(page).getByLabel(/Heat flux/);
+    await expect(slider).toHaveValue("48");
+    await expect(readouts(page).nth(4)).toHaveText("≈ 0.53 R");
+
+    await slider.fill("126"); // 0.53 R with R = 240 W m⁻²
+    const peak = await power(page);
+    expect(peak).toBeCloseTo(12.7, 1);
+    for (const j of ["100", "150"]) {
+      await slider.fill(j);
+      expect(await power(page)).toBeLessThan(peak);
+    }
+    for (const j of ["0", "240"]) {
+      await slider.fill(j);
+      await expect(readouts(page).nth(0)).toHaveText("0.0 W m⁻²");
+    }
+    await expect(
+      model(page)
+        .getByText(/maximum power/)
+        .first(),
+    ).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe("Ch 3 replicator arena", () => {
+  const model = (page: Page) => page.getByRole("region", { name: "Live model: Replicator arena" });
+  const arena = (page: Page) => model(page).locator("[data-generation]");
+  const meanR = async (page: Page) => Number(await arena(page).getAttribute("data-mean-r"));
+  const generation = async (page: Page) =>
+    Number(await arena(page).getAttribute("data-generation"));
+
+  test("selection moves a thrifty population towards maximum power; Pause and Reset work", async ({
+    page,
+  }) => {
+    const errors = collectErrors(page);
+    await gotoReady(page, "ch3/");
+    await expect(model(page).getByLabel(/Starting uptake rate/)).toHaveValue("0.1");
+    await expect(model(page).locator(".readouts b").nth(0)).toHaveText("0");
+    expect(await meanR(page)).toBeCloseTo(0.1, 1);
+
+    await model(page).getByRole("button", { name: "Run selection" }).click();
+    await expect.poll(() => meanR(page), { timeout: 30_000 }).toBeGreaterThan(0.35);
+    expect(await generation(page)).toBeGreaterThan(10);
+
+    await model(page).getByRole("button", { name: "Pause" }).click();
+    const paused = await generation(page);
+    await page.waitForTimeout(500);
+    expect(await generation(page)).toBe(paused);
+
+    await model(page).getByRole("button", { name: "Reset" }).click();
+    await expect(model(page).locator(".readouts b").nth(0)).toHaveText("0");
+    expect(await meanR(page)).toBeCloseTo(0.1, 1);
+    expect(errors).toEqual([]);
+  });
+
+  test("a wasteful start also moves towards r = 0.5", async ({ page }) => {
+    await gotoReady(page, "ch3/");
+    await model(page)
+      .getByLabel(/Starting uptake rate/)
+      .fill("0.9");
+    expect(await meanR(page)).toBeCloseTo(0.9, 1);
+    await model(page).getByRole("button", { name: "Run selection" }).click();
+    await expect.poll(() => meanR(page), { timeout: 30_000 }).toBeLessThan(0.65);
+  });
+
+  test("under reduced motion, 'Run 50 generations' advances at once", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await gotoReady(page, "ch3/");
+    await model(page).getByRole("button", { name: "Run 50 generations" }).click();
+    await expect(model(page).locator(".readouts b").nth(0)).toHaveText("50");
+    expect(await meanR(page)).toBeGreaterThan(0.2);
+  });
+});
+
+test.describe("Ch 5 food chain", () => {
+  const model = (page: Page) => page.getByRole("region", { name: "Live model: Food-web Sankey" });
+  const readouts = (page: Page) => model(page).locator(".readouts b");
+
+  test("transfer efficiency sets how many levels get at least one unit", async ({ page }) => {
+    const errors = collectErrors(page);
+    await gotoReady(page, "ch5/");
+    const slider = model(page).getByLabel(/Transfer efficiency/);
+    await expect(slider).toHaveValue("10");
+    await expect(readouts(page).nth(0)).toHaveText("1.00 units");
+    await expect(readouts(page).nth(1)).toHaveText("4 of 4");
+    await expect(readouts(page).nth(2)).toHaveText("90%");
+
+    await slider.fill("5");
+    await expect(readouts(page).nth(0)).toHaveText("0.13 units");
+    await expect(readouts(page).nth(1)).toHaveText("3 of 4");
+    await expect(model(page).getByText("below 1 unit").first()).toBeVisible();
+
+    await slider.fill("25");
+    await expect(readouts(page).nth(0)).toHaveText("16 units");
+    await expect(readouts(page).nth(1)).toHaveText("4 of 4");
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe("Ch 7 succession model", () => {
+  const model = (page: Page) =>
+    page.getByRole("region", { name: "Live model: Succession and climate" });
+  const readouts = (page: Page) => model(page).locator(".readouts b");
+  const attr = async (page: Page, name: string) =>
+    Number(await model(page).locator("[data-t]").getAttribute(name));
+
+  test("defaults, clearing and full regrowth", async ({ page }) => {
+    const errors = collectErrors(page);
+    await gotoReady(page, "ch7/");
+    const slider = model(page).getByLabel(/Years since clearing/);
+    await expect(slider).toHaveValue("40");
+    // t = 40 yr: captured 1 − e^(−40/15) ≈ 93%; stored ≈ 10%; ET ≈ 52%; cooling ≈ 18 °C.
+    await expect(readouts(page).nth(0)).toHaveText("93%");
+    await expect(readouts(page).nth(1)).toHaveText("10%");
+    await expect(readouts(page).nth(2)).toHaveText("52%");
+    await expect(readouts(page).nth(3)).toHaveText("18 °C");
+
+    await model(page).getByRole("button", { name: "Clear the forest" }).click();
+    await expect(slider).toHaveValue("0");
+    await expect(readouts(page).nth(2)).toHaveText("2%");
+    await expect(readouts(page).nth(3)).toHaveText("0.0 °C");
+
+    // Captured passes 90% long before stored does.
+    await slider.fill("35");
+    expect(await attr(page, "data-captured")).toBeGreaterThan(0.9);
+    expect(await attr(page, "data-stored")).toBeLessThan(0.1);
+
+    await slider.fill("400");
+    await expect(readouts(page).nth(2)).toHaveText("70%");
+    await expect(readouts(page).nth(1)).toHaveText("100%");
+    expect(errors).toEqual([]);
+  });
+
+  test("Let it regrow plays towards 400 years; Pause stops it", async ({ page }) => {
+    await gotoReady(page, "ch7/");
+    await model(page).getByRole("button", { name: "Clear the forest" }).click();
+    await model(page).getByRole("button", { name: "Let it regrow" }).click();
+    await expect.poll(() => attr(page, "data-t"), { timeout: 10_000 }).toBeGreaterThan(50);
+    await model(page).getByRole("button", { name: "Pause" }).click();
+    const t = await attr(page, "data-t");
+    await page.waitForTimeout(400);
+    expect(await attr(page, "data-t")).toBe(t);
+  });
+
+  test("under reduced motion, Let it regrow jumps to 400 years", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await gotoReady(page, "ch7/");
+    await model(page).getByRole("button", { name: "Clear the forest" }).click();
+    await model(page).getByRole("button", { name: "Let it regrow" }).click();
+    await expect(model(page).getByLabel(/Years since clearing/)).toHaveValue("400");
+    await expect(model(page).getByRole("button", { name: "Pause" })).toHaveCount(0);
+  });
+});
+
+test.describe("Ch 8 debates explorer", () => {
+  const model = (page: Page) => page.getByRole("region", { name: "Live model: Debates explorer" });
+  const list = (page: Page) =>
+    model(page).getByRole("list", { name: "Principles" }).getByRole("button");
+
+  test("citations stay well formed when a filter changes the principle shown", async ({ page }) => {
+    await gotoReady(page, "ch8/");
+    await model(page).getByRole("button", { name: "Physics framing" }).click();
+    await expect(model(page).locator("[data-principle]")).toHaveAttribute(
+      "data-principle",
+      "max-entropy-production",
+    );
+    await expect(model(page).locator(".cites").first()).toHaveText(
+      "(Kleidon 2023 §1; Nielsen et al. 2020 Table 1)",
+    );
+    for (const text of await model(page).locator(".cites").allTextContents()) {
+      expect(text).toMatch(/^\([^;]/);
+      expect(text).not.toMatch(/;\s*;|;\s*\)$/);
+    }
+  });
+
+  test("lists six principles, filters by framing and shows claim, evidence and objection", async ({
+    page,
+  }) => {
+    const errors = collectErrors(page);
+    await gotoReady(page, "ch8/");
+    await expect(list(page)).toHaveCount(6);
+
+    await model(page).getByRole("button", { name: "Physics framing" }).click();
+    await expect(list(page)).toHaveCount(3);
+    await expect(list(page).filter({ hasText: "Maximum entropy production" })).toHaveCount(1);
+    await expect(list(page).filter({ hasText: "Maximum exergy storage" })).toHaveCount(0);
+
+    await model(page).getByRole("button", { name: "Ecology framing" }).click();
+    await expect(list(page)).toHaveCount(3);
+    await model(page).getByRole("button", { name: "All", exact: true }).click();
+    await expect(list(page)).toHaveCount(6);
+
+    await list(page).filter({ hasText: "Maximum power" }).click();
+    const card = model(page).locator("[data-principle]");
+    await expect(card).toHaveAttribute("data-principle", "max-power");
+    await expect(card.getByRole("heading", { name: "Maximum power" })).toBeVisible();
+    for (const label of ["Claim", "Evidence", "Main objection", "Where it fits"]) {
+      await expect(card.getByText(label, { exact: true })).toBeVisible();
+    }
+    await expect(card.locator("cite").first()).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test("a principle can be chosen with the keyboard", async ({ page }) => {
+    await gotoReady(page, "ch8/");
+    const asc = list(page).filter({ hasText: "Ascendency" });
+    await asc.focus();
+    await page.keyboard.press("Enter");
+    await expect(model(page).locator("[data-principle]")).toHaveAttribute(
+      "data-principle",
+      "ascendency",
+    );
+  });
+});

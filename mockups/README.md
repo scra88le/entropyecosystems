@@ -73,3 +73,74 @@ Deliberate changes made when porting Chapter 2 (Phase 2):
   production because they move heat faster, not in order to produce entropy.
   The sources line lists the papers actually cited (the mock-up's "Nielsen
   et al. 2020 §5" is not needed for this chapter's claims).
+
+Deliberate changes made when porting Chapters 4 and 6 (Phase 3):
+
+- Ch 4: the badge reads "Strong (centrepiece)" (table wording). A Pause/Play
+  button was added, because the model animates for more than five seconds; the
+  stacked bar labels each box in words; the throughput trace has a dashed line
+  at the steady state for the current decomposition rate.
+- Ch 4 text adds, after the science review, that Morowitz's theorem guarantees
+  a cycle but not a living one, that life's role rests on the earlier links
+  (heredity is assumed), and that Earth is only nearly closed to matter. The
+  theorem is cited to Morowitz 1968 and his 1974 PNAS paper; Nielsen et al.
+  2020 §4.1 is cited for Earth as a closed system.
+- Ch 6: the mock-up plotted power and entropy production and said entropy
+  production "peaks close by". In this model the work ends up as heat at the
+  cold side, so entropy production is exactly P / T_c and peaks at the same
+  flux. The plot instead shows heat flux × efficiency = power, each line scaled
+  to its own maximum, with a marker at maximum power; entropy production is a
+  readout, and the text explains the coincidence and why maximum power and
+  maximum entropy production are still different claims.
+- Ch 6 adds a "J at maximum power" readout, says the outputs are not estimates
+  for Earth, and explains why the efficiency at maximum power has the
+  Curzon–Ahlborn form.
+
+Deliberate changes made when porting Chapters 3 and 5 (Phase 4):
+
+- Ch 3: the badges read "Link 3: Weak link" and "Link 4: Supported" (table
+  wording). P = r·η is labelled useful power, not captured power, after the
+  science review: r alone is the capture rate, and fitness tracking the useful
+  part is Odum and Pinkerton's sharpening of Lotka. The readout "Power vs
+  maximum" became "Mean power ÷ maximum" (the population mean of r(1 − r)
+  divided by ¼). Under reduced motion the run button reads "Run 50
+  generations" and computes them at once.
+- Ch 3 text adds that heredity is assumed (the weak link), Lotka's own caveat
+  that efficiency can win where energy is scarce, that entropy production is a
+  by-product of selection for useful power, and how this maximum-power point
+  differs from Chapter 6's (an assumed trade-off reached by selection, rather
+  than a gradient worn down by its own heat engine). Odum and Pinkerton are
+  cited through Hall & McWhirter 2023, which reviews them.
+- Ch 5: "lost as heat" became "not passed on: respired as heat by consumers, or
+  to detritus and decomposers", and the red heat branches became hatched
+  "not passed on" branches. Levels below 1 unit are greyed and labelled. The
+  "roughly a tenth" default is cited to Cushman 2023 §4.
+- Ch 5 text adds that, in a steady state, extra levels share the dissipation of
+  a given primary production rather than adding to it (though faster nutrient
+  cycling can raise primary production), and names ascendency and eco-exergy
+  without modelling them. Ulanowicz is cited through Nielsen et al. 2020.
+
+Deliberate changes made when porting Chapters 7 and 8 (Phase 5):
+
+- Ch 7: the badge reads "Contested" (pink), following the table for link 7;
+  the mock-up's "Supported" was a mock-up error (Anthony's choice). The slider
+  runs to 400 years (the oldest stand in Nielsen et al. 2020 §7.6.2), "Let it
+  regrow" plays the recovery, and a fourth readout gives surface cooling
+  relative to bare ground. A dotted line marks the Sahara's 2% for reference.
+  The curves stay illustrative, as on the mock-up; satellite data is a later
+  phase.
+- Ch 7 text, after the science review, says the Amazon–Sahara contrast in
+  evapotranspiration is mostly water supply, that Nielsen's Fig. 20 compares
+  sites rather than tracking one forest through time, and that 25 °C is an
+  upper figure relative to surroundings. Kleidon et al. 2000 (on the mock-up)
+  is not cited: it is not in the verified sources, and Kleidon 2023 §3.3
+  covers the vegetation–climate link.
+- Ch 8: the six principles each have a claim, evidence, main objection and
+  where it fits, with citations and links to the related chapters. Each has a
+  single framing (physics or ecology); maximum power is listed under physics,
+  with its ecological advocates named. The page closes the argument and notes
+  that both main sources are written by advocates of particular principles.
+- Layout: on wide model panels (600 px and up) the Ch 8 principle list and the
+  detail card sit side by side; the mock-up stacks them. Narrow panels and
+  phones stack them as on the mock-up. Ch 7 labels its three lines directly on
+  the chart instead of using a colour legend, so colour is not the only signal.
