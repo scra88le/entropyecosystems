@@ -18,5 +18,5 @@ import EntropyBudget from "../viz/EntropyBudget.svelte";
 
   <div class="caption">Sources: <Cite id="nielsen2020" at="§4.2" /> · <Cite id="kleidon2023" /> · <Cite id="wuliu2010" /> · <Cite id="prsa2016" /> · <Cite id="stephens2015" /> · <Cite id="codata2018" /> · <Cite id="petela1964" /></div>
 
-  <EntropyBudget slot="model" client:visible />
+  <EntropyBudget slot="model" client:load />
 </ChapterLayout>
