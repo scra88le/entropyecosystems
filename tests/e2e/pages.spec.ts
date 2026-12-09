@@ -458,7 +458,7 @@ test.describe("Ch 3 replicator arena", () => {
 });
 
 test.describe("Ch 5 food chain", () => {
-  const model = (page: Page) => page.getByRole("region", { name: "Live model: Food-web Sankey" });
+  const model = (page: Page) => page.getByRole("region", { name: "Live model: Food chain" });
   const readouts = (page: Page) => model(page).locator(".readouts b");
 
   test("transfer efficiency sets how many levels get at least one unit", async ({ page }) => {

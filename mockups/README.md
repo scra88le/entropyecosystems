@@ -144,3 +144,11 @@ Deliberate changes made when porting Chapters 7 and 8 (Phase 5):
   detail card sit side by side; the mock-up stacks them. Narrow panels and
   phones stack them as on the mock-up. Ch 7 labels its three lines directly on
   the chart instead of using a colour legend, so colour is not the only signal.
+
+Changes made in the Phase 6 tidy-up:
+
+- Ch 3: the histogram bars are darker than the mock-up's #9db4d8 (2.1:1 on
+  white): #7590c4 reaches 3.2:1, and the power and efficiency lines have a
+  thin white casing where they cross the bars.
+- Ch 5: the model is called "Food chain", not "Food-web Sankey", because it is
+  a straight chain drawn with bands rather than a web.

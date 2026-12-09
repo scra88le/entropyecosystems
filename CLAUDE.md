@@ -104,7 +104,8 @@ mockups/            design spec exported from the planning whiteboard
 - Cycling box model (Ch 4): N + B + D is conserved to within numerical tolerance; with
   u = 3, m = 0.3, d = 0.3 the steady state is N = 0.1, B = D = 0.45; with d = 0 the
   throughput decays towards zero.
-- Food web (Ch 5): F_n = F_0 εⁿ; dissipated heat at each step = F_n − F_(n+1).
+- Food chain (Ch 5): F_n = F_0 εⁿ; energy not passed on at each step (respired as heat or sent
+  to detritus) = F_n − F_(n+1).
 - Two-box heat engine (Ch 6): with R = 240 W m⁻², T_c = 255 K and a maximum temperature
   difference of 60 K, power peaks at J ≈ 0.53 R (close to R/2); entropy production is
   never negative.

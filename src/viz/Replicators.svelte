@@ -336,6 +336,9 @@
         {narrow ? "share of maximum" : "lines: share of each maximum"}
       </text>
 
+      <!-- White casings keep the lines legible where they cross the bars. -->
+      <line class="casing casing-eta" x1={xOf(0)} y1={yOf(1)} x2={xOf(1)} y2={yOf(0)} />
+      <path class="casing casing-power" d={powerPath} />
       <line class="line eta" x1={xOf(0)} y1={yOf(1)} x2={xOf(1)} y2={yOf(0)} />
       <path class="line power" d={powerPath} />
 
@@ -474,7 +477,23 @@
     font-variant-numeric: tabular-nums;
   }
   .bar {
-    fill: #9db4d8;
+    /* Darker than the mock-up's #9db4d8 (2.1:1) to reach 3.2:1 on white. */
+    fill: #7590c4;
+  }
+  .casing {
+    fill: none;
+    stroke: var(--surface);
+    stroke-width: 4;
+    stroke-linejoin: round;
+  }
+  .casing-power {
+    stroke-width: 5.5;
+  }
+  /* Dashed like the line it sits under (period 9), 1 px wider at each end of a dash,
+     so the gaps still show the bar and the dash pattern stays a visible cue. */
+  .casing-eta {
+    stroke-dasharray: 7 2;
+    stroke-dashoffset: 1;
   }
   .line {
     fill: none;
