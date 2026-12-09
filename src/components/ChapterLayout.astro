@@ -110,6 +110,10 @@ const badges = isIntro ? [] : badgesFor(getChapter(chapter));
       height: 100vh;
       overflow: hidden;
     }
+    /* Safety net for very short windows: the model panel scrolls rather than clipping. */
+    .viz {
+      overflow-y: auto;
+    }
   }
 
   /* Narrow screens: stack the argument above the model. */

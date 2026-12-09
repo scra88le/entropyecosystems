@@ -1,0 +1,96 @@
+{
+  "description": "Steady Nusselt number vs Ra/Ra_c computed by src/models/convection.ts (2-D thermal lattice Boltzmann). Points below continueFrom start afresh; from continueFrom upward each continues from the previous steady state, so the convective line follows one branch (four rolls). A fresh start above about 3 Ra_c can settle into six rolls, which carry less heat.",
+  "continueFrom": 1.25,
+  "resolution": {
+    "nx": 128,
+    "ny": 32
+  },
+  "pr": 0.71,
+  "kappa": 0.06,
+  "amplitude": 0.01,
+  "seed": 1,
+  "steady": {
+    "tolerance": 0.00001,
+    "window": 853,
+    "minSteps": 17067,
+    "maxSteps": 1024000
+  },
+  "points": [
+    {
+      "ratio": 0.2,
+      "nu": 1,
+      "cells": 0
+    },
+    {
+      "ratio": 0.5,
+      "nu": 1,
+      "cells": 0
+    },
+    {
+      "ratio": 0.8,
+      "nu": 1,
+      "cells": 0
+    },
+    {
+      "ratio": 0.95,
+      "nu": 1,
+      "cells": 0
+    },
+    {
+      "ratio": 1.05,
+      "nu": 1.06115,
+      "cells": 4
+    },
+    {
+      "ratio": 1.1,
+      "nu": 1.1239,
+      "cells": 4
+    },
+    {
+      "ratio": 1.25,
+      "nu": 1.28608,
+      "cells": 4
+    },
+    {
+      "ratio": 1.5,
+      "nu": 1.49473,
+      "cells": 4
+    },
+    {
+      "ratio": 2,
+      "nu": 1.78179,
+      "cells": 4
+    },
+    {
+      "ratio": 2.5,
+      "nu": 1.97905,
+      "cells": 4
+    },
+    {
+      "ratio": 3,
+      "nu": 2.12944,
+      "cells": 4
+    },
+    {
+      "ratio": 3.5,
+      "nu": 2.25184,
+      "cells": 4
+    },
+    {
+      "ratio": 4,
+      "nu": 2.35591,
+      "cells": 4
+    },
+    {
+      "ratio": 4.5,
+      "nu": 2.44713,
+      "cells": 4
+    },
+    {
+      "ratio": 5,
+      "nu": 2.52883,
+      "cells": 4
+    }
+  ],
+  "generatedBy": "scripts/convection-curve.ts (npm run convection:curve)"
+}

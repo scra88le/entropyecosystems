@@ -14,7 +14,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "lint": "eslint . && prettier --check .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "convection:curve": "node scripts/convection-curve.ts && prettier --write src/data/convection-curve.json"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",

@@ -22,8 +22,8 @@
       "kicker": "Chapter 2 · Link 2",
       "title": "Order from flow",
       "links": [2],
-      "phase": 3,
-      "model": "Bénard convection"
+      "phase": 2,
+      "model": "Rayleigh–Bénard convection"
     },
     {
       "chapter": 3,
@@ -40,7 +40,7 @@
       "kicker": "Chapter 4 · Link 5",
       "title": "Matter must cycle",
       "links": [5],
-      "phase": 2,
+      "phase": 3,
       "model": "Cycling box model"
     },
     {
@@ -58,7 +58,7 @@
       "kicker": "Chapter 6 · Link 7",
       "title": "Working at the limit",
       "links": [7],
-      "phase": 2,
+      "phase": 3,
       "model": "Two-box heat engine"
     },
     {

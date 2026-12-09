@@ -48,3 +48,28 @@ Deliberate changes made when porting the introduction and Chapter 1 (Phase 1):
 - The solar-temperature slider moves in 1 K steps (arrow keys: 50 K) so the
   sourced 5772 K default is not snapped to a grid.
 - Muted text is darkened (#6b6656) to pass WCAG AA contrast.
+
+Deliberate changes made when porting Chapter 2 (Phase 2):
+
+- The model is a real simulation (2-D thermal lattice Boltzmann in a Web
+  Worker), not the mock-up's drawn cells, so rolls take a few seconds to form
+  or die away after the slider moves. Pause/Play and Reset buttons were added.
+- The heat-flux panel shows a curve computed by the same model, not the
+  mock-up's Nu = r^0.3 sketch. It follows the four-roll pattern; above about
+  3 Ra_c a fresh start can settle into six rolls, so the live dot can sit below
+  the line, and the caption says why.
+- The temperature field is drawn at the layer's true 4:1 aspect with the plates
+  labelled and a colour legend, and the heat-flux plot sits below it (beside it
+  only on very wide panels). The mock-up squeezed both into one canvas.
+- An extra readout gives entropy production from heat flow divided by its
+  conduction value (equal to Nu in a steady state), and the slider label reads
+  "Temperature difference, as Ra / Ra_c".
+- A caption discloses the tiny random disturbance the model adds to stand in
+  for a real fluid's noise.
+- Text reworded after the science review. Bénard's 1900 cells are described
+  as mainly surface-tension driven, with the buoyancy case credited to
+  Rayleigh; the "cannot relax quickly enough" line is replaced by the
+  buoyancy-versus-damping mechanism; the page says the rolls raise entropy
+  production because they move heat faster, not in order to produce entropy.
+  The sources line lists the papers actually cited (the mock-up's "Nielsen
+  et al. 2020 §5" is not needed for this chapter's claims).
