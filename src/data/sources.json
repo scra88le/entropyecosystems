@@ -180,5 +180,35 @@
     "volume": "120",
     "pages": "624–634",
     "doi": "10.1016/j.ijheatmasstransfer.2017.12.052"
+  },
+  "morowitz1968": {
+    "short": "Morowitz 1968",
+    "authors": "Morowitz, H. J.",
+    "year": 1968,
+    "title": "Energy Flow in Biology: Biological Organization as a Problem in Thermal Physics",
+    "publisher": "Academic Press, New York; reprinted 1979 by Ox Bow Press, Woodbridge, CT",
+    "isbn": "0-918024-13-7",
+    "url": "https://openlibrary.org/isbn/0918024137"
+  },
+  "morowitz1974": {
+    "short": "Morowitz 1974",
+    "authors": "Morowitz, H. J.",
+    "year": 1974,
+    "title": "The derivation of ecological relationships from physical and chemical principles",
+    "journal": "Proceedings of the National Academy of Sciences of the USA",
+    "volume": "71",
+    "issue": "6",
+    "pages": "2335–2336",
+    "doi": "10.1073/pnas.71.6.2335"
+  },
+  "curzon1975": {
+    "short": "Curzon & Ahlborn 1975",
+    "authors": "Curzon, F. L. & Ahlborn, B.",
+    "year": 1975,
+    "title": "Efficiency of a Carnot engine at maximum power output",
+    "journal": "American Journal of Physics",
+    "volume": "43",
+    "pages": "22–24",
+    "doi": "10.1119/1.10023"
   }
 }

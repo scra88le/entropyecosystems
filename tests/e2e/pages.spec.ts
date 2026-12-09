@@ -331,3 +331,78 @@ test.describe("Ch 2 convection model", () => {
     await expect(readouts(page).nth(0)).toHaveText("Conduction", { timeout: 20_000 });
   });
 });
+
+test.describe("Ch 4 cycling model", () => {
+  const model = (page: Page) => page.getByRole("region", { name: "Live model: Cycling box model" });
+  const readouts = (page: Page) => model(page).locator(".readouts b");
+  const share = async (page: Page, i: number) =>
+    parseFloat((await readouts(page).nth(i).textContent()) ?? "NaN");
+
+  test("settles at the steady state; without decomposers throughput stops; Reset restores it", async ({
+    page,
+  }) => {
+    const errors = collectErrors(page);
+    await gotoReady(page, "ch4/");
+    await expect(model(page).getByLabel(/Decomposition rate/)).toHaveValue("0.3");
+    // Steady state for u = 3, m = 0.3, d = 0.3: N = 10%, B = D = 45%, throughput 0.135.
+    await expect(readouts(page).nth(1)).toHaveText("10%", { timeout: 20_000 });
+    await expect(readouts(page).nth(2)).toHaveText("45%");
+    await expect(readouts(page).nth(3)).toHaveText("45%");
+    await expect(readouts(page).nth(0)).toHaveText("0.135");
+
+    await model(page).getByRole("button", { name: "Remove decomposers" }).click();
+    await expect(model(page).getByLabel(/Decomposition rate/)).toHaveValue("0");
+    await expect.poll(() => share(page, 0), { timeout: 30_000 }).toBeLessThan(0.002);
+    await expect.poll(() => share(page, 3), { timeout: 30_000 }).toBeGreaterThan(95);
+
+    await model(page).getByRole("button", { name: "Reset" }).click();
+    await expect(model(page).getByLabel(/Decomposition rate/)).toHaveValue("0.3");
+    await expect(readouts(page).nth(0)).toHaveText("0.135", { timeout: 20_000 });
+    expect(errors).toEqual([]);
+  });
+
+  test("under reduced motion it shows where the run settles, without a Pause button", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await gotoReady(page, "ch4/");
+    await expect(model(page).getByRole("button", { name: /Pause|Play/ })).toHaveCount(0);
+    await expect(readouts(page).nth(1)).toHaveText("10%");
+    await model(page).getByRole("button", { name: "Remove decomposers" }).click();
+    await expect.poll(() => share(page, 0)).toBeLessThan(0.002);
+  });
+});
+
+test.describe("Ch 6 heat-engine model", () => {
+  const model = (page: Page) =>
+    page.getByRole("region", { name: "Live model: Two-box heat engine" });
+  const readouts = (page: Page) => model(page).locator(".readouts b");
+  const power = async (page: Page) =>
+    parseFloat((await readouts(page).nth(0).textContent()) ?? "NaN");
+
+  test("power peaks near 0.53 R and vanishes at both ends", async ({ page }) => {
+    const errors = collectErrors(page);
+    await gotoReady(page, "ch6/");
+    const slider = model(page).getByLabel(/Heat flux/);
+    await expect(slider).toHaveValue("48");
+    await expect(readouts(page).nth(4)).toHaveText("≈ 0.53 R");
+
+    await slider.fill("126"); // 0.53 R with R = 240 W m⁻²
+    const peak = await power(page);
+    expect(peak).toBeCloseTo(12.7, 1);
+    for (const j of ["100", "150"]) {
+      await slider.fill(j);
+      expect(await power(page)).toBeLessThan(peak);
+    }
+    for (const j of ["0", "240"]) {
+      await slider.fill(j);
+      await expect(readouts(page).nth(0)).toHaveText("0.0 W m⁻²");
+    }
+    await expect(
+      model(page)
+        .getByText(/maximum power/)
+        .first(),
+    ).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+});

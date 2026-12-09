@@ -63,7 +63,7 @@
       "model": "Morowitz cycling box model.",
       "consequence": "Closed nutrient loops become necessary for the energy flux to continue; on Earth, decomposers close most of them.",
       "role": "Steady dissipation through a materially closed system forces at least one material cycle.",
-      "sources": ["nielsen2020"]
+      "sources": ["morowitz1968", "morowitz1974", "nielsen2020"]
     },
     {
       "link": 6,

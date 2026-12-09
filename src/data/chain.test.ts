@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { badgesFor, chapters, getChapter, getSource, links, sources, withBase } from "./index";
+import {
+  badgesFor,
+  chapters,
+  formatReference,
+  getChapter,
+  getSource,
+  links,
+  sourceHref,
+  sources,
+  withBase,
+} from "./index";
 
 // The agreed evidence ratings from CLAUDE.md. Change only when Anthony asks.
 const agreed = [
@@ -61,8 +71,19 @@ describe("badgesFor", () => {
 });
 
 describe("sources.json", () => {
-  it("gives every source a DOI", () => {
-    for (const source of Object.values(sources)) expect(source.doi).toMatch(/^10\.\d{4,}\//);
+  it("gives every source a DOI, or else a URL; articles a journal and books a publisher", () => {
+    for (const source of Object.values(sources)) {
+      if (source.doi !== undefined) expect(source.doi).toMatch(/^10\.\d{4,}\//);
+      else expect(source.url).toMatch(/^https:\/\//);
+      expect(source.journal ?? source.publisher).toBeTruthy();
+    }
+  });
+
+  it("formats a book without a DOI", () => {
+    expect(formatReference(getSource("morowitz1968"))).toMatch(
+      /Ox Bow Press.*ISBN 0-918024-13-7\.$/,
+    );
+    expect(sourceHref(getSource("morowitz1968"))).toMatch(/^https:\/\/openlibrary\.org\//);
   });
 
   it("throws on an unknown key", () => {

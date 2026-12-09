@@ -73,3 +73,25 @@ Deliberate changes made when porting Chapter 2 (Phase 2):
   production because they move heat faster, not in order to produce entropy.
   The sources line lists the papers actually cited (the mock-up's "Nielsen
   et al. 2020 §5" is not needed for this chapter's claims).
+
+Deliberate changes made when porting Chapters 4 and 6 (Phase 3):
+
+- Ch 4: the badge reads "Strong (centrepiece)" (table wording). A Pause/Play
+  button was added, because the model animates for more than five seconds; the
+  stacked bar labels each box in words; the throughput trace has a dashed line
+  at the steady state for the current decomposition rate.
+- Ch 4 text adds, after the science review, that Morowitz's theorem guarantees
+  a cycle but not a living one, that life's role rests on the earlier links
+  (heredity is assumed), and that Earth is only nearly closed to matter. The
+  theorem is cited to Morowitz 1968 and his 1974 PNAS paper; Nielsen et al.
+  2020 §4.1 is cited for Earth as a closed system.
+- Ch 6: the mock-up plotted power and entropy production and said entropy
+  production "peaks close by". In this model the work ends up as heat at the
+  cold side, so entropy production is exactly P / T_c and peaks at the same
+  flux. The plot instead shows heat flux × efficiency = power, each line scaled
+  to its own maximum, with a marker at maximum power; entropy production is a
+  readout, and the text explains the coincidence and why maximum power and
+  maximum entropy production are still different claims.
+- Ch 6 adds a "J at maximum power" readout, says the outputs are not estimates
+  for Earth, and explains why the efficiency at maximum power has the
+  Curzon–Ahlborn form.
